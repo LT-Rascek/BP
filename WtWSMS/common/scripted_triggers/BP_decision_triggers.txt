@@ -78,3 +78,15 @@ has_all_necessary_classical_antiquity_innovations_trigger = {
 	}
 }
 
+unique_patron_god_religion_trigger = {
+	OR = {
+		religion ?= religion:bon_religion
+		religion ?= religion:buddhism_religion
+		religion ?= religion:germanic_religion
+		religion ?= religion:hellenism_religion
+		religion ?= religion:hinduism_religion
+		religion ?= religion:zoroastrianism_religion
+		faith ?= faith:theravada_faith
+		rite ?= rite:lamaism
+	}
+}

@@ -1,168 +1,357 @@
 ﻿##### Changed from Vanilla: extended via dharmachakra for hindus
 set_bhakti_effect = {
 	# Remove any previous personal god relation.
+	
 	## HINDUISM
-	if = {
-		limit = { religion = religion:hinduism_religion }
-		if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_ganga
-			}
-			remove_character_modifier = bhakti_hinduism_ganga
-			add_piety = massive_piety_loss
+	if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_ganga
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_saraswati
-			}
-			remove_character_modifier = bhakti_hinduism_saraswati
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_hinduism_ganga
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_saraswati
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_kali
-			}
-			remove_character_modifier = bhakti_hinduism_kali
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_hinduism_saraswati
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_kali
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_kubera
-			}
-			remove_character_modifier = bhakti_hinduism_kubera
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_hinduism_kali
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_kubera
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_vaishnavism_lakishmi
-			}
-			remove_character_modifier = bhakti_vaishnavism_lakishmi
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_hinduism_kubera
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_vaishnavism_lakishmi
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_vaishnavism_jagganath
-			}
-			remove_character_modifier = bhakti_vaishnavism_jagganath
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_vaishnavism_lakishmi
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_vaishnavism_jagganath
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_vaishnavism_jagganath
-			}
-			remove_character_modifier = bhakti_vaishnavism_jagganath
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_vaishnavism_jagganath
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_vaishnavism_jagganath
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_vaishnavism_hayagriva
-			}
-			remove_character_modifier = bhakti_vaishnavism_hayagriva
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_vaishnavism_jagganath
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_vaishnavism_hayagriva
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_shaivism_parvati
-			}
-			remove_character_modifier = bhakti_shaivism_parvati
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_vaishnavism_hayagriva
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_shaivism_parvati
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_shaivism_virabhadra
-			}
-			remove_character_modifier = bhakti_shaivism_virabhadra
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_shaivism_parvati
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_shaivism_virabhadra
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_shaivism_munishwarar
-			}
-			remove_character_modifier = bhakti_shaivism_munishwarar
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_shaivism_virabhadra
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_shaivism_munishwarar
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_shaivism_dakshinamoorthy
-			}
-			remove_character_modifier = bhakti_shaivism_dakshinamoorthy
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_shaivism_munishwarar
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_shaivism_dakshinamoorthy
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_smartism_ganesha
-			}
-			remove_character_modifier = bhakti_smartism_ganesha
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_shaivism_dakshinamoorthy
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_smartism_ganesha
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_smartism_vishnu
-			}
-			remove_character_modifier = bhakti_smartism_vishnu
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_smartism_ganesha
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_smartism_vishnu
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_smartism_shiva
-			}
-			remove_character_modifier = bhakti_smartism_shiva
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_smartism_vishnu
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_smartism_shiva
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_varuna
-			}
-			remove_character_modifier = bhakti_hinduism_varuna
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_smartism_shiva
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_varuna
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_hinduism_murugan
-			}
-			remove_character_modifier = bhakti_hinduism_murugan
-			add_piety = massive_piety_loss
+		remove_character_modifier = bhakti_hinduism_varuna
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_hinduism_murugan
 		}
+		remove_character_modifier = bhakti_hinduism_murugan
+		add_piety = massive_piety_loss
 	}
 	# GERMANIC
-	else_if = {
-		limit = { religion = religion:germanic_religion }
-		if = {	
-			limit = {
-				has_character_modifier = bhakti_germanic_generic_odin
-			}
-			remove_character_modifier = bhakti_germanic_generic_odin
-			add_piety = massive_piety_loss
+	if = {	
+		limit = {
+			has_character_modifier = bhakti_germanic_generic_odin
 		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_germanic_not_danish_ullr
-			}
-			remove_character_modifier = bhakti_germanic_not_danish_ullr
-			add_piety = massive_piety_loss
-		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_germanic_danish_tyr
-			}
-			remove_character_modifier = bhakti_germanic_danish_tyr
-			add_piety = massive_piety_loss
-		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_germanic_generic_thor
-			}
-			remove_character_modifier = bhakti_germanic_generic_thor
-			add_piety = massive_piety_loss
-		}
-		else_if = {	
-			limit = {
-				has_character_modifier = bhakti_germanic_generic_freyr
-			}
-			remove_character_modifier = bhakti_germanic_generic_freyr
-			add_piety = massive_piety_loss
-		}
+		remove_character_modifier = bhakti_germanic_generic_odin
+		add_piety = massive_piety_loss
 	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_germanic_not_danish_ullr
+		}
+		remove_character_modifier = bhakti_germanic_not_danish_ullr
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_germanic_danish_tyr
+		}
+		remove_character_modifier = bhakti_germanic_danish_tyr
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_germanic_generic_thor
+		}
+		remove_character_modifier = bhakti_germanic_generic_thor
+		add_piety = massive_piety_loss
+	}
+	else_if = {	
+		limit = {
+			has_character_modifier = bhakti_germanic_generic_freyr
+		}
+		remove_character_modifier = bhakti_germanic_generic_freyr
+		add_piety = massive_piety_loss
+	}
+	##### Changed from Vanilla vvvvv
+	
+	#Generic
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_creator_god }
+		remove_character_modifier = patron_god_generic_creator_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_health_god }
+		remove_character_modifier = patron_god_generic_health_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_fertility_god }
+		remove_character_modifier = patron_god_generic_fertility_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_wealth_god }
+		remove_character_modifier = patron_god_generic_wealth_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_household_god }
+		remove_character_modifier = patron_god_generic_household_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_fate_god }
+		remove_character_modifier = patron_god_generic_fate_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_knowledge_god }
+		remove_character_modifier = patron_god_generic_knowledge_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_war_god }
+		remove_character_modifier = patron_god_generic_war_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_trickster_god }
+		remove_character_modifier = patron_god_generic_trickster_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_night_god }
+		remove_character_modifier = patron_god_generic_night_god
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_generic_water_god }
+		remove_character_modifier = patron_god_generic_water_god
+		add_piety = massive_piety_loss
+	}
+	
+	#Hellenism
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_zeus }
+		remove_character_modifier = patron_god_hellenism_zeus
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_hera }
+		remove_character_modifier = patron_god_hellenism_hera
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_athena }
+		remove_character_modifier = patron_god_hellenism_athena
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_ares }
+		remove_character_modifier = patron_god_hellenism_ares
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_demeter }
+		remove_character_modifier = patron_god_hellenism_demeter
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_poseidon }
+		remove_character_modifier = patron_god_hellenism_poseidon
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_dionysos }
+		remove_character_modifier = patron_god_hellenism_dionysos
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_hephestos }
+		remove_character_modifier = patron_god_hellenism_hephestos
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_hermes }
+		remove_character_modifier = patron_god_hellenism_hermes
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_aphrodite }
+		remove_character_modifier = patron_god_hellenism_aphrodite
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_apollon }
+		remove_character_modifier = patron_god_hellenism_apollon
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_artemis }
+		remove_character_modifier = patron_god_hellenism_artemis
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_herakles }
+		remove_character_modifier = patron_god_hellenism_herakles
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_hellenism_asklepios }
+		remove_character_modifier = patron_god_hellenism_asklepios
+		add_piety = massive_piety_loss
+	}
+	
+	#Khurmazta
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_vohu_manah }
+		remove_character_modifier = patron_god_zorastrianism_vohu_manah
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_khshathra_vairya }
+		remove_character_modifier = patron_god_zorastrianism_khshathra_vairya
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_haurvatat }
+		remove_character_modifier = patron_god_zorastrianism_haurvatat
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_asha_vahishta }
+		remove_character_modifier = patron_god_zorastrianism_asha_vahishta
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_armaiti }
+		remove_character_modifier = patron_god_zorastrianism_armaiti
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_zorastrianism_ameretat }
+		remove_character_modifier = patron_god_zorastrianism_ameretat
+		add_piety = massive_piety_loss
+	}
+	#Tibetan Buddhism
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_palden_lhamo }
+		remove_character_modifier = patron_god_bon_palden_lhamo
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_tara }
+		remove_character_modifier = patron_god_bon_tara
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_avalokitesvara }
+		remove_character_modifier = patron_god_bon_avalokitesvara
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_yamantaka }
+		remove_character_modifier = patron_god_bon_yamantaka
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_hevajra }
+		remove_character_modifier = patron_god_bon_hevajra
+		add_piety = massive_piety_loss
+	}
+	else_if = {
+		limit = { has_character_modifier = patron_god_bon_vajrayogini }
+		remove_character_modifier = patron_god_bon_vajrayogini
+		add_piety = massive_piety_loss
+	}
+	##### Changed from Vanilla ^^^^^
 	else = {
 		# If no current bhakti, cost is reduced.
 		add_piety = medium_piety_loss

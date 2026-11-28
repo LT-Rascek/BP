@@ -83,7 +83,7 @@ hellenic.500 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_demeter
+			has_character_modifier = patron_god_hellenism_demeter
 		}
 	}
 	
@@ -195,8 +195,8 @@ hellenic.501 = {
 		modifier = {
 			add = 0.2
 			OR = {
-				has_character_modifier = kharis_hellenism_apollon
-				has_character_modifier = kharis_hellenism_artemis
+				has_character_modifier = patron_god_hellenism_apollon
+				has_character_modifier = patron_god_hellenism_artemis
 			}
 		}
 	}
@@ -251,7 +251,7 @@ hellenic.501 = {
 	}
 	option = { # why not ask Artemis herself?
 		name = hellenic.501.d
-		trigger = { has_character_modifier = kharis_hellenism_artemis }
+		trigger = { has_character_modifier = patron_god_hellenism_artemis }
 		add_piety = miniscule_piety_loss
 		add_learning_lifestyle_xp = medium_lifestyle_xp
 		hunter_progress_point_gain_effect = { CHANGE = 1 RANDOM_CHANGE = 0 }
@@ -344,7 +344,7 @@ hellenic.502 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_zeus
+			has_character_modifier = patron_god_hellenism_zeus
 		}
 	}
 	
@@ -529,11 +529,11 @@ hellenic.503 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_hermes
+			has_character_modifier = patron_god_hellenism_hermes
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_asklepios
+			has_character_modifier = patron_god_hellenism_asklepios
 		}
 	}
 	
@@ -587,7 +587,7 @@ hellenic.504 = {
 			has_character_modifier = VIET_gods_curse
 		}
 		is_landed_or_landless_administrative = yes
-		has_character_modifier = kharis_hellenism_zeus
+		has_character_modifier = patron_god_hellenism_zeus
 	}
 	
 	override_background = ep3_byzantine_feast
@@ -1311,7 +1311,7 @@ hellenic.510 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_aphrodite
+			has_character_modifier = patron_god_hellenism_aphrodite
 		}
 	}
 	left_portrait = {
@@ -1969,7 +1969,7 @@ hellenic.516 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_artemis
+			has_character_modifier = patron_god_hellenism_artemis
 		}
 	}
 
@@ -2115,7 +2115,7 @@ hellenic.518 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_zeus
+			has_character_modifier = patron_god_hellenism_zeus
 		}
 	}
 	
@@ -2572,9 +2572,9 @@ hellenic.523 = {
 		modifier = {
 			add = 0.2
 			OR = {
-				has_character_modifier = kharis_hellenism_aphrodite
-				has_character_modifier = kharis_hellenism_hera
-				has_character_modifier = kharis_hellenism_athena
+				has_character_modifier = patron_god_hellenism_aphrodite
+				has_character_modifier = patron_god_hellenism_hera
+				has_character_modifier = patron_god_hellenism_athena
 			}
 		}
 	}
@@ -2774,7 +2774,7 @@ hellenic.527 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_hermes
+			has_character_modifier = patron_god_hellenism_hermes
 		}
 	}
 	
@@ -3350,7 +3350,7 @@ hellenic.532 = {
 		}
 		modifier = {
 			add = 0.2
-			has_character_modifier = kharis_hellenism_aphrodite
+			has_character_modifier = patron_god_hellenism_aphrodite
 		}
 	}
 	
@@ -3409,7 +3409,7 @@ hellenic.532 = {
 		name = hellenic.532.c
 		flavor = hellenic.533.tooltip
 		trigger = {
-			has_character_modifier = kharis_hellenism_aphrodite
+			has_character_modifier = patron_god_hellenism_aphrodite
 			OR = {
 				is_ai = no
 				short_term_gold > miniscule_gold_value
@@ -4565,7 +4565,7 @@ hellenic.544 = {
 	content_source = dlc_WtWSMS
 	
 	trigger = {
-		has_character_modifier = kharis_hellenism_athena
+		has_character_modifier = patron_god_hellenism_athena
 	}
 	
 	weight_multiplier = {

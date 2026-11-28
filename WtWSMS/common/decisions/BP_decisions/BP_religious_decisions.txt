@@ -1,4 +1,831 @@
-﻿### Christian Decisions
+﻿### General Decisions
+select_personal_deity_general_decision = {
+	picture = {
+		trigger = { religion ?= religion:germanic_religion }
+		reference = "gfx/interface/illustrations/decisions/fp1_decisons_hold_bolt.dds"
+	}
+	picture = {
+		trigger = { religion ?= religion:zoroastrianism_religion }
+		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_secret_faith.dds"
+	}
+	picture = {
+		trigger = { religion ?= religion:bon_religion }
+		reference = "gfx/interface/illustrations/decisions/tibetan_deities.dds"
+	}
+	picture = {
+		trigger = {
+			OR = {
+				religion ?= religion:buddhism_religion
+				religion ?= religion:hinduism_religion
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/hindu_religious.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = religious
+	
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { faith ?= faith:theravada_faith }
+				desc = select_personal_nat_decision
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hinduism_religion }
+				desc = select_personal_deity_hinduism_decision
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:germanic_religion }
+				desc = select_personal_deity_germanic_decision_title
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hellenism_religion }
+				desc = select_personal_deity_hellenic_decision
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:bon_religion }
+				desc = select_personal_deity_tibet_decision
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:zoroastrianism_religion }
+				desc = select_personal_deity_zoroastrian_decision
+			}
+			desc = select_personal_deity_generic_decision_title
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { faith ?= faith:theravada_faith }
+				desc = select_personal_nat_decision_desc
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hinduism_religion }
+				desc = select_personal_deity_hinduism_decision_desc
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:germanic_religion }
+				desc = select_personal_deity_germanic_decision_desc
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hellenism_religion }
+				desc = select_personal_deity_hellenic_decision_desc
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:bon_religion }
+				desc = select_personal_deity_tibet_decision_desc
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:zoroastrianism_religion }
+				desc = select_personal_deity_zoroastrian_decision_desc
+			}
+			desc = select_personal_deity_generic_decision_desc
+		}
+	}
+	
+	selection_tooltip = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { faith ?= faith:theravada_faith }
+				desc = select_personal_nat_decision_tooltip
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hinduism_religion }
+				desc = select_personal_deity_hinduism_decision_tooltip
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:germanic_religion }
+				desc = select_personal_deity_generic_decision_selection_tooltip
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hellenism_religion }
+				desc = select_personal_deity_hellenic_decision_tooltip
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:bon_religion }
+				desc = select_personal_yidam_decision_tooltip
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:zoroastrianism_religion }
+				desc = select_personal_deity_zoroastrian_decision_tooltip
+			}
+			desc = select_personal_deity_generic_decision_selection_tooltip
+		}
+	}
+	
+	confirm_text = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { faith ?= faith:theravada_faith }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hinduism_religion }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:germanic_religion }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:hellenism_religion }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:bon_religion }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			triggered_desc = {
+				trigger = { religion ?= religion:zoroastrianism_religion }
+				desc = select_personal_deity_generic_decision_confirm_text
+			}
+			desc = select_personal_deity_generic_decision_confirm_text
+		}
+	}
+	
+
+	is_shown = {
+		OR = {
+			rite ?= { rite_has_parameter = select_personal_god_active }
+			has_personal_tenet_flag = select_personal_god_active_personal
+		}
+		trigger_if = {
+			limit = { has_fp1_dlc_trigger = yes }
+			NOT = { religion ?= religion:germanic_religion }
+		}
+		NOT = { government_has_flag = government_is_mandala }
+	}
+
+	is_valid = {
+	}
+
+	is_valid_showing_failures_only = {
+		# Have to at _least_ not be in piety debt.
+		piety >= 0
+	}
+
+	cooldown = { years = 2 }
+
+	widget = {
+		gui = "decision_view_widget_pay_tribute"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_PERSONAL_DEITY_GENERAL_DECISION_NEXT_STEP_BUTTON"
+
+		##### Generic
+		item = { #Creator
+			value = generic_creator_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_creator_god } }
+			localization = generic_creator_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Health
+			value = generic_health_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_health_god } }
+			localization = generic_health_god_choice_loc
+			icon = "gfx/interface/icons/court_position_types/court_physician_court_position.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Fertility
+			value = generic_fertility_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_fertility_god } }
+			localization = generic_fertility_god_choice_loc
+			icon = "gfx/interface/icons/scheme_types/icon_scheme_seduce.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Wealth
+			value = generic_wealth_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_wealth_god } }
+			localization = generic_wealth_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Household
+			value = generic_household_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_household_god } }
+			localization = generic_household_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/domain.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Fate
+			value = generic_fate_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_fate_god } }
+			localization = generic_fate_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/theological_agent_puppet.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Knowledge
+			value = generic_knowledge_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_knowledge_god } }
+			localization = generic_knowledge_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/learning.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #War
+			value = generic_war_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_war_god } }
+			localization = generic_war_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/martial.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Trickster
+			value = generic_trickster_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_trickster_god } }
+			localization = generic_trickster_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/witchcraft.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Night
+			value = generic_night_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_night_god } }
+			localization = generic_night_god_choice_loc
+			icon = "gfx/interface/icons/message_feed/intrigue.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Water
+			value = generic_water_god
+			is_shown = { unique_patron_god_religion_trigger = no }
+			is_valid = { NOT = { has_character_modifier = patron_god_generic_water_god } }
+			localization = generic_water_god_choice_loc
+			icon = "gfx/interface/icons/theme_administration_types/icon_naval_administration.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Hellenic
+		item = { #Zeus
+			value = hellenism_zeus
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_zeus } }
+			localization = patron_god_hellenism_zeus_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Hera
+			value = hellenism_hera
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_hera } }
+			localization = patron_god_hellenism_hera_choice_loc
+			icon = "gfx/interface/icons/artifact/artifact_icon_statue_roman_woman.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Athena
+			value = hellenism_athena
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_athena } }
+			localization = patron_god_hellenism_athena_choice_loc
+			icon = "gfx/interface/icons/message_feed/knight.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Ares
+			value = hellenism_ares
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_ares } }
+			localization = patron_god_hellenism_ares_choice_loc
+			icon = "gfx/interface/icons/message_feed/martial.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Demeter
+			value = hellenism_demeter
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_demeter } }
+			localization = patron_god_hellenism_demeter_choice_loc
+			icon = "gfx/interface/window_domiciles/estate_building_grain_fields_byzantine.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Poseidon
+			value = hellenism_poseidon
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_poseidon } }
+			localization = patron_god_hellenism_poseidon_choice_loc
+			icon = "gfx/interface/icons/theme_administration_types/icon_naval_administration.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Dionysos
+			value = hellenism_dionysos
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_dionysos } }
+			localization = patron_god_hellenism_dionysos_choice_loc
+			icon = "gfx/interface/icons/message_feed/activity.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Hephestos
+			value = hellenism_hephestos
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_hephestos } }
+			localization = patron_god_hellenism_hephestos_choice_loc
+			icon = "gfx/interface/icons/court_position_task_types/fire_dragon_engineer_court_position_forge_fire_dragons.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Hermes
+			value = hellenism_hermes
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_hermes } }
+			localization = patron_god_hellenism_hermes_choice_loc
+			icon = "gfx/interface/icons/court_position_task_types/physician_improve_self.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Apollon
+			value = hellenism_apollon
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_apollon } }
+			localization = patron_god_hellenism_apollon_choice_loc
+			icon = "gfx/interface/icons/faith_tenets/tenet_sun_worship.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Aphrodite
+			value = hellenism_aphrodite
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_aphrodite } }
+			localization = patron_god_hellenism_aphrodite_choice_loc
+			icon = "gfx/interface/icons/scheme_types/icon_scheme_seduce.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Artemis
+			value = hellenism_artemis
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_artemis } }
+			localization = patron_god_hellenism_artemis_choice_loc
+			icon = "gfx/interface/icons/activities/activity_hunt.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Herakles
+			value = hellenism_herakles
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_herakles } }
+			localization = patron_god_hellenism_herakles_choice_loc
+			icon = "gfx/interface/icons/traits/strong.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Asklepios
+			value = hellenism_asklepios
+			is_shown = { religion ?= religion:hellenism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_hellenism_asklepios } }
+			localization = patron_god_hellenism_asklepios_choice_loc
+			icon = "gfx/interface/icons/court_position_types/court_physician_court_position.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Zoroastrianism
+		item = { #Vohu Manah
+			value = zoroastrianism_vohu_manah
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_vohu_manah } }
+			localization = patron_god_zorastrianism_vohu_manah_choice_loc
+			icon = "gfx/interface/icons/legend_types/holy.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Khshathra Variya
+			value = zoroastrianism_khshathra_vairya
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_khshathra_vairya } }
+			localization = patron_god_zorastrianism_khshathra_vairya_choice_loc
+			icon = "gfx/interface/icons/faith_tenets/tenet_pursuit_of_power.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Haurvatat
+			value = zoroastrianism_haurvatat
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_haurvatat } }
+			localization = patron_god_zorastrianism_haurvatat_choice_loc
+			icon = "gfx/interface/icons/message_feed/legitimacy.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Asha Vahishta
+			value = zoroastrianism_asha_vahishta
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_asha_vahishta } }
+			localization = patron_god_zorastrianism_asha_vahishta_choice_loc
+			icon = "gfx/interface/icons/council_task_types/task_conversion.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Armaiti
+			value = zoroastrianism_armaiti
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_armaiti } }
+			localization = patron_god_zorastrianism_armaiti_choice_loc
+			icon = "gfx/interface/icons/faith_tenets/tenet_be_fruitful_and_multiply.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Ameretat
+			value = zoroastrianism_ameretat
+			is_shown = { religion ?= religion:zoroastrianism_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_zorastrianism_ameretat } }
+			localization = patron_god_zorastrianism_ameretat_choice_loc
+			icon = "gfx/interface/icons/traits/immortal.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Bon Deities
+		item = { #Sipe Gyalmo
+			value = bon_sipe_gyalmo
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_sipe_gyalmo } }
+			localization = patron_god_bon_sipe_gyalmo_choice_loc
+			icon = "gfx/interface/icons/hegemony_crown.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Shenlha Okar
+			value = bon_shenlha_okar
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_shenlha_okar } }
+			localization = patron_god_bon_shenlha_okar_choice_loc
+			icon = "gfx/interface/icons/message_feed/compromise.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Tonpa Shenrab
+			value = bon_tonpa_shenrab
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_tonpa_shenrab } }
+			localization = patron_god_bon_tonpa_shenrab_choice_loc
+			icon = "gfx/interface/icons/council_task_types/task_conversion.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Yeshe Walmo
+			value = bon_yeshe_walmo
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_yeshe_walmo } }
+			localization = patron_god_bon_yeshe_walmo_choice_loc
+			icon = "gfx/interface/icons/message_feed/conciliation.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Takla Mebar
+			value = bon_takla_mebar
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_takla_mebar } }
+			localization = patron_god_bon_takla_mebar_choice_loc
+			icon = "gfx/interface/icons/traits/knight_of_the_tiger.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Zhambala
+			value = bon_Zhambala
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_Zhambala } }
+			localization = patron_god_bon_Zhambala_choice_loc
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Sherab Chamma
+			value = bon_sherab_chamma
+			is_shown = { religion ?= religion:bon_religion }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_sherab_chamma } }
+			localization = patron_god_bon_sherab_chamma_choice_loc
+			icon = "gfx/interface/icons/scheme_types/icon_scheme_romance.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Theravada
+		item = { #Thurathadi
+			value = theravada_buddhist_thurathadi
+			is_shown = { faith ?= faith:theravada_faith }
+			is_valid = { NOT = { has_character_modifier = nat_therevada_thurathadi } }
+			localization = nat_therevada_thurathadi_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Lokanat
+			value = theravada_buddhist_lokanat
+			is_shown = { faith ?= faith:theravada_faith }
+			is_valid = { NOT = { has_character_modifier = nat_therevada_lokanat } }
+			localization = nat_therevada_lokanat_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Panhtwar
+			value = theravada_buddhist_panhtwar
+			is_shown = { faith ?= faith:theravada_faith }
+			is_valid = { NOT = { has_character_modifier = nat_therevada_panhtwar } }
+			localization = nat_therevada_panhtwar_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Shin Upagutta
+			value = theravada_buddhist_shin_upagutta
+			is_shown = { faith ?= faith:theravada_faith }
+			is_valid = { NOT = { has_character_modifier = nat_therevada_shin_upagutta } }
+			localization = nat_therevada_shin_upagutta_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Manimekhala
+			value = theravada_buddhist_manimekhala
+			is_shown = { faith ?= faith:theravada_faith }
+			is_valid = { NOT = { has_character_modifier = nat_therevada_manimekhala } }
+			localization = nat_therevada_manimekhala_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Tibetan Buddhist Deities
+		item = { #Palden Lhamo
+			value = tibetan_buddhist_palden_lhamo
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_palden_lhamo } }
+			localization = patron_god_bon_palden_lhamo_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Tara
+			value = tibetan_buddhist_tara
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_tara } }
+			localization = patron_god_bon_tara_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Avalokitesvara
+			value = tibetan_buddhist_avalokitesvara
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_avalokitesvara } }
+			localization = patron_god_bon_avalokitesvara_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Yamantaka
+			value = tibetan_buddhist_yamantaka
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_yamantaka } }
+			localization = patron_god_bon_yamantaka_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Hevajra
+			value = tibetan_buddhist_hevajra
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_hevajra } }
+			localization = patron_god_bon_hevajra_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Vajrayogini
+			value = tibetan_buddhist_vajrayogini
+			is_shown = { rite ?= rite:lamaism }
+			is_valid = { NOT = { has_character_modifier = patron_god_bon_vajrayogini } }
+			localization = patron_god_bon_vajrayogini_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		
+		##### Ari Buddhist Deities
+		item = { #Thagyamin
+			value = ari_buddhist_thagyamin
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_thagyamin } }
+			localization = patron_god_ari_thagyamin_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Mahagiri
+			value = ari_buddhist_mahagiri
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_mahagiri } }
+			localization = patron_god_ari_mahagiri_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Hnamadawgyi
+			value = ari_buddhist_hnamadawgyi
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_hnamadawgyi } }
+			localization = patron_god_ari_hnamadawgyi_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Ponmagyi
+			value = ari_buddhist_ponmagyi
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_ponmagyi } }
+			localization = patron_god_ari_ponmagyi_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Sivali
+			value = ari_buddhist_sivali
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_sivali } }
+			localization = patron_god_ari_sivali_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+		item = { #Shwe Nabay
+			value = ari_buddhist_shwe_nabay
+			is_shown = { rite ?= rite:ari }
+			is_valid = { NOT = { has_character_modifier = patron_god_ari_shwe_nabay } }
+			localization = patron_god_ari_shwe_nabay_choice_loc
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = {
+				value = 1
+			}
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			#Generics
+			scope:generic_creator_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_creator_god } }
+			scope:generic_health_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_health_god } }
+			scope:generic_fertility_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_fertility_god } }
+			scope:generic_wealth_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_fertility_god } }
+			scope:generic_household_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_household_god } }
+			scope:generic_fate_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_fate_god } }
+			scope:generic_knowledge_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_knowledge_god } }
+			scope:generic_war_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_war_god } }
+			scope:generic_trickster_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_trickster_god } }
+			scope:generic_night_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_night_god } }
+			scope:generic_water_god = { set_bhakti_effect = { BHAKTI = patron_god_generic_water_god } }
+			#Hellenism
+			scope:hellenism_zeus = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_zeus } }
+			scope:hellenism_hera = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_hera } }
+			scope:hellenism_athena = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_athena } }
+			scope:hellenism_ares = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_ares } }
+			scope:hellenism_demeter = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_demeter } }
+			scope:hellenism_poseidon = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_poseidon } }
+			scope:hellenism_dionysos = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_dionysos } }
+			scope:hellenism_hephestos = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_hephestos } }
+			scope:hellenism_hermes = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_hermes } }
+			scope:hellenism_apollon = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_apollon } }
+			scope:hellenism_aphrodite = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_aphrodite } }
+			scope:hellenism_artemis = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_artemis } }
+			scope:hellenism_herakles = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_herakles } }
+			scope:hellenism_asklepios = { set_bhakti_effect = { BHAKTI = patron_god_hellenism_asklepios } }
+			#Zoroastrianism
+			scope:zoroastrianism_vohu_manah = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_vohu_manah } }
+			scope:zoroastrianism_khshathra_vairya = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_khshathra_vairya } }
+			scope:zoroastrianism_haurvatat = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_haurvatat } }
+			scope:zoroastrianism_asha_vahishta = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_asha_vahishta } }
+			scope:zoroastrianism_armaiti = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_armaiti } }
+			scope:zoroastrianism_ameretat = { set_bhakti_effect = { BHAKTI = patron_god_zorastrianism_ameretat } }
+			#Bon (Dharma)
+			scope:bon_sipe_gyalmo = { set_bhakti_effect = { BHAKTI = patron_god_bon_sipe_gyalmo } }
+			scope:bon_shenlha_okar = { set_bhakti_effect = { BHAKTI = patron_god_bon_shenlha_okar } }
+			scope:bon_tonpa_shenrab = { set_bhakti_effect = { BHAKTI = patron_god_bon_tonpa_shenrab } }
+			scope:bon_yeshe_walmo = { set_bhakti_effect = { BHAKTI = patron_god_bon_yeshe_walmo } }
+			scope:bon_takla_mebar = { set_bhakti_effect = { BHAKTI = patron_god_bon_takla_mebar } }
+			scope:bon_Zhambala = { set_bhakti_effect = { BHAKTI = patron_god_bon_Zhambala } }
+			scope:bon_sherab_chamma = { set_bhakti_effect = { BHAKTI = patron_god_bon_sherab_chamma } }
+			
+			#Buddhism (Theravada)
+			scope:theravada_buddhist_thurathadi = { set_bhakti_effect = { BHAKTI = nat_therevada_thurathadi } }
+			scope:theravada_buddhist_lokanat = { set_bhakti_effect = { BHAKTI = nat_therevada_lokanat } }
+			scope:theravada_buddhist_panhtwar = { set_bhakti_effect = { BHAKTI = nat_therevada_panhtwar } }
+			scope:theravada_buddhist_shin_upagutta = { set_bhakti_effect = { BHAKTI = nat_therevada_shin_upagutta } }
+			scope:theravada_buddhist_manimekhala = { set_bhakti_effect = { BHAKTI = nat_therevada_manimekhala } }
+			
+			##### Hidden Faiths
+			
+			#Buddhism (Tibetan)
+			scope:tibetan_buddhist_palden_lhamo = { set_bhakti_effect = { BHAKTI = patron_god_bon_palden_lhamo } }
+			scope:tibetan_buddhist_tara = { set_bhakti_effect = { BHAKTI = patron_god_bon_tara } }
+			scope:tibetan_buddhist_avalokitesvara = { set_bhakti_effect = { BHAKTI = patron_god_bon_avalokitesvara } }
+			scope:tibetan_buddhist_yamantaka = { set_bhakti_effect = { BHAKTI = patron_god_bon_yamantaka } }
+			scope:tibetan_buddhist_hevajra = { set_bhakti_effect = { BHAKTI = patron_god_bon_hevajra } }
+			scope:tibetan_buddhist_vajrayogini = { set_bhakti_effect = { BHAKTI = patron_god_bon_vajrayogini } }
+			#Buddhism (Ari)
+			scope:ari_buddhist_thagyamin = { set_bhakti_effect = { BHAKTI = patron_god_ari_thagyamin } }
+			scope:ari_buddhist_mahagiri = { set_bhakti_effect = { BHAKTI = patron_god_ari_mahagiri } }
+			scope:ari_buddhist_hnamadawgyi = { set_bhakti_effect = { BHAKTI = patron_god_ari_hnamadawgyi } }
+			scope:ari_buddhist_ponmagyi = { set_bhakti_effect = { BHAKTI = patron_god_ari_ponmagyi } }
+			scope:ari_buddhist_sivali = { set_bhakti_effect = { BHAKTI = patron_god_ari_sivali } }
+			scope:ari_buddhist_shwe_nabay = { set_bhakti_effect = { BHAKTI = patron_god_ari_shwe_nabay } }
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+### Christian Decisions
 raise_circumcellions_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/tournament_contest_illustrations/horse_racing_success.dds"
