@@ -17,7 +17,6 @@ TODO:
 - CotE monks not getting any land, Georgian monks not getting any land
 
 - Attica holder is high tribal (ugh)
-- Mehrist, Montanist, Platonist icons blue-tinted
 
 =======================
 Second Order Sweep (AKA after putting in all the chrome):
@@ -25,29 +24,11 @@ Second Order Sweep (AKA after putting in all the chrome):
 Mechanics:
 - Masons required for cathedrals; need additional unlock to make working
 	- Really should only go to level 2
-- Powerful Family Attributes aren't available
 - Roman Religion vs. Non-Roman Rule
 	- Overhaul how "Roman Church" stuff interacts (with and without DLC)
 	- bp_county_has_roman_faith_trigger
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
-- Interaction of Migration and faith vs. rite
-- Demand Conversion: Probably should be only fully blocked without Formalized Rituals and fully unblocked with State Religion
-
-Heritage drift:
-- Review BP_culture_drift_effects.txt in light of religion changes
-
-Scripted Triggers:
-- BP_title_creation_triggers and every trigger linked within
-- coa_jewish_trigger needs to integrate with Marcionism being anti-Jewish
-
-Clothes:
-- 00_clothing_triggers.txt
-- BP_clothing_triggers.txt
-- dharma_clothing_triggers.txt (might be extraneous now)
-
-Doctrines:
-- Christian Liturgical Rites/Hellenic Liturgical Languages: Rework can_pick/is_shown values
 
 Religion Action Issues:
 - Scripted GUI trigger stuff for Hellenic linguistic artifacts and other doctrines
@@ -201,6 +182,13 @@ General Review:
 
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
+
+=======================
+0.4.1:
+-----------------------
+
+Scripted Triggers:
+- BP_title_creation_triggers and every trigger linked within
 
 =======================
 MINORITIES:

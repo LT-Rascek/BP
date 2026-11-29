@@ -1,0 +1,10 @@
+﻿##### Changed from Vanilla: Blocked Marcionist faiths from using Jewish emblems
+coa_jewish_trigger = {
+	OR = {
+		scope:faith.religion = religion:judaism_religion
+		scope:culture = { has_coa_gfx = israelite_group_coa_gfx }
+		##### Changed from Vanilla vvvvv
+		NOT = { scope:faith = { has_doctrine_parameter = does_not_use_jewish_coa_emblems } }
+		##### Changed from Vanilla ^^^^^
+	}
+}
