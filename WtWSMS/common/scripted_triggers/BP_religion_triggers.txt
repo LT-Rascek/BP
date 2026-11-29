@@ -150,3 +150,11 @@ broadly_jewish_character_trigger = {
 		}
 	}
 }
+
+check_if_rite_exists_trigger = {
+	trigger_if = {
+		limit = { exists = $RITE$ }
+		rite ?= rite:lamaism
+	}
+	trigger_else = { always = no }
+}

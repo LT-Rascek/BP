@@ -170,7 +170,7 @@ select_personal_deity_general_decision = {
 	cooldown = { years = 2 }
 
 	widget = {
-		gui = "decision_view_widget_pay_tribute"
+		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "SELECT_PERSONAL_DEITY_GENERAL_DECISION_NEXT_STEP_BUTTON"
 
@@ -617,7 +617,7 @@ select_personal_deity_general_decision = {
 		##### Tibetan Buddhist Deities
 		item = { #Palden Lhamo
 			value = tibetan_buddhist_palden_lhamo
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_palden_lhamo } }
 			localization = patron_god_bon_palden_lhamo_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -627,7 +627,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Tara
 			value = tibetan_buddhist_tara
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_tara } }
 			localization = patron_god_bon_tara_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -637,7 +637,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Avalokitesvara
 			value = tibetan_buddhist_avalokitesvara
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_avalokitesvara } }
 			localization = patron_god_bon_avalokitesvara_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -647,7 +647,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Yamantaka
 			value = tibetan_buddhist_yamantaka
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_yamantaka } }
 			localization = patron_god_bon_yamantaka_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -657,7 +657,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Hevajra
 			value = tibetan_buddhist_hevajra
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_hevajra } }
 			localization = patron_god_bon_hevajra_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -667,7 +667,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Vajrayogini
 			value = tibetan_buddhist_vajrayogini
-			is_shown = { rite ?= rite:lamaism }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:lamaism } }
 			is_valid = { NOT = { has_character_modifier = patron_god_bon_vajrayogini } }
 			localization = patron_god_bon_vajrayogini_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -679,7 +679,7 @@ select_personal_deity_general_decision = {
 		##### Ari Buddhist Deities
 		item = { #Thagyamin
 			value = ari_buddhist_thagyamin
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_thagyamin } }
 			localization = patron_god_ari_thagyamin_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -689,7 +689,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Mahagiri
 			value = ari_buddhist_mahagiri
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_mahagiri } }
 			localization = patron_god_ari_mahagiri_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -699,7 +699,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Hnamadawgyi
 			value = ari_buddhist_hnamadawgyi
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_hnamadawgyi } }
 			localization = patron_god_ari_hnamadawgyi_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -709,7 +709,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Ponmagyi
 			value = ari_buddhist_ponmagyi
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_ponmagyi } }
 			localization = patron_god_ari_ponmagyi_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -719,7 +719,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Sivali
 			value = ari_buddhist_sivali
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_sivali } }
 			localization = patron_god_ari_sivali_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
@@ -729,7 +729,7 @@ select_personal_deity_general_decision = {
 		}
 		item = { #Shwe Nabay
 			value = ari_buddhist_shwe_nabay
-			is_shown = { rite ?= rite:ari }
+			is_shown = { check_if_rite_exists_trigger = { RITE = rite:ari } }
 			is_valid = { NOT = { has_character_modifier = patron_god_ari_shwe_nabay } }
 			localization = patron_god_ari_shwe_nabay_choice_loc
 			icon = "gfx/interface/icons/message_feed/religious.dds"
