@@ -31,7 +31,6 @@ Mechanics:
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 
 Religion Action Issues:
-- Scripted GUI trigger stuff for Hellenic linguistic artifacts and other doctrines
 - Doctrines and such not being selectable when expected
 
 Religion:
@@ -40,25 +39,13 @@ Religion:
 	- Extend existing Saint characters as appropriate (e.g., Apostolics to Messianic Jews, Syncretics)
 	- Add Arius et al
 	- Mar Addai, Thomas, &c.
-- Acts of the Apostles - Make sure county conversion isn't every time a county completes the activity
-- Fundamentalism for the Celtiberians as they held out against Romanization
-- Finnish Paganism fixes
-- Judaism:
-	- Bavli Jew culture clothes should be Persian/Assyrian
-	- Readd House of David opinion modifiers
-	- Add in 2nd Temple and 1st Temple Judaism for full Jewish history
-	- Custom localizations for himyarite_judaism
-	- Bavlim Judaism holy sites
-- Legalism law value weighting; readd?
 - At least 5 holy sites for each faith
-- Nabatean Paganism
 - Augustinian Order, Severus should be a monastic in Noricum
 - Update Paganify Scripted effect for new rites
 - Additional Monasticism category for Clerics always being Monastics
    - Applies for some Christians as well as Cybelians
    - clergy_are_always_monks parameter - linked with monasticism doctrine
 
-- Figure out how we're going to handle church structure doctrines; in the west it should be tending towards Papal Primacy and Collegiality in the East
 - Get Doctrines et al sorted, including Rite to Rule
 - Persian Legalization
 
@@ -154,15 +141,11 @@ Localizations:
 - Insular Celtic using St. Patrick? If so, fix.
 
 Religions:
-- Move Hepthalite religoin to be a faith in the steppe religion? Highly Syncretized version perhaps.
+- Functional holy sites
+- Move Hepthalite religion to be a faith in the steppe religion? Highly Syncretized version perhaps.
 - convert_christian_chars_to_rites
-- Link "Find and Adherent" to minority mechanics
-- Servant of Assur mechanics
-- Antiochene vs. Alexandrian trait and mechanics (Basically like Chariot Teams)
 - Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
 - Review faith_creation_events.1001 for all new tenets
-- Dynamic religious clothes: Decouple clothing triggers from faiths
-- Dynamic liturgical language system to replace the various hard-coded systems
 - Hellenic Paganism Doctrine unlocks ability to shift faiths into the Hellenic milieu
 - Mystery naming hookup for Mystery Religion Tenet
 - Romans get ability to fold faiths into the faith (explains gallic paganism)
@@ -172,7 +155,6 @@ Religions:
 - Tweak Preservation doctrines so they are visible and selectable, with appropriate requirements
 - Total Depravity should get more benefits for positive fulfilment and more maluses for negative fulfilment
 - Review the weights and scales for all virtues and sins
-- Remove old, outdated localizations
 
 General Review:
 - "Might want to rework existing religions (Peristani et al) since it's no longer strictly required
@@ -187,6 +169,20 @@ CBs:
 0.4.1:
 -----------------------
 
+Religion:
+- Nabatean Paganism
+- Split Celtic Paganism into Insular, Continental:
+	- Fundamentalism for the Celtiberians as they held out against Romanization
+- Finnish Paganism splits
+- Custom localizations for himyarite_judaism
+
+Mechanics:
+- Figure out how we're going to handle church structure doctrines; in the west it should be tending towards Papal Primacy and Collegiality in the East
+- Servant of Assur mechanics
+- Antiochene vs. Alexandrian trait and mechanics (Basically like Chariot Teams)
+- Dynamic religious clothes: Decouple clothing triggers from faiths
+- Dynamic liturgical language system to replace the various hard-coded systems
+
 Scripted Triggers:
 - BP_title_creation_triggers and every trigger linked within
 
@@ -195,3 +191,5 @@ MINORITIES:
 -----------------------
 #### SEA_MINS - things for which minorities should get integrated
 See about tax slot fixes
+- Link "Find and Adherent" to minority mechanics
+- Remove old, outdated localizations

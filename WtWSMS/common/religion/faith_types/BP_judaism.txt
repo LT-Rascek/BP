@@ -324,12 +324,36 @@ bavlim_judaism = {
 	}
 
 	holy_sites = {
-		sufed
-		alexandria
+		baghdad
+		ninive
 	}
 
 	doctrines = {
 		temple_authority_rabbinic_doctrine
 		doctrine_temporal_head
 	}
+}
+
+second_temple_judaism = {
+	main_rite = second_temple_judaism
+	faith_details = {
+		religion = judaism_religion
+		color = { 1.0 1.0 1.0 }
+		icon = judaism_01
+		religious_head = d_second_temple
+	}
+	historical = yes
+	
+	eminent_holy_sites = {
+		jerusalem
+		sinai
+		babylon
+	}
+
+	holy_sites = {
+		sufed
+		alexandria
+	}
+	
+	doctrines = {}
 }
