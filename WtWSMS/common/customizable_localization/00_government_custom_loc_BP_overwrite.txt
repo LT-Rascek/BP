@@ -65,7 +65,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = iranian_dynastic_government } }
 			}
 		}
-		localization_key = iranian_dynastic_government_icon_concept
+		localization_key = iranian_dynastic_icon_concept
 	}
 	text = { #Roman Dynastic
 		trigger = {
@@ -81,7 +81,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = roman_dynastic_government } }
 			}
 		}
-		localization_key = roman_dynastic_government_icon_concept
+		localization_key = roman_dynastic_icon_concept
 	}
 	text = { #Sub-Roman Dynastic
 		trigger = {
@@ -97,7 +97,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = subroman_dynastic_government } }
 			}
 		}
-		localization_key = subroman_dynastic_government_icon_concept
+		localization_key = subroman_dynastic_icon_concept
 	}
 	text = { #Roman Admin
 		trigger = {
@@ -113,7 +113,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = roman_administrative_government } }
 			}
 		}
-		localization_key = roman_administrative_government_icon_concept
+		localization_key = roman_administrative_icon_concept
 	}
 	text = { #Sub-Roman Admin
 		trigger = {
@@ -129,7 +129,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = subroman_administrative_government } }
 			}
 		}
-		localization_key = subroman_administrative_government_icon_concept
+		localization_key = subroman_administrative_icon_concept
 	}
 	text = { #Roman Federate
 		trigger = {
@@ -145,7 +145,7 @@ GetGovernmentIcon = {
 				trigger_else = { liege ?= { has_government = roman_federate_government } }
 			}
 		}
-		localization_key = roman_federate_government_icon_concept
+		localization_key = roman_federate_icon_concept
 	}
 	##### Changed from Vanilla ^^^^^
 	text = { # Monastic Order
@@ -519,6 +519,181 @@ GetGovernmentIcon = {
 					liege ?= { has_government = steppe_admin_government }
 				}
 			}
+		}
+		localization_key = steppe_admin_icon_concept
+	}
+	text = { # Feudal
+		trigger = { always = no }
+		localization_key = feudal_icon_concept
+		fallback = yes
+	}
+}
+
+##### Changed from Vanilla: Added WtWSMS Governments
+GetGovernmentTypeIcon = {
+	type = government_type
+
+	##### Changed from Vanilla vvvvv
+	text = { #High Tribal
+		trigger = {
+			government_type_has_flag = government_is_high_tribal
+		}
+		localization_key = high_tribal_icon_concept
+	}
+	text = { #Pre Feudal
+		trigger = {
+			government_type_has_flag = government_is_prefeudal
+		}
+		localization_key = prefeudal_icon_concept
+	}
+	text = { #Rajamandala
+		trigger = {
+			government_type_has_flag = government_is_rajamandala
+		}
+		localization_key = rajamandala_icon_concept
+	}
+	text = { #Iranian Dynastic
+		trigger = {
+			government_type_has_flag = government_is_iranian_dynastic
+		}
+		localization_key = iranian_dynastic_icon_concept
+	}
+	text = { #Roman Dynastic
+		trigger = {
+			government_type_has_flag = government_is_roman_dynastic
+		}
+		localization_key = roman_dynastic_icon_concept
+	}
+	text = { #Sub-Roman Dynastic
+		trigger = {
+			government_type_has_flag = government_is_subroman_dynastic
+		}
+		localization_key = subroman_dynastic_icon_concept
+	}
+	text = { #Roman Admin
+		trigger = {
+			government_type_has_flag = government_is_roman_administrative
+		}
+		localization_key = roman_administrative_icon_concept
+	}
+	text = { #Sub-Roman Admin
+		trigger = {
+			government_type_has_flag = government_is_subroman_administrative
+		}
+		localization_key = subroman_administrative_icon_concept
+	}
+	text = { #Roman Federate
+		trigger = {
+			government_type_has_flag = government_is_roman_federate
+		}
+		localization_key = roman_federate_icon_concept
+	}
+	##### Changed from Vanilla ^^^^^
+	text = { # Military Order
+		trigger = {
+			government_type_has_flag = government_is_holy_order
+		}
+		localization_key = holy_order_icon_concept
+	}
+	text = { # Mercenary
+		trigger = {
+			government_type_has_flag = government_is_mercenary
+		}
+		localization_key = mercenary_icon_concept
+	}
+	text = { # Adventurer
+		trigger = {
+			government_type_has_flag = government_is_landless_adventurer
+		}
+		localization_key = adventurer_icon_concept
+	}
+	text = { # Nomad
+		trigger = {
+			government_type_has_flag = government_is_nomadic
+		}
+		localization_key = nomadic_icon_concept
+	}
+	text = { # Herder
+		trigger = {
+			government_type_has_flag = government_is_herder
+		}
+		localization_key = herder_icon_concept
+	}
+	text = { # Celestial
+		trigger = {
+			government_type_has_flag = government_is_celestial
+		}
+		localization_key = celestial_icon_concept
+	}
+	text = { # Mandala
+		trigger = {
+			government_type_has_flag = government_is_mandala
+		}
+		localization_key = mandala_icon_concept
+	}
+	text = { # Maritime Tribal
+		trigger = {
+			government_type_has_flag = government_is_wanua
+		}
+		localization_key = wanua_icon_concept
+	}
+	text = { # Meritocratic
+		trigger = {
+			government_type_has_flag = government_is_meritocratic
+		}
+		localization_key = meritocratic_icon_concept
+	}
+	text = { # Tribal
+		trigger = {
+			government_type_has_flag = government_is_tribal_excluding_wanua
+		}
+		localization_key = tribal_icon_concept
+	}
+	text = { # Clan
+		trigger = {
+			government_type_has_flag = government_is_clan
+		}
+		localization_key = clan_icon_concept
+	}
+	text = { # Japanese Admin
+		trigger = {
+			government_type_has_flag = government_is_japan_administrative
+		}
+		localization_key = japan_administrative_icon_concept
+	}
+	text = { # Admin
+		trigger = {
+			government_type_has_flag = government_is_administrative
+		}
+		localization_key = administrative_icon_concept
+	}
+	text = { # Republic
+		trigger = {
+			government_type_has_flag = government_is_republic
+		}
+		localization_key = republic_icon_concept
+	}
+	text = { # Ecclesiastical
+		trigger = {
+			government_type_has_flag = government_is_ecclesiastical
+		}
+		localization_key = ecclesiastical_icon_concept
+	}
+	text = { # Theocracy
+		trigger = {
+			government_type_has_flag = government_is_theocracy
+		}
+		localization_key = theocracy_icon_concept
+	}
+	text = { # Japanese Feudal
+		trigger = {
+			government_type_has_flag = government_is_japan_feudal
+		}
+		localization_key = japan_feudal_icon_concept
+	}
+	text = { # Steppe Admin
+		trigger = {
+			government_type_has_flag = government_is_steppe_admin
 		}
 		localization_key = steppe_admin_icon_concept
 	}

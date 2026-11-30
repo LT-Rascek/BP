@@ -9,7 +9,13 @@ select_personal_deity_general_decision = {
 		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_secret_faith.dds"
 	}
 	picture = {
-		trigger = { religion ?= religion:bon_religion }
+		trigger = {
+			OR = {
+				religion ?= religion:bon_religion
+				religion ?= religion:qiangic_religion
+				religion ?= religion:mundhum_religion
+			}
+		}
 		reference = "gfx/interface/illustrations/decisions/tibetan_deities.dds"
 	}
 	picture = {
@@ -28,6 +34,35 @@ select_personal_deity_general_decision = {
 	
 	title = {
 		first_valid = {
+			#Generic Monotheism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_monotheist } }
+				desc = select_personal_deity_decision_generic_monotheism_title
+			}
+			#Henotheism Specifics
+			triggered_desc = {
+				trigger = {
+					rite ?= { rite_has_doctrine = doctrine_monotheist }
+					religion ?= religion:zoroastrianism_religion
+				}
+				desc = select_personal_deity_zoroastrian_decision
+			}
+			#Generic Henotheism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_henotheist } }
+				desc = select_personal_deity_decision_generic_henotheism_title
+			}
+			#Generic Monism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_monist } }
+				desc = select_personal_deity_decision_generic_monism_title
+			}
+			#Generic Agnosticism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_agnostic } }
+				desc = select_personal_deity_decision_generic_agnosticism_title
+			}
+			#Polytheism Specifics
 			triggered_desc = {
 				trigger = { faith ?= faith:theravada_faith }
 				desc = select_personal_nat_decision
@@ -48,16 +83,42 @@ select_personal_deity_general_decision = {
 				trigger = { religion ?= religion:bon_religion }
 				desc = select_personal_deity_tibet_decision
 			}
-			triggered_desc = {
-				trigger = { religion ?= religion:zoroastrianism_religion }
-				desc = select_personal_deity_zoroastrian_decision
-			}
+			#Generic Polytheism
 			desc = select_personal_deity_generic_decision_title
 		}
 	}
 	
 	desc = {
 		first_valid = {
+			#Generic Monotheism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_monotheist } }
+				desc = select_personal_deity_decision_generic_monotheism_desc
+			}
+			#Henotheism Specifics
+			triggered_desc = {
+				trigger = {
+					rite ?= { rite_has_doctrine = doctrine_monotheist }
+					religion ?= religion:zoroastrianism_religion
+				}
+				desc = select_personal_deity_zoroastrian_decision_desc
+			}
+			#Generic Henotheism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_henotheist } }
+				desc = select_personal_deity_decision_generic_monotheism_desc
+			}
+			#Generic Monism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_monist } }
+				desc = select_personal_deity_decision_generic_monism_desc
+			}
+			#Generic Agnosticism
+			triggered_desc = {
+				trigger = { rite ?= { rite_has_doctrine = doctrine_agnostic } }
+				desc = select_personal_deity_decision_generic_agnosticism_desc
+			}
+			#Polytheism Specifics
 			triggered_desc = {
 				trigger = { faith ?= faith:theravada_faith }
 				desc = select_personal_nat_decision_desc
@@ -78,11 +139,8 @@ select_personal_deity_general_decision = {
 				trigger = { religion ?= religion:bon_religion }
 				desc = select_personal_deity_tibet_decision_desc
 			}
-			triggered_desc = {
-				trigger = { religion ?= religion:zoroastrianism_religion }
-				desc = select_personal_deity_zoroastrian_decision_desc
-			}
-			desc = select_personal_deity_generic_decision_desc
+			#Generic Polytheism
+			desc = select_personal_deity_decision_generic_polytheism_desc
 		}
 	}
 	

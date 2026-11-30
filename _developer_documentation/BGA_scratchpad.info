@@ -22,53 +22,22 @@ TODO:
 Second Order Sweep (AKA after putting in all the chrome):
 -----------------------
 Mechanics:
-- Masons required for cathedrals; need additional unlock to make working
-	- Really should only go to level 2
 - Roman Religion vs. Non-Roman Rule
 	- Overhaul how "Roman Church" stuff interacts (with and without DLC)
 	- bp_county_has_roman_faith_trigger
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 
-Religion Action Issues:
-- Doctrines and such not being selectable when expected
-
 Religion:
-- Dorsutdin and HOF interactions
 - At least 5 holy sites for each faith
-- Augustinian Order, Severus should be a monastic in Noricum
-- Get Doctrines et al sorted, including Rite to Rule
-- Persian Legalization
-
-History:
-- Severus of Noricum Augustinians and related
-- Add some Messalian provinces [SOURCE?]
-- Add Valentinian et al as saints in their respective faiths
-- Names of Antiochene, Maronite, Hayk Monks are incorrect
-- Add Wereka, Batwin, and Arius as Arian Saints
-- Add necessary founder clerical regions
-- Review all character rites (ugh)
 
 Other: 
-- Odacer in particular is _slow_ in the religion view, but only for certain faiths
 - Fill in tenets and doctrines
-- Augustinian Canons exist as a monastic order
-- "Overhaul pam_latin_as_liturgical_language_trigger and has_pam_dlc_trigger (and related)
-   for localization purposes"
-
-GFX:
-- GetGovernmentTypeIcon for 00_government_custom_loc.txt
-
-Localization:
-- Kushite Pagan Locs
 
 =======================
 Third Order Sweep (AKA additional chrome):
 -----------------------
 Actual Fix to the Georgian Church getting destroyed at start
-
-Mechanics:
-- Update Paganify Scripted effect for new rites
 
 General Mechanics:
 - Theocratic Faiths should not have non-theocrats as head of rite?
@@ -111,8 +80,18 @@ Custom Localization:
 - GetFaithSacredLanguage
 - GetFaithSacredLanguageCharacter
 
+Holy Orders:
+- Severus of Noricum Augustinians and related
+	- Augustinian Order, Severus should be a monastic in Noricum
+	- Augustinian Canons exist as a monastic order
+- Names of Antiochene, Maronite, Hayk Monks are incorrect
+
 History:
+- Review all character rites (ugh)
 - Tenet history for all faiths in the game...
+
+Clerical Regions:
+- Add necessary founder clerical regions
 
 Database:
 - WtWSMS holy sites need to be pruned or fixed up.
@@ -125,6 +104,8 @@ Governments:
 
 GUI:
 - Branched Rite GUI is using incorrect icons for ritual doctrines
+- "Overhaul pam_latin_as_liturgical_language_trigger and has_pam_dlc_trigger (and related)
+	for localization purposes"
 
 Localizations:
 - Fixup existing religion localizations and resort
@@ -147,21 +128,27 @@ Religions:
 - Total Depravity should get more benefits for positive fulfilment and more maluses for negative fulfilment
 - Review the weights and scales for all virtues and sins
 
+CBs:
+- Add in Sub-Roman Transition check for claim wars???
+
+Localization:
+- Kushite Pagan Deity Locs
+
 General Review:
+- Odacer (just him) is _slow_ in the religion view, but only for certain faiths
 - "Might want to rework existing religions (Peristani et al) since it's no longer strictly required
    to have everything in it's own file"
 - Split Berber Religion from North African as they are really distinct traditions
 - Remove the 00_*_Overwrite Religions where applicable and replace with at start doctrine modifications
-
-CBs:
-- Add in Sub-Roman Transition check for claim wars???
 
 =======================
 0.4.1:
 -----------------------
 
 Religion:
+- Custom Loc for Mono/Heno/Polytheists and Patron Deities
 - Nabatean Paganism
+- Split Messalianism into Messalianism, Martyrians, and Marcianists (future)
 - Split Celtic Paganism into Insular, Continental:
 	- Fundamentalism for the Celtiberians as they held out against Romanization
 - Finnish Paganism splits
