@@ -28,18 +28,18 @@ paganify_county_effect = {
 	if = {
 		limit = { exists = this.var:paganify_faith }
 		
-		# Add minority on holy site
-		if = {
-			limit = { NOT = { any_county_province = { barony = { is_holy_site_of = prev.faith } } } }
-			remove_list_variable = {
-				name = faith_minorities_small
-				target = faith
-			}
-			remove_list_variable = {
-				name = faith_minorities_large
-				target = faith
-			}
-		}
+		# # Add minority on holy site ##### SEA_MINS
+		# if = {
+		# 	limit = { NOT = { any_county_province = { barony = { is_holy_site_of = prev.faith } } } }
+		# 	remove_list_variable = {
+		# 		name = faith_minorities_small
+		# 		target = faith
+		# 	}
+		# 	remove_list_variable = {
+		# 		name = faith_minorities_large
+		# 		target = faith
+		# 	}
+		# }
 		
 		set_county_faith = this.var:paganify_faith
 		remove_list_variable = {

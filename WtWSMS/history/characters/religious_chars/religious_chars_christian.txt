@@ -9,7 +9,7 @@
 	diplomacy = 9
 	intrigue = 9
 	stewardship = 9
-	rite = "rabbinism"
+	rite = "second_temple_judaism"
 	culture = judean
 	8.1.1 = { birth = yes }
 	24.1.1 = {
@@ -47,7 +47,7 @@
 }
 JerusalemChurchSpecial000 = { #St. Jude
 	name = Yehudah
-	rite = rabbinism
+	rite = second_temple_judaism
 	culture = judean
 	trait = zealous
 	trait = diligent
@@ -85,7 +85,7 @@ JerusalemChurchSpecial000 = { #St. Jude
 
 145292 = { #St. Peter
 	name = "Simon"
-	rite = "rabbinism"
+	rite = "second_temple_judaism"
 	culture = "judean"
 	trait = "diligent"
 	trait = "patient"
@@ -131,7 +131,7 @@ JerusalemChurchSpecial000 = { #St. Jude
 	diplomacy = 9
 	intrigue = 5
 	stewardship = 5
-	rite = "rabbinism"
+	rite = "second_temple_judaism"
 	culture = "judean"
 	trait = "twin"
 	trait = "diligent"
@@ -174,7 +174,7 @@ JerusalemChurchSpecial000 = { #St. Jude
 	diplomacy = 3
 	intrigue = 6
 	stewardship = 6
-	rite = "rabbinism"
+	rite = "second_temple_judaism"
 	culture = "judean"
 	trait = "compassionate"
 	trait = "humble"
@@ -193,6 +193,47 @@ JerusalemChurchSpecial000 = { #St. Jude
 				CANONIZER = root
 				CANDIDATE = root
 				CONSECRATION_PROVINCE = province:5774 #Kabala; Albanopolis (or at least a major city); required
+				PRESET = yes
+			}
+			religion:christianity_religion = {
+				every_faith = {
+					limit = {
+						main_rite = { is_rite_enabled = yes }
+						NOT = { has_saint_character = root }
+					}
+					add_saint = { character = root }
+				}
+			}
+			faith:ebionite = { add_saint = { character = root } }
+		}
+	}
+}
+
+#### Disciples of the Apostles
+
+MarAddai = {
+	name = Addai
+	rite = second_temple_judaism
+	culture = syriac
+	10.1.1 = {
+		birth = yes
+		trait = intellect_good_3
+		trait = calm_voice
+	}
+	26.1.1 = {
+		trait = zealous
+		trait = diligent
+		trait = gregarious
+		trait = education_learning_4
+	}
+	33.4.1 = { rite = apostolic_christianity }
+	100.1.1 = {
+		death = yes
+		effect_even_if_dead = {
+			pam_canonize_saint_effect = {
+				CANONIZER = root
+				CANDIDATE = root
+				CONSECRATION_PROVINCE = province:4872 #Al-Bira, in Edessa
 				PRESET = yes
 			}
 			religion:christianity_religion = {
@@ -1690,6 +1731,52 @@ SyrianChurch001 = {
 }
 
 ### Arian Churches
+AriusThePresbyter = {
+	name = Areios
+	rite = arian
+	culture = libyan #Libyan descent
+	256.1.1 = {
+		birth = yes
+		trait = intellect_good_1
+		trait = tall
+		trait = calm_voice
+		culture = helleno_libyan
+	}
+	272.1.1 = {
+		trait = zealous
+		trait = gregarious
+		trait = diligent
+		trait = education_learning_4
+		trait = shrewd
+		trait = erudite
+		trait = theologian
+		trait = lifestyle_poet
+		trait = devoted
+	}
+	325.8.1 = {
+		trait = heresiarch #Not really, but that's the popular story
+		trait = herald
+	}
+	336.1.1 = {
+		death = { death_reason = death_dysentery }
+		trait = dysentery #Maybe poisoned, but had dysentery symptoms
+		effect_even_if_dead = {
+			pam_canonize_saint_effect = {
+				CANONIZER = root
+				CANDIDATE = root
+				CONSECRATION_PROVINCE = province:3763 #Chariopolis; no known location, but w/e
+				PRESET = yes
+			}
+			faith:arian = {
+				if = {
+					limit = { NOT = { has_saint_character = root } }
+					add_saint = { character = root }
+				}
+			}
+		}
+	}
+}
+
 GothicChurch000 = { #Ulfilas/Wulfila
 	name = Ulfilas
 	rite = gothic_rite

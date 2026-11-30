@@ -913,6 +913,10 @@ trigger_needed_events = {
 				bp_setup_priest_traits_effect = yes
 			}
 		}
+		every_ruler = {
+			limit = { government_has_flag = government_is_theocracy }
+			bp_setup_priest_traits_effect = yes
+		}
 	}
 }
 

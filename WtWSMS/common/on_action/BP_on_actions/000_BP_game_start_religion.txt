@@ -26,6 +26,7 @@ bp_game_start_religion = {
 bp_game_start_religion_after_lobby = {
 	on_actions = {
 		move_cathedrals_to_correct_baronies_and_set_buildings
+		set_character_personal_tenets
 	}
 }
 
@@ -581,6 +582,15 @@ move_cathedrals_to_correct_baronies_and_set_buildings = {
 				}
 				set_location = { location = title:b_yerevan.title_province }
 			}
+		}
+	}
+}
+
+set_character_personal_tenets = {
+	effect = {
+		if = {
+			limit = { exists = character:145226 }
+			character:145226 = { force_set_personal_tenet = tenet_miaphysitism_wtwsms }
 		}
 	}
 }
