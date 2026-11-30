@@ -79,7 +79,9 @@ doctrine_henotheist = { ##### WtWSMS New
 		}
 	}
 	
-	parameters = {}
+	parameters = {
+		more_tenets_unlocked #Loc Only
+	}
 	
 	special_parameters = { #Bascially Paganism in general
 		hostility_levels = {
@@ -244,6 +246,11 @@ doctrine_agnostic = { ##### WtWSMS New
 			same_family = astray
 			unrelated = astray
 		}
+	}
+	
+	character_modifier = {
+		prestige_level_impact_mult = 0.2
+		piety_level_impact_mult = -0.2
 	}
 }
 

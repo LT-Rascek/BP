@@ -325,3 +325,89 @@ tenet_khachkar = {
 		}
 	}
 }
+
+##### Removed Below this line #####
+
+tenet_monophysitism = {
+	icon = tenet_not_available
+
+	requires_dlc_flag = by_god_alone
+
+	visible = no
+
+	name = tenet_not_available
+
+	desc = tenet_not_available_desc
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	can_pick_as_personal_tenet = {
+		always = no
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_monophysitism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	divergence_multiplier = 1.0
+
+	character_modifier = {}
+
+	parameters = {}
+	
+	personal_tenet_parameters = {}
+
+	traits = {}
+}
+tenet_miaphysitism = {
+	icon = tenet_not_available
+
+	requires_dlc_flag = by_god_alone
+
+	visible = no
+
+	name = tenet_not_available
+
+	desc = tenet_not_available_desc
+
+	is_shown = {
+		always = no
+	}
+	can_pick = {
+		always = no
+	}
+	can_pick_as_personal_tenet = {
+		always = no
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_miaphysitism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	divergence_multiplier = 1.0
+
+	character_modifier = {}
+
+	parameters = {}
+
+	personal_tenet_parameters = {}
+
+	traits = {}
+}
+

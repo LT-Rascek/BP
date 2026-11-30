@@ -561,11 +561,63 @@ tenet_monothelitism = {
 
 ##### Christology Duplicates
 tenet_monophysitism_wtwsms = {
-	icon = tenet_two_nature
-	name = tenet_monophysitism_wtwsms_name
-	desc = tenet_monophysitism_wtwsms_desc
+	icon = tenet_monophysitism
 
-	is_shown = { always = no } #Availability to be triggered by event
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_name
+			}		
+			desc = tenet_monophysitism_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_desc
+			}
+			desc = tenet_monophysitism_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_historical_glossary
+			}
+			desc = tenet_monophysitism_default_historical_glossary
+		}
+	}
+
+	is_shown = {}
 
 	can_pick = {
 		religion = religion:christianity_religion
@@ -580,7 +632,7 @@ tenet_monophysitism_wtwsms = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_monophysitism_wtwsms }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
@@ -588,19 +640,28 @@ tenet_monophysitism_wtwsms = {
 	divergence_multiplier = 1.5
 
 	character_modifier = {
-		different_faith_opinion = 15
+		max_sway_schemes_add = 1
+		same_faith_opinion = 10
+		same_rite_county_opinion_add = 5
 	}
 
-	parameters = {}
+	parameters = {
+		zealot_vassals_much_more_common
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_modifier = {
+		monthly_piety_gain_per_happy_powerful_vassal_add = 0.25
+		monthly_legitimacy_add = 0.05
+		character_spiritual_fulfillment_gain_mult = 0.1
+	}
 
 	traits = {
+		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -664,7 +725,7 @@ tenet_miaphysitism_wtwsms = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_dyophysitism }
+			limit = { rite_has_tenet = tenet_miaphysitism_wtwsms }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
@@ -687,7 +748,6 @@ tenet_miaphysitism_wtwsms = {
 	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
 			humble = { weight = 15 scale = 1 }
 		}
@@ -744,7 +804,7 @@ tenet_adoptionism_wtwsms = {
 
 ##### Pneumatology
 tenet_pneumatomachian = {
-	icon = tenet_two_nature
+	icon = tenet_caged_bird
 	name = tenet_pneumatomachian_name
 	desc = tenet_pneumatomachian_desc
 
@@ -752,39 +812,45 @@ tenet_pneumatomachian = {
 
 	can_pick = {
 		religion = religion:christianity_religion
-		unique_christology_trigger = yes
 	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
+	can_pick_as_personal_tenet = {}
 
 	piety_cost = {
 		value = faith_tenet_cost_low
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_pneumatomachian }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		different_faith_opinion = -10
 	}
 
-	parameters = {}
+	parameters = {
+		tenet_pneumatomachian_theologian_bonuses
+		tenet_pneumatomachian_erudite_bonuses
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_modifier = {
+		max_political_schemes_add = 1
+		zealot_opinion = 10
+	}
+
+	personal_tenet_parameters = {
+		literalist_debate_enabled
+	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 	}
 }

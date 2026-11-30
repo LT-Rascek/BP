@@ -81,10 +81,8 @@ antiochian_rite = {
 	color = {0.5 0.25 1.00}
 	icon = christianity_maronite_cross_04
 
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_miaphysitism
-		fallback_tenet = tenet_asceticism
+	tenets = {
+		tenet_miaphysitism_wtwsms
 	}
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
@@ -112,10 +110,8 @@ ethiopian_rite = {
 	color = { 0.9 0.2 0.5 }
 	icon = christianity_ansata_cross_05
 
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_miaphysitism
-		fallback_tenet = tenet_communal_identity
+	tenets = {
+		tenet_miaphysitism_wtwsms
 	}
 	# The Meron and its consecration by the Abuna are a distinctively Ethiopian tradition.
 	tenet_selection_pair = {
@@ -146,16 +142,12 @@ armenian_rite = {
 
 	tenets = {
 		tenet_communal_identity
+		tenet_miaphysitism_wtwsms
 	}
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_khachkar
 		fallback_tenet = tenet_communion
-	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_miaphysitism
-		fallback_tenet = tenet_asceticism
 	}
 
 	doctrines = {
@@ -298,11 +290,7 @@ georgian_rite = {
 	tenets = {
 		tenet_adaptive
 		tenet_communion
-	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_miaphysitism
-		fallback_tenet = tenet_communal_identity
+		tenet_miaphysitism_wtwsms
 	}
 
 	doctrines = {
