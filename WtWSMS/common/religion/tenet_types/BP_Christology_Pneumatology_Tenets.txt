@@ -171,52 +171,6 @@ tenet_arianism = {
 		}
 	}
 }
-tenet_anomoeanism = {
-	icon = tenet_anomoeanism
-
-	name = tenet_anomoeanism_name
-	desc = tenet_anomoeanism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_anomoeanism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
 tenet_apollinarism = {
 	icon = tenet_apollinarism
 	name = tenet_apollinarism_name
@@ -307,100 +261,23 @@ tenet_eutychianism = {
 		}
 	}
 }
-tenet_nestorianism = {
-	icon = tenet_nestorianism
-	name = tenet_nestorianism_name
-	desc = tenet_nestorianism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_nestorianism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
-tenet_unitarianism = {
-	icon = tenet_unitarianism
-	name = tenet_unitarianism_name
-	desc = tenet_unitarianism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_unitarianism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
 tenet_modalism = {
 	icon = tenet_modalism
-	name = tenet_modalism_name
 	desc = tenet_modalism_desc
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { rite_has_parameter = liturgical_language_latin }
+				desc = tenet_modalism_latin_name
+			}
+			triggered_desc = {
+				trigger = { rite_has_parameter = liturgical_language_greek }
+				desc = tenet_modalism_greek_name
+			}
+			desc = tenet_modalism_name
+		}
+	}
 
 	is_shown = {}
 
@@ -422,23 +299,30 @@ tenet_modalism = {
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		same_faith_opinion = 10
 	}
 
-	parameters = {}
+	parameters = {
+		diplomacy_per_piety_level = 1 #General Unitarian feature, persuasiveness sort of thing
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		remove_perk_reset_blocker_on_selection
+		can_reset_perks_10_years
+		half_stress_from_perk_reset
+	}
+	
+	personal_tenet_modifier = {}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -513,12 +397,13 @@ tenet_doceticism = {
 		}
 	}
 }
-tenet_monothelitism = {
-	icon = tenet_monothelitism
-	name = tenet_monothelitism_name
-	desc = tenet_monothelitism_desc
+tenet_anomoeanism = {
+	icon = tenet_anomoeanism
 
-	is_shown = { always = no } #Availability to be triggered by event
+	name = tenet_anomoeanism_name
+	desc = tenet_anomoeanism_desc
+
+	is_shown = {}
 
 	can_pick = {
 		religion = religion:christianity_religion
@@ -533,7 +418,52 @@ tenet_monothelitism = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_anomoeanism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	divergence_multiplier = 1.5
+
+	character_modifier = {
+		different_faith_opinion = 15
+	}
+
+	parameters = {}
+
+	personal_tenet_parameters = {}
+
+	traits = {
+		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
+		virtues = {
+			humble = { weight = 15 scale = 1 }
+		}
+		sins = {
+			arbitrary = { weight = 15 scale = 1 }
+		}
+	}
+}
+tenet_nestorianism = {
+	icon = tenet_nestorianism
+	name = tenet_nestorianism_name
+	desc = tenet_nestorianism_desc
+
+	is_shown = {}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		unique_christology_trigger = yes
+	}
+	can_pick_as_personal_tenet = {
+		unique_christology_personal_trigger = yes
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_nestorianism }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
@@ -776,7 +706,7 @@ tenet_adoptionism_wtwsms = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_adoptionism_wtwsms }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}

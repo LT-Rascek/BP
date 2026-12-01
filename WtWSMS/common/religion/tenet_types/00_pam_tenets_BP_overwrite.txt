@@ -349,6 +349,7 @@ tenet_monophysitism = {
 		always = no
 	}
 
+
 	piety_cost = {
 		value = faith_tenet_cost_low
 
@@ -359,15 +360,33 @@ tenet_monophysitism = {
 		}
 	}
 
-	divergence_multiplier = 1.0
+	divergence_multiplier = 2
 
-	character_modifier = {}
+	character_modifier = {
+		monthly_piety_gain_mult = 0.1
+		monthly_piety_from_buildings_mult = 0.2
+	}
 
-	parameters = {}
+	parameters = {
+		tenet_monophysitism_theologian_bonus
+		tenet_monophysitism_stubborn_bonus
+		tenet_monophysitism_trusting_penalty
+	}
 	
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_monophysitism_conversion_conviction
+	}
 
-	traits = {}
+	traits = {
+		# Refused Council of Chalcedon (451): one-nature Christology held against imperial pressure.
+		virtues = {
+			stubborn = { weight = 15 scale = 1 }
+		}
+		# Reflexive trust in the Chalcedonian establishment is the personality that rejects monophysitism.
+		sins = {
+			trusting = { weight = 10 scale = 1 }
+		}
+	}
 }
 tenet_miaphysitism = {
 	icon = tenet_not_available
@@ -400,14 +419,29 @@ tenet_miaphysitism = {
 		}
 	}
 
-	divergence_multiplier = 1.0
+	divergence_multiplier = 1.5
 
-	character_modifier = {}
+	character_modifier = {
+		different_faith_opinion = 15
+	}
 
-	parameters = {}
+	parameters = {
+		tenet_miaphysitism_honest_bonus
+		tenet_miaphysitism_deceitful_penalty
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_miaphysitism_open_confession
+	}
 
-	traits = {}
+	traits = {
+		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
+		virtues = {
+			honest = { weight = 15 scale = 1 }
+		}
+		sins = {
+			deceitful = { weight = 15 scale = 1 }
+		}
+	}
 }
 

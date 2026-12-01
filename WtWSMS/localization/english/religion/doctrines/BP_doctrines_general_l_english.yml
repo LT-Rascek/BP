@@ -17,13 +17,14 @@
  doctrine_right_to_rule_sassanid_desc: "A ruler's authority comes from the blessings of the divine; the Church and the State are inseparable."
  doctrine_right_to_rule_sassanid_name: "Khvarenah"
  #Doctrine Parameters
- doctrine_parameter_hostility_override_doctrine_polytheist: "Considers [faiths|E] with the #V $doctrine_polytheist_name$#! Theism [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
- doctrine_parameter_hostility_override_doctrine_monist: "Considers [faiths|E] with the #V $doctrine_monist_name$#! Theism [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
  doctrine_parameter_hostility_override_doctrine_henotheist: "Considers [faiths|E] with the #V $doctrine_henotheist_name$#! Theism [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
+ doctrine_parameter_hostility_override_doctrine_monist: "Considers [faiths|E] with the #V $doctrine_monist_name$#! Theism [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
+ doctrine_parameter_hostility_override_doctrine_polytheist: "Considers [faiths|E] with the #V $doctrine_polytheist_name$#! Theism [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
  doctrine_parameter_hostility_override_doctrine_right_to_rule_nomadic: "Considers [faiths|E] with the #V $doctrine_right_to_rule_nomadic_name$#! $right_to_rule_group_name$ [doctrine|E] to be [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V]"
- doctrine_parameter_right_to_rule_feudal: "Enables adopting [feudal_government|E], with the #P $culture_era_late_antiquity$#! #V $innovation_hereditary_rule$#! [innovation|E]"
+ doctrine_parameter_more_tenets_unlocked: "Unlocks more [tenets|E] than #V $doctrine_monotheist_name$#! $doctrine_theism_name$ [doctrine|E]"
  doctrine_parameter_right_to_rule_clan: "Enables adopting [clan_government|E], with the #P $culture_era_late_antiquity$#! #V $innovation_hereditary_rule$#! [innovation|E]"
+ doctrine_parameter_right_to_rule_feudal: "Enables adopting [feudal_government|E], with the #P $culture_era_late_antiquity$#! #V $innovation_hereditary_rule$#! [innovation|E]"
  doctrine_parameter_right_to_rule_mandala: "Enables adopting [rajamandala_government|E], with the #P $culture_era_late_antiquity$#! #V $innovation_hereditary_rule$#! [innovation|E]"
  doctrine_parameter_right_to_rule_sassanid: "Enables adopting [iranian_dynastic_government|E], with the #P $culture_era_late_antiquity$#! #V $innovation_hereditary_rule$#! [innovation|E]"
- doctrine_parameter_more_tenets_unlocked: "Unlocks more [tenets|E] than #V $doctrine_monotheist_name$#! $doctrine_theism_name$ [doctrine|E]"
+ doctrine_parameter_traits_have_no_personal_tenet_effect: "[GetTrait('cynical').GetName( GetNullCharacter )]and [GetTrait('zealous').GetName( GetNullCharacter )] have no [personal_tenet|E] effect"
  
