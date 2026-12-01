@@ -147,11 +147,21 @@ bp_on_16th_birthday = {
 on_personal_tenet_gain = {
 	on_actions = {
 		adopting_modalism_tenet_effect
+		adopting_apollinarism_tenet_effect
 	}
 }
 
 adopting_modalism_tenet_effect = {
 	trigger = { has_personal_tenet_flag = remove_perk_reset_blocker_on_selection }
+	effect = {
+		if = {
+			limit = { has_character_flag = has_refunded_perks }
+			remove_character_flag = has_refunded_perks
+		}
+	}
+}
+adopting_apollinarism_tenet_effect = {
+	trigger = { has_personal_tenet_flag = tenet_apollinarism_scholar_trait }
 	effect = {
 		if = {
 			limit = { has_character_flag = has_refunded_perks }

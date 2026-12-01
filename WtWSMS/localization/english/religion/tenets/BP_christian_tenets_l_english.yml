@@ -28,17 +28,23 @@
  tenet_pelagianism_name: "Pelagianism"
  tenet_pneumatomachian_desc: "Belief that the Holy Spirit is not consubstantial with the Father and/or the Son, or even an outright rejection of the existence of the Holy Spirit. The most prominent example were the #italic Pnuematomachi#! or Macedonians in the late IVth and early Vth Centuries."
  tenet_pneumatomachian_name: "Pnuemareneomaism" #Pneuma/πνεῦμα  (Spirit) + Arenomai/ἀρνέομαι (Rejection)
+ tenet_apollinarism_name: "Apollinarism"
+ tenet_apollinarism_desc: "Christ, while having a human body and a sensitive soul, did not have a rational human mind, as the Divine Logos took its place."
  #Parameters
  doctrine_parameter_can_reset_perks_10_years: "Can reset [perks|E] every 10 years"
  doctrine_parameter_courtly_vassals_more_common: "[vassals|E] are more likely to have the [GetVassalStance( 'courtly' ).GetTextIcon][GetVassalStance( 'courtly' ).GetName] [vassal_stance|E]"
+ doctrine_parameter_cynical_provides_martial_over_learning: "[GetTrait('cynical').GetName( GetNullCharacter )] provides #P +2#! @skill_martial_icon! Martial instead of #P +2#! @skill_learning_icon! Learning"
  doctrine_parameter_diligent_losses_more_stress: "[GetTrait('diligent').GetName( GetNullCharacter )] characters loose stress more easily"
  doctrine_parameter_half_stress_from_perk_reset: "Resetting [perks|E] causes only half as much stress"
  doctrine_parameter_remove_perk_reset_blocker_on_selection: "Immediately enables perk reset if one has already reset their [perks|E]"
  doctrine_parameter_stress_breaks_grant_learning_xp: "[stress|E] breaks grant Learning [lifestyle|E] Experience Gain"
+ doctrine_parameter_tenet_apollinarism_scholar_trait: "$doctrine_parameter_tenet_scholasticism_scholar_trait$"
+ doctrine_parameter_tenet_apollinarism_zealous_fulfilment_nerf: "[GetTrait('zealous').GetName( GetNullCharacter )] has less [spiritual_fulfillment|E] loss"
  doctrine_parameter_tenet_pneumatomachian_erudite_bonuses: "[GetTrait('erudite').GetName( GetNullCharacter )] characters are more successful at [personal_schemes|E] and [hostile_schemes|E]"
  doctrine_parameter_tenet_pneumatomachian_theologian_bonuses: "[GetTrait('theologian').GetName( GetNullCharacter )] characters gain more [piety|E] and [prestige|E]"
  doctrine_parameter_tenet_wtsms_stress_breaks_wont_change_faith: "[stress|E] breaks will not trigger [rite|E] conversion options"
  doctrine_parameter_tenet_wtwsms_stress_breaks_remove_sins: "$doctrine_parameter_tenet_purgatory_stress_breaks_remove_sins$"
  doctrine_parameter_zealot_vassals_less_common: "[vassals|E] are less likely to have the [GetVassalStance( 'zealot' ).GetTextIcon][GetVassalStance( 'zealot' ).GetName] [vassal_stance|E]"
  doctrine_parameter_zealot_vassals_much_more_common: "[vassals|E] are #EMP much#! more likely to have the [GetVassalStance( 'zealot' ).GetTextIcon][GetVassalStance( 'zealot' ).GetName] [vassal_stance|E]"
+ doctrine_parameter_zealous_provides_learning_over_martial: "[GetTrait('zealous').GetName( GetNullCharacter )] provides #P +2#! @skill_learning_icon! Learning instead of #P +2#! @skill_martial_icon! Martial"
  

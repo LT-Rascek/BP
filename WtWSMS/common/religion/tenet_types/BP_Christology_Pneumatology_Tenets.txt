@@ -199,20 +199,31 @@ tenet_apollinarism = {
 	divergence_multiplier = 1.5
 
 	character_modifier = {
-		different_faith_opinion = 15
+		clergy_opinion = 5
 	}
 
-	parameters = {}
+	parameters = {
+		zealous_provides_learning_over_martial
+		cynical_provides_martial_over_learning
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_apollinarism_scholar_trait
+		tenet_apollinarism_zealous_fulfilment_nerf
+	}
+
+	personal_tenet_modifier = {
+		learning_per_stress_level = 2
+	}
 
 	traits = {
 		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			education_learning_5 = { weight = 30 scale = 1 }
+			education_learning_4 = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			education_learning_1 = { weight = 15 scale = 1 }
 		}
 	}
 }

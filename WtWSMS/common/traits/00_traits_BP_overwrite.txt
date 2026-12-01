@@ -1451,6 +1451,15 @@ cynical = {
 		parameter = traits_have_no_personal_tenet_effect
 		personal_tenet_slot_add = 1
 	}
+	rite_modifier = {
+		parameter = cynical_provides_martial_over_learning
+		martial = 2
+		learning = -2
+	}
+	rite_modifier = {
+		parameter = tenet_apollinarism_zealous_fulfilment_nerf
+		character_spiritual_fulfillment_loss_mult = 0.50
+	}
 	##### Changed from Vanilla ^^^^^
 
 	monthly_piety_gain_mult = -0.2
@@ -1523,6 +1532,11 @@ zealous = {
 	rite_modifier = {
 		parameter = traits_have_no_personal_tenet_effect
 		personal_tenet_slot_add = -1
+	}
+	rite_modifier = {
+		parameter = zealous_provides_learning_over_martial
+		martial = -2
+		learning = 2
 	}
 	##### Changed from Vanilla ^^^^^
 
