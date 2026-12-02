@@ -254,21 +254,29 @@ tenet_eutychianism = {
 
 	divergence_multiplier = 1.5
 
+	#Lesser version of Docetism, because of the overlap, but does not have the negative
+	#associations with the body
 	character_modifier = {
-		different_faith_opinion = 15
+		character_spiritual_fulfillment_loss_mult = -0.15
+		character_spiritual_fulfillment_gain_mult = 0.15
 	}
 
 	parameters = {}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		less_likely_to_become_infirm #Emphasis on Christ's divinity swallowing his humanity
+	}
+
+	personal_tenet_modifier = {
+		clergy_opinion = 10
+	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			patient = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			impatient = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -434,23 +442,28 @@ tenet_anomoeanism = {
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		same_rite_opinion = 10
 	}
 
-	parameters = {}
+	parameters = {
+		zealous_trait_more_common
+		literalism_holy_war_cb_active
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		bp_spiritual_fulfillment_from_converts
+	}
 
 	traits = {
 		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			zealous = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			arrogant = { weight = 15 scale = 1 }
 		}
 	}
 }

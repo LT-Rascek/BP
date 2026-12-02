@@ -1,4 +1,4 @@
-﻿##### Changed from Vanilla: extended via dharmachakra for hindus
+﻿##### Changed from Vanilla: extended to other deities
 set_bhakti_effect = {
 	# Remove any previous personal god relation.
 	
@@ -358,4 +358,85 @@ set_bhakti_effect = {
 	}
 
 	add_character_modifier = $BHAKTI$
+}
+
+##### Changed from Vanilla: Tied in our custom effects at the bottom
+conversion_tenet_acts_of_the_apostles_effect = {
+	scope:puppet_or_actor = {
+		if = {
+			limit = { # Legitimacy if core to the faith
+				rite = {
+					rite_has_parameter = tenet_acts_of_apostles_legitimacy_from_converts
+				}
+				is_valid_for_legitimacy_change = yes
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_legitimacy_tt
+				left_icon = scope:puppet_or_actor
+				add_legitimacy = minor_legitimacy_gain
+			}
+		}
+		if = {
+			limit = { # SP if personal tenet - converting the mighty pays more
+				has_personal_tenet_flag = tenet_acts_of_apostles_fulfillment_from_converts
+				scope:recipient ?= { is_landed = yes }
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt
+				left_icon = scope:puppet_or_actor
+				change_spiritual_fulfillment = major_spiritual_fulfillment_value
+			}
+		}
+		else_if = {
+			limit = {
+				has_personal_tenet_flag = tenet_acts_of_apostles_fulfillment_from_converts
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt
+				left_icon = scope:puppet_or_actor
+				change_spiritual_fulfillment = minor_spiritual_fulfillment_value
+			}
+		}
+		if = {
+			limit = { # Piety if core to the faith, scaled steeply by the convert's rank
+				rite = { rite_has_parameter = tenet_acts_of_apostles_piety_from_converts }
+				scope:recipient ?= { highest_held_title_tier >= tier_barony }
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_piety_tt
+				left_icon = scope:puppet_or_actor
+				add_piety = pam_acts_conversion_piety_value
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:is_puppet_action ?= yes
+			scope:puppet_or_actor = {
+				rite = { rite_has_parameter = tenet_acts_of_apostles_legitimacy_from_converts }
+				is_valid_for_legitimacy_change = yes
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_legitimacy_tt_puppeteer
+				left_icon = scope:puppet_or_actor
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:is_puppet_action ?= yes
+			scope:puppet_or_actor = { has_personal_tenet_flag = tenet_acts_of_apostles_fulfillment_from_converts }
+		}
+		scope:actor = {
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt_puppeteer
+				left_icon = scope:puppet_or_actor
+			}
+		}
+	}
+	##### Changed from Vanilla vvvvv
+	bp_spiritual_fulfillment_from_conversion_effect = yes
+	##### Changed from Vanilla ^^^^^
 }
