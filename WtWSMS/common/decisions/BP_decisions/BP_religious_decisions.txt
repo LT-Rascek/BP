@@ -1264,13 +1264,44 @@ automutiliation_decision = {
 			limit = { number_of_concubines > 0 }
 			every_concubine = { scope:actor = { remove_concubine = prev } }
 		}
-		show_as_tooltip = {
-			random_list = {
-				90 = {}
-				4 = { add_trait = ill }
-				3 = { add_trait = wounded_1 }
-				2 = { add_trait = wounded_2 }
-				1 = { add_trait = wounded_3 }
+		random_list = {
+			80 = {}
+			10 = { add_trait = wounded_1 }
+			8 = { add_trait = wounded_2 }
+			2 = { add_trait = wounded_3 }
+		}
+		#Stress
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					has_trait = zealous
+				}
+				add_stress = minor_stress_gain
+			}
+			25 = {
+				modifier = {
+					factor = 1.5
+					has_trait = zealous
+				}
+				add_stress = medium_stress_gain
+			}
+			15 = {
+				add_stress = major_stress_gain
+			}
+			07 = {
+				modifier = {
+					factor = 0.5
+					has_trait = zealous
+				}
+				add_stress = massive_stress_gain
+			}
+			03 = {
+				modifier = {
+					factor = 0
+					has_trait = zealous
+				}
+				add_stress = monumental_stress_gain
 			}
 		}
 	}

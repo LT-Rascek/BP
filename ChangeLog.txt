@@ -401,7 +401,6 @@ WtWSMS Tenets:
       - Martial Per Piety Level: +1
       - Prowess per Stress Level: +2
       - Advantage against Infidels: +3
-     
 
 Culture:
 - Bavlim culture use MENA clothing instead of Byzantine clothing
@@ -413,6 +412,10 @@ Innovations:
 - "State Religion" Classical Antiquity Innovation unlocks the "Demand Conversion" interaction with landed vassals in general
 
 Decisions:
+- "Pass Cultural Law" Decision will not refund 500 prestige now
+- "Automutilation" Decision:
+   - Has increased odds of wounding
+   - Will now give a random amount of stress, but more likely to be small if Zealous
 - "Consecrate Bloodline" Decision not available to Jews, as "House of David" Trait replaces it for Judaism
 - "Create a Head of Faith" decision modified
    - Requires State Religion Innovation
@@ -458,6 +461,9 @@ Tweaks:
 - Removed WtWSMS "Erudite" trait as Vanilla has overtaken it.
 
 Bugs:
+- Automutilation decision properly applies risk of wounding
+- Now that migration wars include some Men-At-Arms, the Migratory armies use supply
+- Fixed lack of interaction between the Messianic and other Halakha doctrines
 - Single county grants where the only holding is tribal will be tribal now for Roman governments
 - Fixed bug with "Revoke Federate" interaction
 - Fixed up some inaccurate law applications during successful revolts
