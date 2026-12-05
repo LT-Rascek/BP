@@ -3,9 +3,10 @@
 	name = tenet_egyptian_syncretism_name
 	desc = tenet_egyptian_syncretism_desc
 
-	is_shown = {}
-
 	can_pick = {
+		NOT = {
+			has_doctrine = special_doctrine_is_egyptian_faith
+		}
 		custom_description = {
 			text = polytheistic_or_henotheisitic_trigger
 			OR = {
@@ -13,8 +14,20 @@
 				doctrine:doctrine_henotheist = { is_in_list = selected_doctrines }
 			}
 		}
+		trigger_if = {
+			limit = { scope:actor ?= { is_ai = yes } }
+			scope:actor = { pam_ai_meaningful_egyptian_presence_trigger = yes }
+		}
 	}
-	can_pick_as_personal_tenet = {}
+	can_pick_as_personal_tenet = {
+		NOT = {
+			faith = { has_doctrine = special_doctrine_is_egyptian_faith }
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			pam_ai_meaningful_egyptian_presence_trigger = yes
+		}
+	}
 
 	piety_cost = {
 		value = faith_tenet_cost_low
@@ -26,25 +39,35 @@
 		}
 	}
 
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
 	parameters = {
+		#For loc:
 		egyptian_syncretic_actor
+		tenet_egyptian_syncretism_study_rite_bonus
+		unreformed_syncretic_conversion_malus_active
 	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_syncretism_invite_religious_exiles
+		tenet_syncretism_county_bonus
+		tenet_egyptian_syncretism_study_rite_bonus
+	}
+
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_is_egyptian_faith = astray
+		}
+		parameter_opinion_override = {
+			#Sync this to syncretic_mutual_opinion_bonus_value
+			egyptian_syncretic_recipient = 30
+		}
+	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			diligent = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			lazy = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -54,14 +77,30 @@ tenet_zoroastrian_syncretism = {
 	name = tenet_zoroastrian_syncretism_name
 	desc = tenet_zoroastrian_syncretism_desc
 
-	is_shown = {}
-
 	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
+		NOT = {
+			has_doctrine = special_doctrine_is_zoroastrian_faith
+		}
+		custom_description = {
+			text = polytheistic_or_henotheisitic_trigger
+			OR = {
+				doctrine:doctrine_polytheist = { is_in_list = selected_doctrines }
+				doctrine:doctrine_henotheist = { is_in_list = selected_doctrines }
+			}
+		}
+		trigger_if = {
+			limit = { scope:actor ?= { is_ai = yes } }
+			scope:actor = { pam_ai_meaningful_zoroastrian_presence_trigger = yes }
+		}
 	}
 	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
+		NOT = {
+			faith = { has_doctrine = special_doctrine_is_zoroastrian_faith }
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			pam_ai_meaningful_zoroastrian_presence_trigger = yes
+		}
 	}
 
 	piety_cost = {
@@ -74,25 +113,36 @@ tenet_zoroastrian_syncretism = {
 		}
 	}
 
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
 	parameters = {
+		#For loc:
 		zoroastrian_syncretic_actor
+		tenet_zoroastrian_syncretism_study_rite_bonus
+		unreformed_syncretic_conversion_malus_active
 	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_syncretism_invite_religious_exiles
+		tenet_syncretism_county_bonus
+		tenet_zoroastrian_syncretism_study_rite_bonus
+	}
+
+	special_parameters = {
+		hostility_level_override = {
+			special_doctrine_is_zoroastrian_faith = astray
+		}
+		parameter_opinion_override = {
+			#Sync this to syncretic_mutual_opinion_bonus_value
+			zoroastrian_syncretic_recipient = 30
+		}
+	}
 
 	traits = {
 		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			honest = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			sadistic = { weight = 10 scale = 1 }
 		}
 	}
 }

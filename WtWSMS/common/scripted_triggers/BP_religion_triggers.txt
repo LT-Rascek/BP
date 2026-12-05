@@ -158,3 +158,31 @@ check_if_rite_exists_trigger = {
 	}
 	trigger_else = { always = no }
 }
+
+pam_ai_meaningful_egyptian_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+		any_sub_realm_county = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+	}
+}
+
+pam_ai_meaningful_zoroastrian_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+		any_sub_realm_county = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+	}
+}
