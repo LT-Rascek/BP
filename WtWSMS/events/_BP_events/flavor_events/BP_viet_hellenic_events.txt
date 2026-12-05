@@ -4,15 +4,6 @@
 
 namespace = hellenic
 
-scripted_trigger hellenic_or_syncretic_trigger = {
-	faith = {
-		OR = {
-			has_tenet = tenet_hellenic_syncretism
-			religion = religion:hellenism_religion
-		}
-	}
-}
-
 # Trigger for classical myth events
 scripted_trigger hellenic_or_poetic_trigger = {
 	OR = {
@@ -23,11 +14,8 @@ scripted_trigger hellenic_or_poetic_trigger = {
 			has_trait = lifestyle_poet
 			# Is Greek/Roman/Syncretic
 			OR = {
-				faith = { has_tenet = tenet_hellenic_syncretism }
-				OR = {
-					knows_language = language_latin
-					knows_language = language_greek
-				}
+				knows_language = language_latin
+				knows_language = language_greek
 			}
 		}
 	}
@@ -267,7 +255,7 @@ scripted_trigger hellenic_502_bastard_child = {
 	}
 	exists = mother
 	exists = father
-	hellenic_or_syncretic_trigger = yes
+	religion = religion:hellenism_religion
 	father = {
 		has_dynasty = yes
 		is_married = yes
@@ -482,7 +470,7 @@ hellenic.503 = {
 	desc = hellenic.503.desc
 	
 	trigger = {
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	override_background = alley_night
@@ -816,11 +804,11 @@ hellenic.507 = {
 	
 	trigger = {
 		is_location_valid_for_travel_event_on_land = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		has_conventionally_ugly_trigger = no
 		location = {
 			exists = province_owner
-			faith = { hellenic_or_syncretic_trigger = yes }
+			religion = religion:hellenism_religion
 			OR = {
 				terrain = plains
 				terrain = mountains
@@ -980,7 +968,7 @@ hellenic.508 = {
 	
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	weight_multiplier = {
@@ -992,7 +980,7 @@ hellenic.508 = {
 						tier = tier_county
 						is_landless_type_title = no
 						culture = { has_cultural_pillar = heritage_byzantine }
-						hellenic_or_syncretic_trigger = yes
+						religion = religion:hellenism_religion
 						OR = {
 							county_control < 100
 							county_opinion <= 0
@@ -1019,7 +1007,7 @@ hellenic.508 = {
 				tier = tier_county
 				is_landless_type_title = no
 				culture = { has_cultural_pillar = heritage_byzantine }
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 				OR = {
 					county_control < 100
 					county_opinion <= 0
@@ -1090,7 +1078,7 @@ hellenic.509 = {
 	trigger = {
 		NOT = { has_character_modifier = VIET_curse_tablet }
 		is_landed_or_landless_administrative = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	weight_multiplier = {
@@ -1203,7 +1191,7 @@ scripted_trigger hellenic_510_maid_trigger = {
 	NOT = { has_character_flag = VIET_servant_binding_spell_servant }
 	is_attracted_to_gender_of = root
 	is_visibly_fertile = yes
-	hellenic_or_syncretic_trigger = yes
+	religion = religion:hellenism_religion
 	# Don't cheat with magic
 	NOR = {
 		is_married = yes
@@ -1260,7 +1248,7 @@ hellenic.510 = {
 		is_landed_or_landless_administrative = yes
 		NOT = { has_character_flag = VIET_servant_binding_spell }
 		NOT = { faith = { has_doctrine_parameter = witchcraft_illegal } } # Would be a much more serious crime
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		has_conventionally_ugly_trigger = no
 		any_courtier = {
 			hellenic_510_maid_trigger = yes
@@ -1428,7 +1416,7 @@ hellenic.512 = {
 	trigger = {
 		has_dlc_feature = royal_court
 		has_royal_court = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	weight_multiplier = {
@@ -1622,7 +1610,7 @@ hellenic.513 = {
 
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	weight_multiplier = {
@@ -1633,7 +1621,7 @@ hellenic.513 = {
 					limit = {
 						tier = tier_county
 						is_landless_type_title = no
-						hellenic_or_syncretic_trigger = yes
+						religion = religion:hellenism_religion
 					}
 					add = 1
 				}
@@ -1652,7 +1640,7 @@ hellenic.513 = {
 			limit = {
 				tier = tier_county
 				is_landless_type_title = no
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 			}
 			save_scope_as = county
 		}
@@ -1706,7 +1694,7 @@ hellenic.514 = {
 	content_source = dlc_WtWSMS
 	
 	trigger = {
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		NOT = { has_character_flag = VIET_follower_of_cybele_event }
 		any_courtier_or_guest = { hellenic_514_galli_courtier_trigger = yes }
 	}
@@ -1850,7 +1838,7 @@ hellenic.515 = {
 	content_source = dlc_WtWSMS
 	
 	trigger = {
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		OR = {
 			capital_county.faith ?= root.faith
 			this.domicile.domicile_location.county.faith ?= root.faith
@@ -2070,7 +2058,7 @@ hellenic.518 = {
 	
 	trigger = {
 		is_landed_or_landless_administrative = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		any_councillor = { has_council_position = councillor_court_chaplain }
 		NOT = { has_character_modifier = VIET_fanatic_tree }
 	}
@@ -2488,7 +2476,7 @@ scripted_trigger hellenic_523_valid_courtier_trigger = {
 	is_available_ai_adult = yes
 	knows_language = language_greek
 	OR = {
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		has_trait = lifestyle_poet
 	}
 }
@@ -2505,7 +2493,7 @@ hellenic.523 = {
 	trigger = {
 		is_landed_or_landless_administrative = yes
 		NOT = { has_character_flag = VIET_who_is_fairest_goddess }
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		OR = {
 			culture = { has_cultural_pillar = heritage_byzantine }
 			trigger_if = {
@@ -2728,11 +2716,11 @@ hellenic.527 = {
 	trigger = {
 		has_dlc_feature = royal_court
 		has_royal_court = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		faith_is_aniconic_trigger = no
 		any_courtier = {
 			is_available_ai_adult = yes
-			hellenic_or_syncretic_trigger = yes
+			religion = religion:hellenism_religion
 			faith_is_aniconic_trigger = no
 			has_court_event_flag = no
 		}
@@ -2783,7 +2771,7 @@ hellenic.527 = {
 			limit = {
 				is_available_ai_adult = yes
 				has_court_event_flag = no
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 			}
 			weight = {
 				base = 1
@@ -2828,12 +2816,12 @@ hellenic.528 = {
 	content_source = dlc_WtWSMS
 	
 	trigger = {
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		is_location_valid_for_travel_event_on_land = yes
 		location = {
 			exists = province_owner
 			faith = {
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 				faith_is_aniconic_trigger = no
 			}
 		}
@@ -3435,7 +3423,7 @@ hellenic.534 = {
 	
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 	}
 	
 	weight_multiplier = {
@@ -3571,7 +3559,7 @@ hellenic.535 = {
 		is_landed = yes
 		OR = {
 			faith.religion = religion:celtic_religion
-			hellenic_or_syncretic_trigger = yes
+			religion = religion:hellenism_religion
 		}
 		NOT = {
 			any_held_title = {
@@ -3592,7 +3580,7 @@ hellenic.535 = {
 						is_landless_type_title = no
 						OR = {
 							faith.religion = religion:celtic_religion
-							hellenic_or_syncretic_trigger = yes
+							religion = religion:hellenism_religion
 							faith_is_aniconic_trigger = no
 						}
 						title_province = { geographical_region = world_europe_west }
@@ -3619,7 +3607,7 @@ hellenic.535 = {
 				is_landless_type_title = no
 				OR = {
 					faith.religion = religion:celtic_religion
-					hellenic_or_syncretic_trigger = yes
+					religion = religion:hellenism_religion
 					faith_is_aniconic_trigger = no
 				}
 				title_province = { geographical_region = world_europe_west }
@@ -3646,7 +3634,7 @@ hellenic.535 = {
 
 scripted_trigger hellenic_536_oathbreaker_trigger = {
 	is_available_ai_adult = yes
-	hellenic_or_syncretic_trigger = yes
+	religion = religion:hellenism_religion
 	OR = {
 		has_trait = arbitrary
 		has_trait = ambitious
@@ -3670,7 +3658,7 @@ hellenic.536 = {
 	
 	trigger = {
 		is_landed_or_landless_administrative = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		culture = { has_cultural_parameter = heritage_group_romance }
 		any_courtier = { hellenic_536_oathbreaker_trigger = yes }
 	}
@@ -3854,7 +3842,7 @@ hellenic.538 = {
 
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		NOT = {
 			any_held_title = {
 				this.tier = tier_county
@@ -3872,7 +3860,7 @@ hellenic.538 = {
 					limit = {
 						tier = tier_county
 						is_landless_type_title = no
-						hellenic_or_syncretic_trigger = yes
+						religion = religion:hellenism_religion
 						title_province = {
 							OR = {
 								terrain = farmlands
@@ -3901,7 +3889,7 @@ hellenic.538 = {
 			limit = {
 				tier = tier_county
 				is_landless_type_title = no
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 				title_province = {
 					OR = {
 						terrain = farmlands
@@ -4369,7 +4357,7 @@ hellenic.543 = {
 
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		NOR = {
 			any_held_title = {
 				this.tier = tier_county
@@ -4390,7 +4378,7 @@ hellenic.543 = {
 						tier = tier_county
 						is_landless_type_title = no
 						is_coastal_county = yes
-						hellenic_or_syncretic_trigger = yes
+						religion = religion:hellenism_religion
 						title_province = { geographical_region = ghw_region_greece }
 						NOT = { has_county_modifier = VIET_glaucus_herb }
 					}
@@ -4415,7 +4403,7 @@ hellenic.543 = {
 				tier = tier_county
 				is_landless_type_title = no
 				is_coastal_county = yes
-				hellenic_or_syncretic_trigger = yes
+				religion = religion:hellenism_religion
 				title_province = { geographical_region = ghw_region_greece }
 				NOT = { has_county_modifier = VIET_glaucus_herb }
 			}
@@ -4664,7 +4652,7 @@ hellenic.545 = {
 	
 	trigger = {
 		is_landed = yes
-		hellenic_or_syncretic_trigger = yes
+		religion = religion:hellenism_religion
 		any_sub_realm_county = {
 			hellenic_faith_trigger = yes
 			title_province = { geographical_region = historic_roman_empire }
