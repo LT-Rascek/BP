@@ -1,7 +1,5 @@
 ﻿##### These are all religious decisions relating to changing Doctrines and Tenets of a faith
 
-########## ZOROASTRIAN DECISIONS ##########
-
 #Legalize Caucasian Christianity
 legalize_caucasian_christianity = {
 	picture = {
@@ -82,12 +80,6 @@ legalize_caucasian_christianity = {
 		base = 80 # 80% Chance in general (we want it to be likely to happen if conditions are right)
 		#Zealous and Ambitious required, also needs enough gold
 		
-		#Won't do if they can't pay
-		modifier = {
-			factor = 0
-			NOT = { gold >= tiny_gold_max_value }
-			NOT = { piety >= 250 }
-		}
 		#Won't do if zealous
 		modifier = {
 			factor = 0
@@ -107,6 +99,137 @@ legalize_caucasian_christianity = {
 		modifier = {
 			factor = 1.59 #sqrt(2.5) rounded up
 			has_trait = ambitious
+		}
+	}
+}
+
+#Integrating unreformed faiths
+romanize_realm_faith = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = BP_religious_decisions_major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	desc = romanize_realm_faith_desc
+	selection_tooltip = romanize_realm_faith_tooltip
+	
+	is_shown = {
+		rite = { rite_has_parameter = enables_integration_of_unreformed_faiths }
+		is_independent_ruler = yes
+		root.primary_title.tier >= tier_kingdom
+		any_realm_county = {
+			this.rite = {
+				has_a_rite_that_is_valid_for_romanize_faith_trigger = { TARGET_RITE = root.rite }
+			}
+		}
+	}
+	
+	is_valid = {
+		#Your rite is the main rite
+		rite = rite.faith.main_rite
+		#Have to control of your rite in some fashion
+		OR = {
+			custom_tooltip = {
+				text = you_are_head_of_rite
+				root = rite.head_of_rite
+			}
+			trigger_if = {
+				limit = { root.rite = { rite_has_doctrine = theocracy_temple_lease } }
+				custom_tooltip = {
+					text = your_hor_is_your_puppet
+					root = rite.head_of_rite.puppeteer
+				}
+			}
+		}
+		#Control the majority of some target faith that fits the bill
+		custom_description = {
+			text = you_control_a_majority_of_a_target_rite
+			any_religion_global = {
+				any_faith = {
+					any_faith_rite = {
+						has_a_rite_that_is_valid_for_romanize_faith_trigger = { TARGET_RITE = root.rite }
+						any_rite_county = {
+							percent > 0.5
+							this.holder.top_liege = root
+						}
+					}
+				}
+			}
+		}
+		#Add timer for once every 50 years in game
+		trigger_if = {
+			limit = { has_global_variable = romanized_a_faith_recently }
+			custom_description = {
+				subject = root
+				text = romanized_a_faith_recently
+				NOT = { has_global_variable = romanized_a_faith_recently }
+			}
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		piety >= 0
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		#For information as players drift rites
+		rite = { rite_has_doctrine = doctrine_polytheist }
+		rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		rite = { rite_has_doctrine = doctrine_mythic_literary }
+	}
+	
+	cost = {
+		#NB: can't make these dynamically based on number of counties of rite because
+		#that can't be determined until the `effect` step.
+		piety = 2500
+		treasury = {
+			value = 0
+			if = {
+				limit = { has_treasury = yes }
+				add = 1500
+			}
+		}
+		gold = {
+			value = 0
+			if = {
+				limit = { has_treasury = no }
+				add = 1500
+			}
+		}
+	}
+	
+	effect = {
+		set_global_variable = { name = romanized_a_faith_recently years = 50 }
+		root = { save_scope_as = romanizer }
+		show_as_tooltip = { romanize_faith_effect = yes }
+		trigger_event = { id = BP_religious_decisions_major.0201 }
+	}
+	
+	ai_potential = {
+		is_at_war = no
+	}
+	
+		ai_will_do = {
+		base = 50
+		
+		#Won't do if zealous
+		modifier = {
+			factor = 0
+			has_trait = zealous
+		}
+		#Arrogant halves the chance (Who do they think they are?!)
+		modifier = {
+			factor = 0.5
+			has_trait = arrogant
 		}
 	}
 }

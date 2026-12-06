@@ -239,3 +239,649 @@ celebrate_2000_year_anniversery_of_goths_effect = {
 		}
 	}
 }
+
+#Romanize Faith effects
+harmonize_main_doctrines_effect = {
+	#Remove unreformed
+	if = {
+		limit = { rite_has_doctrine = unreformed_faith_doctrine }
+		remove_rite_doctrine = unreformed_faith_doctrine
+	}
+	if = {
+		limit = { rite_has_doctrine = west_african_unreformed_faith_doctrine }
+		remove_rite_doctrine = west_african_unreformed_faith_doctrine
+	}
+	#Adopt Polytheism, Mythic-Literary, and Pluralistic
+	if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_polytheist } }
+		change_rite_doctrine = doctrine_polytheist
+	}
+	if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_mythic_literary } }
+		change_rite_doctrine = doctrine_mythic_literary
+	}
+	if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_pluralism_pluralistic } }
+		change_rite_doctrine = doctrine_pluralism_pluralistic
+	}
+	#Match Gender Law
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_gender_male_dominated }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_gender_male_dominated }
+		}
+		change_rite_doctrine = doctrine_gender_male_dominated
+	}
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_gender_equal }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_gender_equal }
+		}
+		change_rite_doctrine = doctrine_gender_equal
+	}
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_gender_female_dominated }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_gender_female_dominated }
+		}
+		change_rite_doctrine = doctrine_gender_female_dominated
+	}
+	#Match Clerical Law
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_theocracy_temporal }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+		}
+		change_rite_doctrine = doctrine_theocracy_temporal
+	}
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_theocracy_lay_clergy }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_theocracy_lay_clergy }
+		}
+		change_rite_doctrine = doctrine_theocracy_lay_clergy
+	}
+	#Handle Head of Faith Law
+	#If the head laws don't align, flip to no head for simplicity
+	if = {
+		limit = {
+			OR = {
+				NAND = {
+					rite_has_doctrine = doctrine_spiritual_head
+					scope:romanizer.rite = { rite_has_doctrine = doctrine_spiritual_head }
+				}
+				NAND = {
+					rite_has_doctrine = doctrine_temporal_head
+					scope:romanizer.rite = { rite_has_doctrine = doctrine_temporal_head }
+				}
+			}
+		}
+		change_rite_doctrine = doctrine_no_head
+	}
+}
+harmonize_marriage_doctrines_effect = {
+	#Marriage Type
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_monogamy }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_monogamy }
+		}
+		change_rite_doctrine = doctrine_monogamy
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_polygamy }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_polygamy }
+		}
+		change_rite_doctrine = doctrine_polygamy
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_concubines }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_concubines }
+		}
+		change_rite_doctrine = doctrine_concubines
+	}
+	#Divorce
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_divorce_disallowed }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_divorce_disallowed }
+		}
+		change_rite_doctrine = doctrine_divorce_disallowed
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_divorce_approval }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_divorce_approval }
+		}
+		change_rite_doctrine = doctrine_divorce_approval
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_divorce_allowed }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_divorce_allowed }
+		}
+		change_rite_doctrine = doctrine_divorce_allowed
+	}
+	#Bastardry
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_bastardry_none }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_bastardry_none }
+		}
+		change_rite_doctrine = doctrine_bastardry_none
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_bastardry_legitimization }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_bastardry_legitimization }
+		}
+		change_rite_doctrine = doctrine_bastardry_legitimization
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_bastardry_all }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_bastardry_all }
+		}
+		change_rite_doctrine = doctrine_bastardry_all
+	}
+	#Consanguinity
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_consanguinity_dynastic }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_consanguinity_dynastic }
+		}
+		change_rite_doctrine = doctrine_consanguinity_dynastic
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_consanguinity_restricted }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_consanguinity_restricted }
+		}
+		change_rite_doctrine = doctrine_consanguinity_restricted
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_consanguinity_cousins }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_consanguinity_cousins }
+		}
+		change_rite_doctrine = doctrine_consanguinity_cousins
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece }
+		}
+		change_rite_doctrine = doctrine_consanguinity_aunt_nephew_and_uncle_niece
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_consanguinity_unrestricted }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_consanguinity_unrestricted }
+		}
+		change_rite_doctrine = doctrine_consanguinity_unrestricted
+	}
+}
+harmonize_criminal_doctrines_effect = {
+	#Crimes shift one towards the main rite
+	
+	#Homosexuality
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_homosexuality_crime } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_homosexuality_accepted }
+			change_rite_doctrine = doctrine_homosexuality_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_homosexuality_shunned }
+			change_rite_doctrine = doctrine_homosexuality_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_homosexuality_shunned }
+			NOT = { rite_has_doctrine = doctrine_homosexuality_shunned }
+		}
+		change_rite_doctrine = doctrine_homosexuality_shunned
+	}
+	else_if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_homosexuality_accepted } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_homosexuality_shunned }
+			change_rite_doctrine = doctrine_homosexuality_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_homosexuality_crime }
+			change_rite_doctrine = doctrine_homosexuality_shunned
+		}
+	}
+	#Deviancy
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_deviancy_crime } }
+		if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_deviancy_virtuous
+					rite_has_doctrine = doctrine_deviancy_accepted
+				}
+			}
+			change_rite_doctrine = doctrine_deviancy_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_deviancy_shunned }
+			change_rite_doctrine = doctrine_deviancy_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_deviancy_shunned }
+			NOT = { rite_has_doctrine = doctrine_deviancy_shunned }
+		}
+		change_rite_doctrine = doctrine_deviancy_shunned
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_deviancy_accepted }
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_deviancy_virtuous }
+			}
+		}
+		if = {
+			limit = { rite_has_doctrine = doctrine_deviancy_shunned }
+			change_rite_doctrine = doctrine_deviancy_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_deviancy_crime }
+			change_rite_doctrine = doctrine_deviancy_shunned
+		}
+	}
+	#Male Adultery
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_men_crime } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_adultery_men_accepted }
+			change_rite_doctrine = doctrine_adultery_men_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_adultery_men_shunned }
+			change_rite_doctrine = doctrine_adultery_men_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_men_shunned }
+			NOT = { rite_has_doctrine = doctrine_adultery_men_shunned }
+		}
+		change_rite_doctrine = doctrine_adultery_men_shunned
+	}
+	else_if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_men_accepted } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_adultery_men_shunned }
+			change_rite_doctrine = doctrine_adultery_men_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_adultery_men_crime }
+			change_rite_doctrine = doctrine_adultery_men_shunned
+		}
+	}
+	#Female Adultery
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_women_crime } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_adultery_women_accepted }
+			change_rite_doctrine = doctrine_adultery_women_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_adultery_women_shunned }
+			change_rite_doctrine = doctrine_adultery_women_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_women_shunned }
+			NOT = { rite_has_doctrine = doctrine_adultery_women_shunned }
+		}
+		change_rite_doctrine = doctrine_adultery_women_shunned
+	}
+	else_if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_adultery_women_accepted } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_adultery_women_shunned }
+			change_rite_doctrine = doctrine_adultery_women_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_adultery_women_crime }
+			change_rite_doctrine = doctrine_adultery_women_shunned
+		}
+	}
+	#Witchcraft
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_witchcraft_crime } }
+		if = {
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_witchcraft_virtuous
+					rite_has_doctrine = doctrine_witchcraft_accepted
+				}
+			}
+			change_rite_doctrine = doctrine_witchcraft_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			change_rite_doctrine = doctrine_witchcraft_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			NOT = { rite_has_doctrine = doctrine_witchcraft_shunned }
+		}
+		change_rite_doctrine = doctrine_witchcraft_shunned
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_witchcraft_accepted }
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_witchcraft_virtuous }
+			}
+		}
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			change_rite_doctrine = doctrine_witchcraft_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			change_rite_doctrine = doctrine_witchcraft_shunned
+		}
+	}
+	#Kinslaying
+	if = {
+		limit = {
+			OR = {
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime }
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_extended_family_crime }
+				scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_close_kin_crime }
+			}
+		}
+		if = {
+			limit = { rite_has_doctrine = doctrine_kinslaying_accepted }
+			change_rite_doctrine = doctrine_kinslaying_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_kinslaying_shunned }
+			change_rite_doctrine = doctrine_kinslaying_close_kin_crime
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_shunned }
+			NOT = { rite_has_doctrine = doctrine_kinslaying_shunned }
+		}
+		change_rite_doctrine = doctrine_kinslaying_shunned
+	}
+	else_if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_accepted } }
+		if = {
+			OR = {
+				rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+				rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+				rite_has_doctrine = doctrine_kinslaying_close_kin_crime
+			}
+			change_rite_doctrine = doctrine_kinslaying_shunned
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_kinslaying_shunned }
+			change_rite_doctrine = doctrine_kinslaying_accepted
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			change_rite_doctrine = doctrine_kinslaying_shunned
+		}
+	}
+}
+harmonize_clerical_doctrines_effect = {
+	#Clerical Gender
+	if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_gender_male_only } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_clerical_gender_female_only }
+			change_rite_doctrine = doctrine_clerical_gender_either
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_clerical_gender_either }
+			change_rite_doctrine = doctrine_clerical_gender_male_only
+		}
+	}
+	else_if = {
+		limit = {
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_gender_either }
+			NOT = { rite_has_doctrine = doctrine_clerical_gender_either }
+		}
+		change_rite_doctrine = doctrine_clerical_gender_either
+	}
+	else_if = {
+		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_gender_female_only } }
+		if = {
+			limit = { rite_has_doctrine = doctrine_clerical_gender_either }
+			change_rite_doctrine = doctrine_clerical_gender_female_only
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_clerical_gender_male_only }
+			change_rite_doctrine = doctrine_clerical_gender_either
+		}
+	}
+	#Clerical Marriage
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_marriage_allowed }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_marriage_allowed }
+		}
+		change_rite_doctrine = doctrine_clerical_marriage_allowed
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_marriage_disallowed }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_marriage_disallowed }
+		}
+		change_rite_doctrine = doctrine_clerical_marriage_disallowed
+	}
+	#Clerical Appointment
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_succession_temporal_appointment }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_succession_temporal_appointment }
+		}
+		change_rite_doctrine = doctrine_clerical_succession_temporal_appointment
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_succession_spiritual_appointment }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_succession_spiritual_appointment }
+		}
+		change_rite_doctrine = doctrine_clerical_succession_spiritual_appointment
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment }
+		}
+		change_rite_doctrine = doctrine_clerical_succession_temporal_fixed_appointment
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment }
+		}
+		change_rite_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+	}
+	#Monasticism
+	if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_monasticism_encouraged }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_monasticism_encouraged }
+		}
+		change_rite_doctrine = doctrine_monasticism_encouraged
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_monasticism_accepted }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_monasticism_accepted }
+		}
+		change_rite_doctrine = doctrine_monasticism_accepted
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_monasticism_absent }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_monasticism_absent }
+		}
+		change_rite_doctrine = doctrine_monasticism_absent
+	}
+	else_if = {
+		limit = {
+			NOT = { rite_has_doctrine = doctrine_monasticism_forbidden }
+			scope:romanizer.rite = { rite_has_doctrine = doctrine_monasticism_forbidden }
+		}
+		change_rite_doctrine = doctrine_monasticism_forbidden
+	}
+}
+harmonize_tenets_effect = {
+	#Do any implicit downgrades first
+	if = {
+		limit = { rite_has_tenet = tenet_ethnic_religion }
+		remove_rite_tenet = tenet_ethnic_religion
+		add_rite_tenet = tenet_communal_identity
+	}
+	change_rite_divergence = {
+		min_value = 90
+		override_tenets_first = yes
+		include_unknown = no
+		character = scope:romanizer
+		max_tenets = 3
+	}
+}
+
+romanize_faith_effect = {
+	#Pick the largest unreformed faith in your realm
+	hidden_effect = {
+		save_temporary_scope_as = the_char
+		ordered_religion_global = {
+			limit = {
+				save_temporary_scope_as = the_religion
+				scope:romanizer = {
+					any_realm_county = {
+						this.religion = scope:the_religion
+						this.rite = {
+							has_a_rite_that_is_valid_for_romanize_faith_trigger = {
+								TARGET_RITE = scope:romanizer.rite
+							}
+						}
+					}
+				}
+			}
+			order_by = romanize_faith_select_religion
+			ordered_faith = {
+				limit = {
+					any_faith_county = {
+						this.holder.top_liege = scope:romanizer
+						this.rite = {
+							has_a_rite_that_is_valid_for_romanize_faith_trigger = {
+								TARGET_RITE = scope:romanizer.rite
+							}
+						}
+					}
+				}
+				order_by = romanize_faith_select_faith
+				ordered_faith_rite = {
+					limit = {
+						any_rite_county = {
+						this.holder.top_liege = scope:romanizer
+							rite = {
+								has_a_rite_that_is_valid_for_romanize_faith_trigger = {
+									TARGET_RITE = scope:romanizer.rite
+								}
+							}
+						}
+					}
+					order_by = romanize_faith_select_rite
+					this = { save_scope_as = the_target_rite }
+					this.faith = { save_scope_as = the_old_faith }
+				}
+			}
+		}
+	}
+	#Shift the target to the Roman Faith
+	scope:the_target_rite = {
+		#Harmonize doctrines to reduce deviancy before letting game engine try to do so
+		harmonize_main_doctrines_effect = yes
+		harmonize_marriage_doctrines_effect = yes
+		harmonize_criminal_doctrines_effect = yes
+		harmonize_clerical_doctrines_effect = yes
+		#Handle Sacraments (Must be after the other changes)
+		if = {
+			limit = {
+				rite_has_doctrine doctrine_sacraments_central
+				NOR = {
+					rite_has_doctrine = doctrine_temporal_head
+					rite_has_doctrine = doctrine_spiritual_head
+				}
+			}
+			change_rite_doctrine = doctrine_sacraments_absent
+		}
+		#Tenet reform
+		harmonize_tenets_effect = yes
+		#Finally shift the faith
+		custom_tooltip = {
+			text = the_faith_shifts_to_our_faith
+			subject = scope:romanizer
+			scope:romanizer.faith = { save_temporary_scope_as = the_faith }
+			set_parent_faith = {
+				target = scope:romanizer.faith
+				main = no
+				include_derived = no
+			}
+		}
+		#Liturgical Language tweak (for funsies); has to be after the actual shift though
+		if = {
+			limit = { rite_has_liturgical_language_trigger = no }
+			if = { #Latin
+				limit = { scope:romanizer.rite = { rite_has_parameter = liturgical_language_latin } }
+				change_rite_doctrine = doctrine_hellenic_pagan_liturgical_language_latin
+			}
+			else_if = { #Greek
+				limit = { scope:romanizer.rite = { rite_has_parameter = liturgical_language_greek } }
+				change_rite_doctrine = doctrine_hellenic_pagan_liturgical_language_greek
+			}
+		}
+	}
+	#Shift other faiths towards fundamentalism, gain fervor, &c.
+	if = {
+		limit = { scope:the_old_faith = { any_faith_rite = { count > 1 } } }
+		scope:the_old_faith = {
+			every_faith_rite = {
+				if = {
+					limit = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+					change_rite_doctrine = doctrine_pluralism_righteous
+				}
+				else_if = {
+					limit = { rite_has_doctrine = doctrine_pluralism_righteous }
+					change_rite_doctrine = doctrine_pluralism_fundamentalist
+				}
+			}
+			change_fervor = 25
+		}
+	}
+	#Record in the Chronicle
+	situation:BP_chronicle = {
+		record_situation_special_event = {
+			key = situation_chronicle_romanization_of_faith_entry
+			phase = major_religion
+			variables = {
+				char = scope:romanizer
+				old_faith = scope:the_old_faith
+				target_rite = scope:the_target_rite
+			}
+		}
+	}
+}

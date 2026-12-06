@@ -358,3 +358,28 @@ controlled_faith_counties_percentage = {
 	value = number_of_controlled_faith_counties
 	divide = number_of_faith_counties
 }
+
+#Romanizing a Faith
+romanize_faith_select_religion = {
+	value = 0
+	scope:the_char = {
+		every_realm_county = {
+			limit = { this.religion = scope:the_religion }
+			add = 1
+		}
+	}
+}
+romanize_faith_select_faith = {
+	value = 0
+	every_faith_county = {
+		limit = { this.holder.top_liege = root }
+		add = 1
+	}
+}
+romanize_faith_select_rite = {
+	value = 0
+	every_rite_county = {
+		limit = { this.holder.top_liege = root }
+		add = 1
+	}
+}

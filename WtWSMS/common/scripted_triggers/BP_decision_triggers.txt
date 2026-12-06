@@ -90,3 +90,10 @@ unique_patron_god_religion_trigger = {
 		rite ?= rite:lamaism
 	}
 }
+
+has_a_rite_that_is_valid_for_romanize_faith_trigger = {
+	save_temporary_scope_as = the_rite
+	scope:the_rite = { rite_has_parameter = unreformed }
+	scope:the_rite = { rite_has_doctrine = doctrine_polytheist }
+	NOT = { scope:the_rite.faith.religion = $TARGET_RITE$.religion }
+}

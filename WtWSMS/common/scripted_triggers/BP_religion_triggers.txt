@@ -186,3 +186,24 @@ pam_ai_meaningful_zoroastrian_presence_trigger = {
 		}
 	}
 }
+
+rite_has_liturgical_language_trigger = {
+	OR = {
+		rite_has_parameter = liturgical_language_aramaic
+		rite_has_parameter = liturgical_language_armenian
+		rite_has_parameter = liturgical_language_avestan
+		rite_has_parameter = liturgical_language_chinese
+		rite_has_parameter = liturgical_language_coptic
+		rite_has_parameter = liturgical_language_ethiopic
+		rite_has_parameter = liturgical_language_gothic
+		rite_has_parameter = liturgical_language_greek
+		rite_has_parameter = liturgical_language_israelite
+		rite_has_parameter = liturgical_language_latin
+		rite_has_parameter = liturgical_language_magadhan
+		rite_has_parameter = liturgical_language_sanskrit
+	}
+}
+
+tenet_is_forbidden_by_rite_trigger = {
+	has_tenet_status = { tenet = $TENET$ status = forbidden }
+}
