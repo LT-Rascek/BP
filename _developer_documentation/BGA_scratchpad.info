@@ -31,8 +31,6 @@ Religion:
 =======================
 Third Order Sweep (AKA additional chrome):
 -----------------------
-Actual Fix to the Georgian Church getting destroyed at start
-
 General Mechanics:
 - Theocratic Faiths should not have non-theocrats as head of rite?
 
@@ -55,10 +53,6 @@ Holy Orders:
 	- Augustinian Canons exist as a monastic order
 - Names of Antiochene, Maronite, Hayk Monks are incorrect
 
-History:
-- Review all character rites (ugh)
-- Tenet history for all faiths in the game...
-
 Game Concepts:
 - General Game Concept Cleanup
 
@@ -72,24 +66,12 @@ GUI:
 
 Localizations:
 - Fixup existing religion localizations and resort
-- Literalist Debate needs customized localization for various things (Philosophy, Complex Exegesis, &c.)
 - Insular Celtic using St. Patrick? If so, fix.
 
 Religions:
 - Functional holy sites (aka add various artifacts)
-- Move Hepthalite religion to be a faith in the steppe religion? Highly Syncretized version perhaps.
-- convert_christian_chars_to_rites
 - Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
-- Review faith_creation_events.1001 for all new tenets
-- Hellenic Paganism Doctrine unlocks ability to shift faiths into the Hellenic milieu
-- Mystery naming hookup for Mystery Religion Tenet
-- Romans get ability to fold faiths into the faith (explains gallic paganism)
 - Game rule whether to apply Patristic interpretation on things like Messalian et al. or our more neutral version
-- Numerology Special Effect for Children
-- Add some special type of flag (possibly a straight GUI tenet lookup) to highlight different types of Tenets (Eucharistic, Soteriology, Christology) for easy user identification
-- Tweak Preservation doctrines so they are visible and selectable, with appropriate requirements
-- Total Depravity should get more benefits for positive fulfilment and more maluses for negative fulfilment
-- Review the weights and scales for all virtues and sins
 
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
@@ -97,16 +79,23 @@ CBs:
 Localization:
 - Kushite Pagan Deity Locs
 
+=======================
+0.4.0: Final
+-----------------------
+
 General Review:
 - Odacer (just him) is _slow_ in the religion view, but only for certain faiths
-- "Might want to rework existing religions (Peristani et al) since it's no longer strictly required
-   to have everything in it's own file"
-- Split Berber Religion from North African as they are really distinct traditions
-- Remove the 00_*_Overwrite Religions where applicable and replace with at start doctrine modifications
+
+History:
+- Tenet history for all faiths in the game...
 
 =======================
 0.4.1:
 -----------------------
+
+History:
+- Review all character rites (ugh)
+	- convert_christian_chars_to_rites gets replaced
 
 Decisions:
 - Organized faith variant of Integrate Unrefromed Faith
@@ -124,7 +113,14 @@ Activities:
 Tenets:
 - tenet_fertility_cult, tenet_monothelitism, tenet_unitarianism
 
+GUI:
+- Add some special type of flag (possibly a straight GUI tenet lookup) to highlight different types of Tenets (Eucharistic, Soteriology, Christology) for easy user identification
+
 Religion:
+- Numerology Special Effect for Children
+- Mystery naming hookup for Mystery Religion Tenet
+- Review the weights and scales for all virtues and sins
+- Move Hepthalite religion to be a faith in the steppe religion? Highly Syncretized version perhaps.
 - Nabatean Paganism
 - Split Messalianism into Messalianism, Martyrians, and Marcianists (future)
 - Split Celtic Paganism into Insular, Continental:
@@ -141,6 +137,15 @@ Mechanics:
 
 Scripted Triggers:
 - BP_title_creation_triggers and every trigger linked within
+
+General Review:
+- "Might want to rework existing religions (Peristani et al) since it's no longer strictly required
+   to have everything in it's own file"
+- Split Berber Religion from North African as they are really distinct traditions
+- Remove the 00_*_Overwrite Religions where applicable and replace with at start doctrine modifications
+
+Bugs:
+- Actual Fix to the Georgian Church getting destroyed at start
 
 =======================
 MINORITIES:

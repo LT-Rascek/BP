@@ -1,0 +1,139 @@
+﻿#########################
+# Literalism tenets
+# by Ewan Cowhig Croft
+#########################
+
+#Engage in literalist debate.
+#by Ewan Cowhig Croft
+literalist_debate_interaction = {
+	icon = religious
+	category = interaction_category_religion
+	##### Changed from Vanilla vvvvv
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:actor.rite = { rite_has_tenet = tenet_philsophical_movement } }
+				desc = literalist_debate_interaction_tenet_philsophical_movement
+			}
+			triggered_desc = {
+				trigger = { scope:actor.rite = { rite_has_tenet = tenet_complex_exegesis } }
+				desc = literalist_debate_interaction_tenet_complex_exegesis
+			}
+			desc = literalist_debate_interaction
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:actor.rite = { rite_has_tenet = tenet_philsophical_movement } }
+				desc = literalist_debate_interaction_desc_tenet_philsophical_movement
+			}
+			triggered_desc = {
+				trigger = { scope:actor.rite = { rite_has_tenet = tenet_complex_exegesis } }
+				desc = literalist_debate_interaction_desc_tenet_complex_exegesis
+			}
+			desc = literalist_debate_interaction_desc
+		}
+	}
+	##### Changed from Vanilla ^^^^^
+
+	is_shown = {
+		scope:puppet_or_actor != scope:recipient
+		scope:puppet_or_actor.rite ?= {
+			rite_has_parameter = literalist_debate_enabled
+		}
+		scope:recipient = {
+			is_playable_character = yes
+			OR = {
+				liege ?= scope:puppet_or_actor	#You may debate direct vassals.
+				liege ?= scope:puppet_or_actor.liege	#You may debate vassals with whom you share a liege.
+				scope:puppet_or_actor.liege ?= scope:recipient	#You may debate your direct liege.
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:puppet_or_actor = {
+			is_available_adult = yes
+			NOT = {
+				is_at_war_with = scope:recipient
+			}
+		}
+		scope:recipient = {
+			faith = scope:puppet_or_actor.faith
+			is_available_adult = yes
+			NOT = { has_strong_hook = scope:puppet_or_actor }
+		}
+		custom_description = {
+			text = literalist_debate_interaction_has_been_debated
+			object = scope:recipient
+			scope:recipient = {
+				NOT = { has_character_modifier = used_literalist_debate_modifier } #To prevent back and forth & back-to-back challenges
+				NOT = { has_character_modifier = literally_debated_modifier }
+			}
+		}
+		custom_description = {
+			text = literalist_debate_timing
+			scope:puppet_or_actor = {
+				NOT = { has_character_modifier = used_literalist_debate_modifier }
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		hidden_effect = {
+			scope:puppet_or_actor = {
+				add_character_modifier = {
+					modifier = used_literalist_debate_modifier
+					years = 2
+				}
+			}
+			scope:recipient = {
+				trigger_event = { id = religious_interaction.2400 }
+				add_character_modifier = {
+					modifier = literally_debated_modifier
+					years = 10
+				}
+			}
+		}
+		if = {
+			limit = { scope:actor = scope:puppet_or_actor }
+			custom_tooltip = literalist_debate_interaction.tt_modifiers
+		}
+		else = {
+			custom_tooltip = literalist_debate_interaction.tt_modifiers_puppeteer
+		}
+		scope:puppet_or_actor = {
+			stress_and_fulfillment_impact = {
+				cynical = minor_stress_impact_gain
+			}
+			if = {
+				limit = { scope:actor = scope:puppet_or_actor }
+				custom_tooltip = literalist_debate_interaction.tt_winnings_actor
+			}
+			else = {
+				custom_tooltip = literalist_debate_interaction.tt_winnings_actor_puppeteer
+			}
+		}
+		scope:recipient = {
+			if = {
+				limit = { scope:actor = scope:puppet_or_actor }
+				custom_tooltip = literalist_debate_interaction.tt_winnings_recipient
+			}
+			else = {
+				custom_tooltip = literalist_debate_interaction.tt_winnings_recipient_puppeteer
+			}
+		}
+
+		# If we're a clan this interaction affects unity
+		add_clan_unity_interaction_effect = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
+			VALUE = medium_unity_loss
+			DESC = clan_unity_literalist_debate.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+}

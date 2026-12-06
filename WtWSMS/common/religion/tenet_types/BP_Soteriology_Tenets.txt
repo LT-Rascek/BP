@@ -11,6 +11,10 @@ tenet_pelagianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_soteriology_trigger = yes
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
 	}
 	can_pick_as_personal_tenet = {
 		unique_soteriology_personal_trigger = yes
@@ -80,6 +84,10 @@ tenet_total_depravity = {
 				doctrine:doctrine_kinslaying_accepted = { is_in_list = selected_doctrines }
 				doctrine:doctrine_kinslaying_shunned = { is_in_list = selected_doctrines }
 			}
+		}
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 		}
 	}
 	can_pick_as_personal_tenet = {
@@ -158,6 +166,13 @@ tenet_antinomianism = {
 			OR = {
 				doctrine:doctrine_witchcraft_accepted = { is_in_list = selected_doctrines }
 				doctrine:doctrine_witchcraft_virtuous = { is_in_list = selected_doctrines }
+			}
+		}
+		custom_description = {
+			text = requires_scriptural_basis_trigger
+			OR = {
+				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
+				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 			}
 		}
 	}

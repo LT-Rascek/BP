@@ -42,6 +42,12 @@
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -127,6 +133,12 @@ tenet_arianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -181,6 +193,12 @@ tenet_apollinarism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -205,11 +223,11 @@ tenet_apollinarism = {
 	parameters = {
 		zealous_provides_learning_over_martial
 		cynical_provides_martial_over_learning
+		tenet_apollinarism_zealous_fulfilment_nerf
 	}
 
 	personal_tenet_parameters = {
 		tenet_apollinarism_scholar_trait
-		tenet_apollinarism_zealous_fulfilment_nerf
 	}
 
 	personal_tenet_modifier = {
@@ -237,6 +255,12 @@ tenet_eutychianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -303,6 +327,12 @@ tenet_modalism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -370,6 +400,12 @@ tenet_doceticism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -427,6 +463,12 @@ tenet_anomoeanism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -477,6 +519,12 @@ tenet_nestorianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -584,6 +632,12 @@ tenet_monophysitism_wtwsms = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -676,6 +730,12 @@ tenet_miaphysitism_wtwsms = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -728,6 +788,12 @@ tenet_pneumatomachian = {
 
 	can_pick = {
 		religion = religion:christianity_religion
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {}
 
@@ -757,9 +823,7 @@ tenet_pneumatomachian = {
 		zealot_opinion = 10
 	}
 
-	personal_tenet_parameters = {
-		literalist_debate_enabled
-	}
+	personal_tenet_parameters = {}
 
 	traits = {
 		virtues = {

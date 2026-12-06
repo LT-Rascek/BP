@@ -624,10 +624,12 @@ harmonize_criminal_doctrines_effect = {
 	else_if = {
 		limit = { scope:romanizer.rite = { rite_has_doctrine = doctrine_kinslaying_accepted } }
 		if = {
-			OR = {
-				rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
-				rite_has_doctrine = doctrine_kinslaying_extended_family_crime
-				rite_has_doctrine = doctrine_kinslaying_close_kin_crime
+			limit = {
+				OR = {
+					rite_has_doctrine = doctrine_kinslaying_any_dynasty_member_crime
+					rite_has_doctrine = doctrine_kinslaying_extended_family_crime
+					rite_has_doctrine = doctrine_kinslaying_close_kin_crime
+				}
 			}
 			change_rite_doctrine = doctrine_kinslaying_shunned
 		}
@@ -821,7 +823,7 @@ romanize_faith_effect = {
 		#Handle Sacraments (Must be after the other changes)
 		if = {
 			limit = {
-				rite_has_doctrine doctrine_sacraments_central
+				rite_has_doctrine = doctrine_sacraments_central
 				NOR = {
 					rite_has_doctrine = doctrine_temporal_head
 					rite_has_doctrine = doctrine_spiritual_head
@@ -869,7 +871,10 @@ romanize_faith_effect = {
 					change_rite_doctrine = doctrine_pluralism_fundamentalist
 				}
 			}
-			change_fervor = 25
+			change_fervor = {
+				value = 25
+				desc = fervor_gain_romanization_of_rite
+			}
 		}
 	}
 	#Record in the Chronicle

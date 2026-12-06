@@ -143,7 +143,7 @@ romanize_realm_faith = {
 				root = rite.head_of_rite
 			}
 			trigger_if = {
-				limit = { root.rite = { rite_has_doctrine = theocracy_temple_lease } }
+				limit = { root.rite = { rite_has_parameter = theocracy_temple_lease } }
 				custom_tooltip = {
 					text = your_hor_is_your_puppet
 					root = rite.head_of_rite.puppeteer

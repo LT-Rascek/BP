@@ -1,4 +1,4 @@
-﻿##### Changed from Vanilla: Given custom localization for Aramaic Liturgies, locked into Eucharistic Tenets
+﻿##### Changed from Vanilla: Requires Canonical Doctrine
 tenet_divine_liturgy = {
 	icon = tenet_divine_liturgy
 
@@ -51,6 +51,12 @@ tenet_divine_liturgy = {
 
 	can_pick = {
 		religion = religion:christianity_religion
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	piety_cost = {
@@ -325,6 +331,630 @@ tenet_khachkar = {
 		}
 	}
 }
+
+##### Changed from Vanilla: Requires Canonical Doctrine
+tenet_apostolic_succession = {
+	icon = tenet_apostolic_succession
+
+	requires_dlc_flag = by_god_alone
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_greek_name
+			}		
+			desc = tenet_apostolic_succession_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_greek_desc
+			}
+			desc = tenet_apostolic_succession_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_apostolic_succession_greek_historical_glossary
+			}
+			desc = tenet_apostolic_succession_default_historical_glossary
+		}
+	}
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+	}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	can_pick_as_personal_tenet = {
+		custom_tooltip = {
+			text = tenet_apostolic_succession_requires_head_of_faith_tt
+			NOT = { rite = { rite_has_doctrine = doctrine_no_head } }
+		}
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_apostolic_succession }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		tenet_apostolic_succession_bishop_legitimacy
+		tenet_apostolic_succession_legitimacy_per_theocratic_vassal
+	}
+	
+	personal_tenet_modifier = {
+		monthly_legitimacy_add = 0.1
+	}
+
+	personal_tenet_parameters = {
+		tenet_apostolic_succession_papabile_influence
+		tenet_apostolic_succession_papal_legitimacy
+		tenet_apostolic_succession_antipope_opposition
+	}
+
+	traits = {
+		virtues = {
+			# Apostolic succession is the doctrine of trust in unbroken episcopal continuity.
+			trusting = { weight = 15 scale = 1 }
+		}
+		sins = {
+			paranoid = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+##### Changed from Vanilla: Requires Canonical Doctrine
+tenet_celestial_hierarchy = {
+	icon = tenet_celestial_hierarchy
+
+	requires_dlc_flag = by_god_alone
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_greek_name
+			}		
+			desc = tenet_celestial_hierarchy_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_greek_desc
+			}
+			desc = tenet_celestial_hierarchy_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_celestial_hierarchy_greek_historical_glossary
+			}
+			desc = tenet_celestial_hierarchy_default_historical_glossary
+		}
+	}
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+	}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_celestial_hierarchy }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		tenet_celestial_hierarchy_court_aptitude_bonus
+		tenet_celestial_hierarchy_clergy_acceptance
+		tenet_celestial_hierarchy_religious_relations_bonus
+	}
+
+	character_modifier = {
+		piety_level_impact_mult = 0.25
+	}
+
+	county_modifier = {
+		travel_danger = -10
+	}
+	
+	personal_tenet_parameters = {
+		tenet_celestial_hierarchy_sp_from_court_position
+		tenet_celestial_hierarchy_interaction_acceptance
+	}
+
+	traits = {
+		virtues = {
+			loyal = { weight = 20 scale = 1 }
+			humble = { weight = 15 scale = 1 }
+			content = { weight = 15 scale = 1 }
+		}
+		sins = {
+			disloyal = { weight = 20 scale = 1 }
+			ambitious = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+##### Changed from Vanilla: Requires Canonical Doctrine
+tenet_holy_myron = {
+	icon = tenet_holy_myron
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_ethiopic_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_ethiopic_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_greek_name
+			}		
+			desc = tenet_holy_myron_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_ethiopic_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_ethiopic_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_greek_desc
+			}
+			desc = tenet_holy_myron_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_ethiopic_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_ethiopic_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_holy_myron_greek_historical_glossary
+			}
+			desc = tenet_holy_myron_default_historical_glossary
+		}
+	}
+
+	requires_dlc_flag = by_god_alone
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+	}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		trigger_if = {
+			limit = { scope:actor ?= { is_ai = yes } }
+			OR = {
+				this = faith:miaphysitism
+				this = faith:armenian_apostolic
+				scope:actor = { pam_ai_oriental_christian_actor_trigger = yes }
+			}
+		}
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_mid
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_holy_myron }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		tenet_holy_myron_artifact
+		tenet_holy_myron_artifact_interaction_unlock
+	}
+
+	# The anointed rule as the anointed: crowned in chrism, sealed in grace.
+	character_modifier = {
+		legitimacy_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		epidemic_resistance = 5
+	}
+	
+	personal_tenet_modifier = {
+		character_spiritual_fulfillment_gain_mult = 0.1
+	}
+	
+	personal_tenet_parameters = {
+		tenet_holy_myron_chrismation_bonus
+		tenet_holy_myron_unction_bonus
+	}
+
+	traits = {
+		# Grace descends through anointing
+		virtues = {
+			humble = { weight = 15 scale = 1 }
+			temperate = { weight = 10 scale = 1 }
+		}
+		# Holy myron is dispensed top-down through the sacramental hierarchy; arbitrary leadership undermines that order.
+		sins = {
+			arbitrary = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+##### Changed from Vanilla: Requires Canonical Doctrine
+tenet_adoptionism = {
+	icon = tenet_adoptionism
+
+	requires_dlc_flag = by_god_alone
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_greek_name
+			}		
+			desc = tenet_adoptionism_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_greek_desc
+			}
+			desc = tenet_adoptionism_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_adoptionism_greek_historical_glossary
+			}
+			desc = tenet_adoptionism_default_historical_glossary
+		}
+	}
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+	}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+	can_pick_as_personal_tenet = {
+		unique_christology_personal_trigger = yes
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_adoptionism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		tenet_adoptionism_adoption_always_possible
+		tenet_adoptionism_adoption_accepted
+		allow_adopt_any_holy_site
+		tenet_adoptionism_legitimize_bastards
+		tenet_adoptionism_legitimize_own_children
+	}
+
+	personal_tenet_parameters = {
+		tenet_adoptionism_adoption_personal_active
+		tenet_adoptionism_sp_on_adopt
+	}
+
+	divergence_multiplier = 2
+
+	character_modifier = {
+		different_faith_opinion = 5
+		fertility = 0.05
+	}
+
+	traits = {
+		# Christ-as-adopted-human theme: divine sonship attainable through grace, not blood.
+		virtues = {
+			legitimized_bastard = { weight = 15 scale = 1 }
+			compassionate = { weight = 10 scale = 1 }
+			humble = { weight = 10 scale = 1 }
+		}
+		# Rigid orthodoxy is precisely what rejects adoptionism's grace-not-blood sonship.
+		sins = {
+			zealous = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+
+##### Changed from Vanilla: Requires Canonical Doctrine, writing
+tenet_scholasticism = {
+	icon = tenet_scholasticism
+
+	requires_dlc_flag = by_god_alone
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_greek_name
+			}		
+			desc = tenet_scholasticism_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_greek_desc
+			}
+			desc = tenet_scholasticism_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_scholasticism_greek_historical_glossary
+			}
+			desc = tenet_scholasticism_default_historical_glossary
+		}
+	}
+
+	is_shown = {
+		has_pam_dlc_trigger = yes
+	}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		scope:actor.culture = { has_innovation = innovation_writing }
+		##### Changed from Vanilla ^^^^^
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_scholasticism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		tenet_scholasticism_muslim_hebrew_greek_poi
+		tenet_scholasticism_university_bonus
+		tenet_scholasticism_cheaper_adult_education
+		tenet_scholasticism_court_scholar
+		tenet_scholasticism_study_scripture_bonus
+		sanctify_artifacts_knowledge
+	}
+
+	character_modifier = {
+		cultural_head_fascination_mult = 0.1
+		learning_scheme_phase_duration = -15
+		learning_scheme_resistance = 10
+	}
+	
+	personal_tenet_modifier = {
+		monthly_lifestyle_xp_gain_mult = 0.1
+	}
+
+	personal_tenet_parameters = {
+		tenet_scholasticism_scholar_trait
+		tenet_scholasticism_travelling_studium
+		tenet_scholasticism_university_chance
+		tenet_scholasticism_study_scripture_bonus
+	}
+
+	traits = {
+		virtues = {
+			diligent = { weight = 20 scale = 1 }
+		}
+		sins = {
+			lazy = { weight = 20 scale = 1 }
+		}
+	}
+}
+
 
 ##### Removed Below this line #####
 

@@ -124,6 +124,7 @@ tenet_aniconism = {
 	}
 }
 
+##### Changed from Vanilla: requires scriptural basis
 ##### Changed from Vanilla: Not available to Christians (yes, really), as we have the Antioch/Alexandria split
 
 # Alexandrian Catechism / Islamic Rationalism / Catechesis Alexandrina / Alexandrinē Katēkhēsis
@@ -238,6 +239,12 @@ tenet_alexandrian_catechism = {
 			text = doctrine_pluralism_fundamentalist_trigger
 			NOT = { doctrine:doctrine_pluralism_fundamentalist = { is_in_list = selected_doctrines } }
 		}
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	divergence_multiplier = 1.5
@@ -406,7 +413,7 @@ tenet_communal_identity = {
 	}
 }
 
-##### Changed from Vanilla: Added Gothic Flavor, locked into Eucharistic Tenets
+##### Changed from Vanilla: Added Gothic Flavor, requires scriptural basis
 
 # Communion
 tenet_communion = {
@@ -467,6 +474,15 @@ tenet_communion = {
 				tenet:tenet_sacred_shadows = { is_in_list = selected_doctrines }
 			}
 		}
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_scriptural_basis_trigger
+			OR = {
+				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
+				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+			}
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	parameters = {
@@ -669,6 +685,182 @@ tenet_consolamentum = {
 	}
 }
 
+##### Changed from Vanilla: requires canonical basis
+
+# Gnosticism / Gnosis / Gnõsis
+tenet_gnosticism = {
+	icon = tenet_gnosticism
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_greek_name
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_gnosticism_default_name
+			}
+			desc = tenet_gnosticism_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_greek_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_gnosticism_default_desc
+			}
+			desc = tenet_gnosticism_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_gnosticism_greek_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_gnosticism_default_historical_glossary
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					rite_religion_tag = dualism_religion
+					rite_religion_tag = zoroastrianism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_religion_tag = judaism_religion
+					rite_religion_tag = islam_religion
+					rite_religion_tag = hinduism_religion
+					rite_has_doctrine = pagan_hostility_doctrine
+				}
+			}
+			value = faith_tenet_cost_high
+		}
+		else = {
+			value = faith_tenet_cost_mid
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_gnosticism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	traits = {
+		virtues = {
+			temperate = { weight = 20 scale = 1 }
+		}
+		sins = {
+			gluttonous = { weight = 20 scale = 1 }
+		}
+	}
+
+	can_pick = {
+		NOT = { has_doctrine = special_doctrine_is_gnostic_faith }
+		custom_description = {
+			text = incompatible_tenet_eastern_syncretism_trigger
+			NOT = {
+				tenet:tenet_eastern_syncretism = { is_in_list = selected_doctrines }
+			}
+		}
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	parameters = {
+		granting_titles_gives_stress
+		gnosticism_cleric_interactions
+		gnosticism_mystic_bonus
+	}
+
+	personal_tenet_parameters = {
+		gnosticism_learning_piety_trait_gain
+		gnosticism_other_tenets
+	}
+
+	special_parameters = {
+		hostility_level_override = {
+			tenet_gnosticism = righteous
+			special_doctrine_is_gnostic_faith = righteous
+		}
+
+	}
+
+	divergence_multiplier = 2
+
+	character_modifier = {
+		learning_per_piety_level = 1
+		stewardship_per_piety_level = -1
+	}
+}
+
 ##### Changed from Vanilla: decreased_subjugation_limit
 
 # Pacifism
@@ -770,6 +962,182 @@ tenet_pacifism = {
 		county_opinion_add = 10
 	}
 }
+
+# Ecclesiarchy / The Pentarchy / Quinque Sedes / Pentarkhía
+tenet_pentarchy = {
+	icon = tenet_pentarchy
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_greek_name
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_pentarchy_default_name
+			}
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = christianity_religion
+				}
+				desc = tenet_pentarchy_alternate_name
+			}
+			desc = tenet_pentarchy_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_greek_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_pentarchy_default_desc
+			}
+			desc = tenet_pentarchy_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_pentarchy_greek_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					rite_religion_tag = christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_pentarchy_default_historical_glossary
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					rite_religion_tag = christianity_religion
+					rite_religion_tag = hinduism_religion
+					rite_religion_tag = zoroastrianism_religion
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_pentarchy }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	can_pick = {
+		custom_description = {
+			text = doctrine_pluralism_pluralistic_trigger
+			NOT = { doctrine:doctrine_pluralism_pluralistic = { is_in_list = selected_doctrines } }
+		}
+		# Only the Christian reading of this tenet is the Pentarchy; every other faith gets generic Ecclesiarchy.
+		trigger_if = {
+			limit = {
+				religion = religion:christianity_religion
+				scope:actor ?= { is_ai = yes }
+			}
+			scope:actor = { pam_ai_pentarchy_christian_actor_trigger = yes }
+		}
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_scriptural_basis_trigger
+			OR = {
+				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
+				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+			}
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	special_parameters = {
+		fervor_per_holy_site = 0.05
+	}
+
+	parameters = {
+		pilgrimage_decision_active
+		tenet_pentarchy_holy_site_prosperity
+	}
+	
+	personal_tenet_parameters = {
+		tenet_pentarchy_development_growth_in_holy_sites
+		tenet_pentarchy_pilgrim_circuit
+		tenet_pentarchy_pilgrim_circuit_companions
+	}
+
+	traits = {
+		# Mutual recognition between patriarchates
+		virtues = {
+			loyal = { weight = 15 scale = 1 }
+			trusting = { weight = 10 scale = 1 }
+		}
+		sins = {
+			disloyal = { weight = 15 scale = 1 }
+		}
+	}
+}
+
 
 ##### Changed from Vanilla: decreased_subjugation_limit
 
@@ -953,7 +1321,7 @@ tenet_adaptive = {
 	}
 }
 
-##### Changed from Vanilla: Gave dynamic name and description
+##### Changed from Vanilla: Gave dynamic name and description, requires writing
 tenet_legalism = {
 	icon = tenet_legalism
 
@@ -1004,6 +1372,12 @@ tenet_legalism = {
 			}
 			desc = tenet_legalism_desc
 		}
+	}
+	##### Changed from Vanilla ^^^^^
+
+	##### Changed from Vanilla vvvvv
+	can_pick_as_personal_tenet = {
+		culture = { has_innovation = innovation_writing }
 	}
 	##### Changed from Vanilla ^^^^^
 
@@ -1083,11 +1457,8 @@ tenet_literalism = {
 			NOT = { tenet:tenet_antiochene_school = { is_in_list = selected_doctrines } }
 		}
 		custom_description = {
-			text = requires_scriptural_basis_trigger
-			OR = {
-				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
-				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
-			}
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 		}
 	}
 	can_pick_as_personal_tenet = {
@@ -1296,6 +1667,126 @@ tenet_reincarnation = {
 		}
 	}
 }
+
+##### Changed from Vanilla: requires canonical basis
+
+# Religious Law / Hisbah / Fatwa / Halakha
+tenet_religious_legal_pronouncements = {
+	icon = tenet_legal_pronouncements
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					faith = faith:quranist
+				}
+				desc = tenet_religious_legal_pronouncements_hisbah_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = islam_religion
+				}
+				desc = tenet_religious_legal_pronouncements_fatwa_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = judaism_religion
+				}
+				desc = tenet_religious_legal_pronouncements_halakha_historical_glossary
+			}
+			desc = tenet_religious_legal_pronouncements_historical_glossary
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					rite_religion_tag = christianity_religion
+					rite_religion_tag = hinduism_religion
+					rite_religion_tag = zoroastrianism_religion
+					rite_has_doctrine = pagan_hostility_doctrine
+				}
+			}
+			value = faith_tenet_cost_high
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite_religion_tag = islam_religion
+					rite_religion_tag = judaism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else = {
+			value = faith_tenet_cost_mid
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_religious_legal_pronouncements }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { faith = faith:quranist }
+				desc = tenet_religious_legal_pronouncements_hisbah
+			}
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = islam_religion
+				}
+				desc = tenet_religious_legal_pronouncements_fatwa
+			}
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = judaism_religion
+				}
+				desc = tenet_religious_legal_pronouncements_halakha
+			}
+			desc = tenet_religious_legal_pronouncements_name
+		}
+	}
+
+	##### Changed from Vanilla vvvvv
+	can_pick = {
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+	}
+	##### Changed from Vanilla ^^^^^
+
+	parameters = {
+		temporal_condemnation_enabled
+		temporal_condemnation_criminal
+		religious_legal_pronouncements_law_cost_reduction
+	}
+
+	personal_tenet_modifier = {
+		tyranny_gain_mult = -0.2
+	}
+
+	personal_tenet_parameters = {
+		tenet_religious_law_scholar_trait
+		tenet_religious_law_condemnation_bonus
+		tenet_religious_law_imprisonment_bonus
+	}
+
+	traits = {
+		virtues = {
+			just = { weight = 15 scale = 1 }
+		}
+		sins = {
+			arbitrary = { weight = 15 scale = 1 }
+		}
+	}
+}
+
 
 ##### Changed from Vanilla: increased_subjugation_limit
 
