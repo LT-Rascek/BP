@@ -1,17 +1,4 @@
-﻿conversion_holy_site_vaspurakan = {
-	value = 0
-	if = {
-		limit = {
-			scope:councillor.faith = {
-				controls_holy_site = vaspurakan
-			}
-		}
-		add = court_chaplain_conversion_base_total
-		multiply = 0.50
-	}
-}
-
-conversion_holy_site_vannes = {
+﻿conversion_holy_site_vannes = {
 	value = 0
 	if = {
 		limit = {
@@ -34,32 +21,6 @@ conversion_holy_site_second_vannes = {
 		}
 		add = court_chaplain_conversion_base_total
 		multiply = 0.2
-	}
-}
-
-conversion_holy_site_mt_tondrak = {
-	value = 0
-	if = {
-		limit = {
-			scope:councillor.faith = {
-				controls_holy_site = mt_tondrak
-				has_doctrine_parameter = sanctioned_false_conversion
-			}
-		}
-		subtract = court_chaplain_conversion_base_total
-		multiply = 0.3
-		
-	}
-}
-
-conversion_holy_site_amida = {
-	value = 0
-	if = {
-		limit = {
-			scope:councillor.faith = { controls_holy_site = amida }
-		}
-		subtract = court_chaplain_conversion_base_total
-		multiply = 0.3
 	}
 }
 

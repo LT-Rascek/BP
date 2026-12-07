@@ -6,6 +6,8 @@ First Order (AKA first sweep and implementation of plan):
 Bugs:
 - Attica holder is high tribal (ugh)
 
+- Temple buildings should be unlocked
+
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
 - Block Communal Identity being pickable with ethnic religion
@@ -13,6 +15,12 @@ Bugs:
 Selection Criteria issues:
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
+
+Religion:
+- Fill out BP holy sites for new mechanics
+- Cathedrals:
+	- Add necessary cathedrals in history files (Lyon, Jerusalem, &c.)
+	- Update the triggers involved for cathedrals
 
 =======================
 Second Order Sweep (AKA after putting in all the chrome):
@@ -23,10 +31,6 @@ Mechanics:
 	- bp_county_has_roman_faith_trigger
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
-
-Religion:
-- At least 5 holy sites for each faith
-- WtWSMS holy sites need to be pruned or fixed up.
 
 =======================
 Third Order Sweep (AKA additional chrome):
@@ -53,9 +57,6 @@ Holy Orders:
 	- Augustinian Canons exist as a monastic order
 - Names of Antiochene, Maronite, Hayk Monks are incorrect
 
-Game Concepts:
-- General Game Concept Cleanup
-
 Governments:
 - Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
 
@@ -69,7 +70,6 @@ Localizations:
 - Insular Celtic using St. Patrick? If so, fix.
 
 Religions:
-- Functional holy sites (aka add various artifacts)
 - Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
 - Game rule whether to apply Patristic interpretation on things like Messalian et al. or our more neutral version
 
@@ -83,6 +83,9 @@ Localization:
 0.4.0: Final
 -----------------------
 
+- At start situation event block
+- Integrate Christian Situation w/o schism
+
 General Review:
 - Odacer (just him) is _slow_ in the religion view, but only for certain faiths
 
@@ -92,6 +95,9 @@ History:
 =======================
 0.4.1:
 -----------------------
+
+Game Concepts:
+- General Game Concept Cleanup
 
 History:
 - Review all character rites (ugh)

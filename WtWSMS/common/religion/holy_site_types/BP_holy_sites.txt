@@ -1,33 +1,11 @@
 ﻿# WTWSMS
 
-edessa = {
-	county = c_edessa
-	county_holder_character_modifier = {
-		learning = 1
-		religious_vassal_opinion = 5
-	}
-}
-
 # Christian
 aquileia = {
 	county = c_aquileia
 	county_holder_character_modifier = {
 		diplomacy = 1 # Patriarchate of Aquileia, major city and striving for autonomy from Rome
 		religious_vassal_opinion = 5
-	}
-}
-chur = {
-	county = c_grisons
-	barony = b_chur
-	county_holder_character_modifier = {
-		prowess_per_piety_level = 1 #Let's just admire that Raetians were practically independent from anyone in history for more than 4 centuries after the fall of WRE
-	}
-}
-genoa = {
-	county = c_genoa
-	county_holder_character_modifier = { #Trade city, not quite powerful at the time but Aquileianism is gonna appear only in 553 anyway
-		stewardship = 1
-		development_growth_factor = 0.05
 	}
 }
 cyrenaica = {
@@ -42,67 +20,10 @@ sevilla = {
 		same_faith_opinion = 10 #Considering it's the center of Early Christians in Iberia
 	}
 }
-siracusa = {
-	county = c_siracusa
-	county_holder_character_modifier = {
-		naval_movement_speed_mult = 0.1 #City is still a great enough port
-	}
-}
-mtskheta = {
-	county = c_kakheti
-	barony = b_mtskheta
-	county_holder_character_modifier = {
-		religious_vassal_opinion = 10 #Religious center of Georgia
-	}
-}
-vaspurakan = {
-	county = c_vaspurakan
-	parameters = {
-		vaspurakan_same_culture_conversion_bonus #50% conversion speed bonus on the counties with same culture
-	}
-}
-tephrike = {
-	county = c_satala
-	barony = b_tephrice
-	county_holder_character_modifier = {
-		knight_limit = 1 #it was a heretic stronghold for real
-	}
-}
-samosata = {
-	county = c_samosata
-	county_holder_character_modifier = {
-		religious_vassal_opinion = 5
-	}
-}
-mt_tondrak = {
-	county = c_bagrewand
-	barony = b_bagavan
-	parameters = {
-		mt_tondrak_resistance_bonus #30% bonus to conversion resistance and return to the old religion
-	}
-}
 pepuza = {
 	county = c_pacatiana
 	county_holder_character_modifier = {
 		monthly_piety_gain_mult = 0.1
-	}
-}
-durham = {
-	county = c_durham
-	county_holder_character_modifier = {
-		defender_advantage = 5
-	}
-}
-dyfed = {
-	county = c_pembrokeshire
-	county_holder_character_modifier = {
-		powerful_vassal_opinion = 5
-	}
-}
-nicopolis = { #Site where Ulfilas converted the Goths
-	county = c_nikopolis
-	county_holder_character_modifier = {
-		religious_vassal_opinion = 5
 	}
 }
 nisibis = { #Clone of Alexandria; was the major center for the Church of the East
@@ -110,12 +31,6 @@ nisibis = { #Clone of Alexandria; was the major center for the Church of the Eas
 	county_holder_character_modifier = {
 		name = holy_site_nisibis_effect_name
 		learning_per_piety_level = 2
-	}
-}
-nicosia = {
-	county = c_nicosia
-	county_holder_character_modifier = { #Weaker version of Rome, which it replaces as a holy site for Cypriot
-		stewardship = 1
 	}
 }
 ##### TODO (Beta): Consider new effects for legio holy site
@@ -193,24 +108,11 @@ somapur = {
 	}
 }
 # Mazdan
-amida = {
-	county = c_amida
-	parameters = {
-		amida_resistance_bonus #30% bonus to conversion resistance and return to the old religion
-	}
-}
 ani = {
 	county = c_ayrarat
 	barony = b_ani
 	county_holder_character_modifier = {
 		stewardship = 1
-	}
-}
-kabala = {
-	county = c_shaki
-	barony = b_kabala
-	county_holder_character_modifier = {
-		defender_advantage = 2
 	}
 }
 dwin = {
@@ -238,21 +140,6 @@ kerala_dravidian = {
 
 # Mazdan
 
-#Zoroastrianism
-buren_mihr = { #Adur Burzen-Mihr, farmer fire
-	county = c_baihaq
-	barony = b_sabzavar
-	county_holder_character_modifier = {
-		development_growth_factor = 0.05
-	}
-}
-farnbag = { #Adur Farnbag, priest fire
-	county = c_mandestan
-	barony = b_firuzabad
-	county_holder_character_modifier = {
-		learning = 2
-	}
-}
 #Hepthal religion
 bamiyan = {
 	county = c_bamian
@@ -280,12 +167,6 @@ albret = {
 	county = c_albret
 	county_holder_character_modifier = {
 		martial = 1
-	}
-}
-coruna = {
-	county = c_coruna
-	county_holder_character_modifier = {
-		skirmishers_toughness_mult = 0.1
 	}
 }
 avila = {
@@ -474,12 +355,6 @@ siwa = {
 		different_faith_opinion = 5
 	}
 }
-meknes = {
-	county = c_meknes
-	county_holder_character_modifier = {
-		martial = 1
-	}
-}
 ghirza = { #Gerisa/Ghirza, probably the last holdout of Libyan paganism
 	county = c_waddan
 	barony = b_tinnai
@@ -492,13 +367,6 @@ garama = {
 	county = c_germa
 	county_holder_character_modifier = {
 		health = 0.5
-	}
-}
-trapani = {
-	county = c_palermo
-	barony = b_trapani
-	county_holder_character_modifier = {
-		stewardship = 1
 	}
 }
 leptis_magna = {
@@ -546,12 +414,6 @@ magdeburg = {
 		same_faith_opinion = 5
 	}
 }
-york = {
-	county = c_north_riding
-	county_holder_character_modifier = {
-		skirmishers_toughness_mult = 0.1
-	}
-}
 bregenz = {
 	county = c_ravensburg
 	barony = b_bregenz
@@ -571,14 +433,6 @@ angloland = {
 		name = holy_site_sinjar_effect_name
 		clergy_opinion = 10
 		monthly_prestige_gain_mult = 0.2
-	}
-}
-angloland_norse = {
-	county = c_slesvig #angloland capital, historical import I guess...
-	county_holder_character_modifier = { #Paderborn
-		name = holy_site_paderborn_effect_name
-		stewardship_per_piety_level = 1
-		fertility = 0.1
 	}
 }
 malmo = { #Site of a Temple in Uppakra, which was rebuilt many times
@@ -611,12 +465,6 @@ asyut = {
 	}
 }
 # Basque Pagan
-toulouse = {
-	county = c_toulouse
-	county_holder_character_modifier = {
-		religious_vassal_opinion = 5 #just wine
-	}
-}
 beziers = {
 	county = c_beziers
 	county_holder_character_modifier = {
@@ -667,20 +515,6 @@ pimpleia = {
 	county_holder_character_modifier = {
 		name = holy_site_pimpleia_effect_name
 		diplomacy_per_prestige_level = 1 # Birthplace and early abode of Orpheus, legendary musician and poet
-	}
-}
-crotona = {
-	county = c_rossano
-	barony = b_cotrone
-	county_holder_character_modifier = {
-		name = holy_site_crotona_effect_name
-		health = 0.1 # Inhabitants famous for physical strength and sobriety of their lives
-	}
-}
-kition = {
-	county = c_nicosia
-	county_holder_character_modifier = {
-		sway_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 	}
 }
 emessa = {
