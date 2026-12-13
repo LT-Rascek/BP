@@ -8,6 +8,7 @@ on_culture_created = {
 		bp_apply_special_hybrid_cases
 		bp_remove_certain_innovations
 		bp_inherit_certain_variables
+		bp_add_in_new_rite_cultures
 	}
 }
 
@@ -137,6 +138,30 @@ bp_inherit_certain_variables = {
 			save_temporary_scope_as = law_culture
 		}
 		set_variable = { name = passed_cultural_law value = scope:law_culture }
+	}
+}
+
+#New cultures get added to the list of rite cultures
+bp_add_in_new_rite_cultures = {
+	effect = {
+		every_parent_culture = {
+			limit = { has_same_culture_heritage = root }
+			save_scope_as = the_parent_culture
+			
+			every_religion_global = {
+				every_faith = {
+					every_faith_rite = {
+						if = {
+							limit = {
+								rite_has_tenet = tenet_ethnic_religion
+								any_rite_culture = { this = scope:the_parent_culture }
+							}
+						}
+						add_rite_culture = root
+					}
+				}
+			}
+		}
 	}
 }
 

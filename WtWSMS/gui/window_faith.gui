@@ -1304,6 +1304,56 @@ window = {
 							vbox_doctrine_category = {}
 						}
 					}
+					##### Changed from Vanilla vvvvv
+					size = { 0 10 }
+					vbox  = {
+						visible = "[GetScriptedGui( 'bp_rite_gui_show_associated_cultures_trigger_effect' ).IsValid( GuiScope.SetRoot( FaithWindow.GetSelectedRite.MakeScope ).End )]"
+						datacontext = "[FaithWindow.GetSelectedRite]"
+						
+						text_label_center = {
+							layoutpolicy_horizontal = expanding
+
+							text = "RITE_ASSOCIATED_CULTURES"
+						}
+						
+						spacer = {
+							size = { 0 10 }
+						}
+						
+						flowcontainer = {
+							name = "rite_associated_cultures"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+
+							datamodel_wrap = 2
+							
+							datamodel = "[FaithWindow.GetSelectedRite.GetCultures]"
+
+							spacing = 50
+
+							item = {
+								button_standard = {
+									icon = {
+										size = { 25 25 }
+										texture = "gfx/interface/icons/flat_icons/culture.dds"
+										modify_texture = {
+											texture = "gfx/interface/colors/gold.dds"
+											blend_mode = add
+										}
+									}
+									maximumsize = { 250 -1 }
+									minimumsize = { 200 @rite_button_height }
+
+									onclick = "[OpenGameViewData( 'culture_window', Culture.GetID )]"
+
+									text = "[Culture.GetNameNoTooltip]"
+
+									tooltipwidget = { culture_tooltip_click = {} }
+								}
+							}
+						}
+					}
+					##### Changed from Vanilla ^^^^^
 				}
 			}
 
@@ -3432,7 +3482,9 @@ types FaithWindow
 						datacontext = "[DoctrineItem.GetDoctrine]"
 						datacontext = "[DoctrineItem.GetFaith]"
 
-						visible = "[Nor3( ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_spiritual_head' ).Self ), ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_temporal_head' ).Self ), ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_no_head' ).Self ) )]"
+						##### Changed from Vanilla vvvvv
+						visible = "[Nor4( ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_spiritual_head' ).Self ), ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_temporal_head' ).Self ), ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_no_head' ).Self ), ObjectsEqual( DoctrineType.Self, GetDoctrine( 'doctrine_head_debated' ).Self ) )]"
+						##### Changed from Vanilla ^^^^^
 
 						margin = { 4 0 }
 

@@ -372,9 +372,14 @@ tenet_communal_identity = {
 		}
 	}
 
+	##### Changed from Vanilla vvvvv
 	can_pick = {
-		always = yes
+		custom_description = {
+			text = incompatible_tenet_ethnic_religion_trigger
+			NOT = { tenet:tenet_ethnic_religion = { is_in_list = selected_doctrines } }
+		}
 	}
+	##### Changed from Vanilla ^^^^^
 
 	parameters = {
 		same_culture_conversion_bonus_active

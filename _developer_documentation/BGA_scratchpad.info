@@ -6,21 +6,12 @@ First Order (AKA first sweep and implementation of plan):
 Bugs:
 - Attica holder is high tribal (ugh)
 
-- Sacraments should have huge divergence calculation
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
-- Block Communal Identity being pickable with ethnic religion
 
 Selection Criteria issues:
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
-
-Religion:
-- Tweak Vannes conversion parameter
-- Second Temple Judaism: Mandatory pilgrimage
-- Rite Culture tie into Ethnic Religion Tenet
-- Fixup German Holy Sites (proper location for the tree Saint Boniface cuts down, &c.)
-- Fill out BP holy sites for new mechanics
 
 =======================
 Second Order Sweep (AKA after putting in all the chrome):
@@ -35,9 +26,6 @@ Mechanics:
 =======================
 Third Order Sweep (AKA additional chrome):
 -----------------------
-General Mechanics:
-- Theocratic Faiths should not have non-theocrats as head of rite?
-
 Vanilla Conformity:
 - culture_is_or_has_ancestor_trigger replaces one of our homebrews and bring other in-line
 	- the_culture_or_parent_or_above_with_heritage_is_trigger
@@ -71,7 +59,6 @@ Localizations:
 
 Religions:
 - Overwrite holy site limits slightly in defines
-- Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
 - Game rule whether to apply Patristic interpretation on things like Messalian et al. or our more neutral version
 
 CBs:
@@ -127,6 +114,7 @@ Tenets:
 - tenet_fertility_cult, tenet_monothelitism, tenet_unitarianism
 
 GUI:
+- Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
 - Add some special type of flag (possibly a straight GUI tenet lookup) to highlight different types of Tenets (Eucharistic, Soteriology, Christology) for easy user identification
 
 Religion:

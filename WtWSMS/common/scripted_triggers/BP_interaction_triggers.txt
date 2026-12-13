@@ -6,7 +6,7 @@ BP_demand_conversion_trigger = {
 				rite_has_parameter = tenet_ethnic_religion_conversion_demand_restrictions
 			}
 		}
-		scope:recipient.culture = scope:actor.culture
+		scope:actor.rite = { any_rite_culture = { this = scope:recipient.culture } }
 	}
 	#Formalized Rituals unlocks converting unreformed vassals
 	trigger_if = {

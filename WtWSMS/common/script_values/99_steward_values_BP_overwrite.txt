@@ -256,6 +256,7 @@ steward_promote_culture_contextual_bonuses = {
 		limit = {
 			exists = scope:county
 			scope:county.rite = { rite_has_parameter = tenet_ethnic_religion_culture_resistence }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
 		}
 		add = {
 			value = tenet_ethnic_religion_culture_resistence_value
