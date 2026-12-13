@@ -6,8 +6,7 @@ First Order (AKA first sweep and implementation of plan):
 Bugs:
 - Attica holder is high tribal (ugh)
 
-- Temple buildings should be unlocked
-
+- Sacraments should have huge divergence calculation
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
 - Block Communal Identity being pickable with ethnic religion
@@ -17,10 +16,11 @@ Selection Criteria issues:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
 
 Religion:
+- Tweak Vannes conversion parameter
+- Second Temple Judaism: Mandatory pilgrimage
+- Rite Culture tie into Ethnic Religion Tenet
+- Fixup German Holy Sites (proper location for the tree Saint Boniface cuts down, &c.)
 - Fill out BP holy sites for new mechanics
-- Cathedrals:
-	- Add necessary cathedrals in history files (Lyon, Jerusalem, &c.)
-	- Update the triggers involved for cathedrals
 
 =======================
 Second Order Sweep (AKA after putting in all the chrome):
@@ -70,6 +70,7 @@ Localizations:
 - Insular Celtic using St. Patrick? If so, fix.
 
 Religions:
+- Overwrite holy site limits slightly in defines
 - Use RICE Nikaya and Pugadalavada icons to build new rite/faith icons
 - Game rule whether to apply Patristic interpretation on things like Messalian et al. or our more neutral version
 
@@ -95,6 +96,12 @@ History:
 =======================
 0.4.1:
 -----------------------
+
+Buildings:
+- Cathedrals:
+	- Add necessary cathedrals in history files (Lyon, Jerusalem, &c.)
+	- Update the triggers involved for cathedrals
+- Temple buildings should be unlocked
 
 Game Concepts:
 - General Game Concept Cleanup
@@ -123,6 +130,9 @@ GUI:
 - Add some special type of flag (possibly a straight GUI tenet lookup) to highlight different types of Tenets (Eucharistic, Soteriology, Christology) for easy user identification
 
 Religion:
+- Romanization of rite should also add one holy site to the Greco-Roman faith (random eminent, then random other)
+	- Also make at least some (namely highly eminent artifacts) applicable as well
+- Make Slavic/Dacian/Heruli/Gothic be its own faith system with separate Holy Sites?
 - Numerology Special Effect for Children
 - Mystery naming hookup for Mystery Religion Tenet
 - Review the weights and scales for all virtues and sins
