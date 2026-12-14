@@ -2495,6 +2495,113 @@ tenet_warmonger = {
 	}
 }
 
+##### Changed from Vanilla: lamaism causing failures when not enabled
+
+# Chthonic Redoubts / Volcanic Veneration
+tenet_cthonic_redoubts = {
+	icon = tenet_cthonic_redoubts
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = north_african_religion
+				}
+				desc = tenet_volcanic_veneration_name
+			}
+			desc = tenet_cthonic_redoubts_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					rite_religion_tag = north_african_religion
+				}
+				desc = tenet_volcanic_veneration_desc
+			}
+			desc = tenet_cthonic_redoubts_desc
+		}
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_mid
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_cthonic_redoubts }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		# Multiplier for traditional mountain-based religions or faiths.
+		if = {
+			limit = {
+				OR = {
+					faith = faith:bosnian_church
+					this = rite:armenian_rite
+					trigger_if = {
+						limit = { exists = rite:lamaism }
+						this = rite:lamaism
+					}
+					faith = faith:vajrayana_faith
+					faith = faith:mahayana_faith
+					faith = faith:haymanot
+					religion = religion:basque_religion
+					religion = religion:kushitism_religion
+					religion = religion:zunism_religion
+					religion = religion:tani_religion
+					religion = religion:qiangic_religion
+					religion = religion:bon_religion
+				}
+			}
+			multiply = faith_tenet_discount_mountain_background_value
+		}
+	}
+
+	can_pick = {
+		trigger_if = {
+			limit = { scope:actor ?= { is_ai = yes } }
+			scope:actor = { pam_ai_mountain_capital_actor_trigger = yes }
+		}
+	}
+
+	parameters = {
+		easier_to_convert_faith_in_mountains
+		easier_to_convert_culture_in_same_faith_mountains
+		harder_to_convert_faith_away_in_mountains
+		sanctify_artifacts_earth
+	}
+
+	character_modifier = {
+		mountains_attrition_mult = -0.5
+		mountains_levy_size = 0.3
+		mountains_advantage = 5
+		desert_mountains_attrition_mult = -0.5
+		desert_mountains_levy_size = 0.3
+		desert_mountains_advantage = 5
+	}
+
+	personal_tenet_modifier = {
+		mountains_travel_danger = mountains_medium_danger_reduction
+		desert_mountains_travel_danger = desert_mountains_medium_danger_reduction
+		mountains_construction_gold_cost = -0.1
+		desert_mountains_construction_gold_cost = -0.1
+	}
+
+	personal_tenet_parameters = {
+		cthonic_redoubts_mountain_travel_fulfillment
+		cthonic_redoubts_hike
+	}
+
+	traits = {
+		virtues = { 
+			# For the Jentillaks et al. - giant is vanishingly rare so high scale lets the rare match dominate. https://en.wikipedia.org/wiki/Jentil
+			giant = { weight = 15 scale = 3 }
+			brave = { weight = 15 scale = 1 }
+		}
+	}
+}
+
 
 ##### Changed from Vanilla: simply unavailable
 tenet_household_gods = {
