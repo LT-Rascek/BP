@@ -445,6 +445,18 @@ bp_dummy = {
 		if = { limit = { exists = var:yusuf_khass_hajib var:yusuf_khass_hajib = flag:yusuf_khass_hajib } set_variable = { name = yusuf_khass_hajib value = flag:yusuf_khass_hajib } }
 		if = { limit = { exists = var:zawisza var:zawisza = flag:zawisza } set_variable = { name = zawisza value = flag:zawisza } }
 		if = { limit = { exists = var:zhu_xi var:zhu_xi = flag:zhu_xi } set_variable = { name = zhu_xi value = flag:zhu_xi } }
+		#Saint Bones
+		if = { limit = { exists = var:saint_augustine_of_hippo var:saint_augustine_of_hippo = flag:saint_augustine_of_hippo } set_variable = { name = saint_augustine_of_hippo value = flag:saint_augustine_of_hippo } }
+		if = { limit = { exists = var:saint_basil_the_great var:saint_basil_the_great = flag:saint_basil_the_great } set_variable = { name = saint_basil_the_great value = flag:saint_basil_the_great } }
+		if = { limit = { exists = var:saint_benedict_of_nursia var:saint_benedict_of_nursia = flag:saint_benedict_of_nursia } set_variable = { name = saint_benedict_of_nursia value = flag:saint_benedict_of_nursia } }
+		if = { limit = { exists = var:saint_boniface var:saint_boniface = flag:saint_boniface } set_variable = { name = saint_boniface value = flag:saint_boniface } }
+		if = { limit = { exists = var:saint_brigid_of_kildare var:saint_brigid_of_kildare = flag:saint_brigid_of_kildare } set_variable = { name = saint_brigid_of_kildare value = flag:saint_brigid_of_kildare } }
+		if = { limit = { exists = var:saint_columba var:saint_columba = flag:saint_columba } set_variable = { name = saint_columba value = flag:saint_columba } }
+		if = { limit = { exists = var:saint_cuthbert_of_lindisfarne var:saint_cuthbert_of_lindisfarne = flag:saint_cuthbert_of_lindisfarne } set_variable = { name = saint_cuthbert_of_lindisfarne value = flag:saint_cuthbert_of_lindisfarne } }
+		if = { limit = { exists = var:saint_helena_of_constantinople var:saint_helena_of_constantinople = flag:saint_helena_of_constantinople } set_variable = { name = saint_helena_of_constantinople value = flag:saint_helena_of_constantinople } }
+		if = { limit = { exists = var:saint_isidore_of_seville var:saint_isidore_of_seville = flag:saint_isidore_of_seville } set_variable = { name = saint_isidore_of_seville value = flag:saint_isidore_of_seville } }
+		if = { limit = { exists = var:saint_leo_the_great var:saint_leo_the_great = flag:saint_leo_the_great } set_variable = { name = saint_leo_the_great value = flag:saint_leo_the_great } }
+		if = { limit = { exists = var:saint_patrick var:saint_patrick = flag:saint_patrick } set_variable = { name = saint_patrick value = flag:saint_patrick } }
 		
 		#Event targets and scopes
 		if = { limit = { exists = scope:armor_artifact } save_scope_as = armor_artifact }
