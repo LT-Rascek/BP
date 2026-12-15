@@ -4,6 +4,10 @@ right_to_rule_group = {
 	divergence = category
 	is_available_on_create = { NOT = { has_doctrine_parameter = unreformed } }
 }
+#Generic specific_to_religion to prevent crash from empty doctrine_categories
+specific_to_religion_general_group = {
+	category = specific_to_religion
+}
 #Rituals
 vegetarianism_group = {
 	category = ritual

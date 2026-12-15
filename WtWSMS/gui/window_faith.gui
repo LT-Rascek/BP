@@ -3042,6 +3042,10 @@ types FaithWindow
 		datacontext = "[DoctrineItem.GetDoctrine]"
 		size = { 275 50 }
 
+	##### Changed from Vanilla vvvvv
+	visible = "[Not(EqualTo_string(DoctrineItem.GetDoctrine.GetKey,'specific_to_religion_general'))]"
+	##### Changed from Vanilla ^^^^^
+
 		background = {
 			using = Background_Area
 		}
