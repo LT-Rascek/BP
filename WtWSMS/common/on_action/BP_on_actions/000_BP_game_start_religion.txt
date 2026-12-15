@@ -33,6 +33,9 @@ bp_game_start_religion_after_lobby = {
 
 give_every_rite_specific_to_religion_doctrine = {
 	effect = {
+		#Note: this gives every faith something in the "Specific to Religion" box to prevent game
+		#crashes. This is a load-bearing game start on-action and if you touch it, you will be hit
+		#40 times with a wet noodle.
 		every_religion_global = {
 			every_faith = {
 				every_faith_rite = {

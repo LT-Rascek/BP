@@ -46,7 +46,6 @@ bp_game_start_after_lobby = {
 	on_actions = {
 		create_BP_artifacts
 		give_chavez_to_the_buri
-		alt_history_effects
 		move_domiciles
 		#Other Events
 		trigger_needed_events
@@ -1178,15 +1177,7 @@ fix_fictional_char_dynasty_names = {
 	}
 }
 
-alt_history_effects = {
-	effect = {
-		if = {
-			limit = { has_game_rule = paganify_enabled }
-			
-			paganify_easter_egg_effect = yes
-		}
-	}
-}
+
 
 ## Government Stuff ##
 setup_roman_governments_based_on_dlc = {

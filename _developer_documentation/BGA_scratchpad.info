@@ -1,11 +1,11 @@
 ﻿- Doctrines don't seem to be able to block tenet selection; let PDX know
 
 =======================
-First Order (AKA first sweep and implementation of plan):
+Bugs too lazy to do at this moment:
 -----------------------
 Bugs:
 - Attica holder is high tribal (ugh)
-
+- Franks are gallican (ugh)
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
 
@@ -13,13 +13,8 @@ Selection Criteria issues:
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
 
-- Improved locs for Debated Doctrines (specialized or something)
-- Bavilm Jews require rite_culture
-
-- Franks are gallican (ugh)
-
 =======================
-Second Order Sweep (AKA after putting in all the chrome):
+Mechanics:
 -----------------------
 Mechanics:
 - Roman Religion vs. Non-Roman Rule
@@ -28,27 +23,12 @@ Mechanics:
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 
-=======================
-Third Order Sweep (AKA additional chrome):
------------------------
-Vanilla Conformity:
-- culture_is_or_has_ancestor_trigger replaces one of our homebrews and bring other in-line
-	- the_culture_or_parent_or_above_with_heritage_is_trigger
-- Make WtWSMS rites conformal name-wise with CK3 (use `_rite` instead of `_church`)
-
 Custom Localization:
 - PamFingerboneSaint
 - GetRiteEcumenismFullOrEmpty
 - GetGovernmentAuthority
 - GetFaithSacredLanguage
 - GetFaithSacredLanguageCharacter
-
-Holy Orders:
-- CotE monks not getting any land, Georgian monks not getting any land
-- Severus of Noricum Augustinians and related
-	- Augustinian Order, Severus should be a monastic in Noricum
-	- Augustinian Canons exist as a monastic order
-- Names of Antiochene, Maronite, Hayk Monks are incorrect
 
 Governments:
 - Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
@@ -62,12 +42,23 @@ Localizations:
 - Fixup existing religion localizations and resort
 - Insular Celtic using St. Patrick? If so, fix.
 
-Religions:
-- Overwrite holy site limits slightly in defines
-- Game rule whether to apply Patristic interpretation on things like Messalian et al. or our more neutral version
-
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
+
+=======================
+Final Tiddly Bits:
+-----------------------
+Vanilla Conformity:
+- culture_is_or_has_ancestor_trigger replaces one of our homebrews and bring other in-line
+	- the_culture_or_parent_or_above_with_heritage_is_trigger
+- Make WtWSMS rites conformal name-wise with CK3 (use `_rite` instead of `_church`)
+
+Holy Orders:
+- CotE monks not getting any land, Georgian monks not getting any land
+- Severus of Noricum Augustinians and related
+	- Augustinian Order, Severus should be a monastic in Noricum
+	- Augustinian Canons exist as a monastic order
+- Names of Antiochene, Maronite, Hayk Monks are incorrect
 
 Localization:
 - Kushite Pagan Deity Locs

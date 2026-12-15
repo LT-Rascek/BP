@@ -601,3 +601,33 @@ get_paganify_faith_effect = {
 		}
 	}
 }
+
+patristic_easter_egg_effect = {
+	effect = {
+		#Christian Rites
+		rite:arian = {
+			if = {
+				limit = { has_pam_dlc_trigger = yes }
+				remove_rite_tenet = tenet_acts_of_apostles
+			}
+			else = { remove_rite_tenet = tenet_mendicant_preachers }
+			add_rite_tenet = tenet_sacred_shadows
+		}
+		rite:messalian = {
+			remove_rite_tenet = tenet_asceticism
+			remove_rite_tenet = tenet_adaptive
+			add_rite_tenet = tenet_carnal_exaltation
+			add_rite_tenet = tenet_ecstatic_prophecy
+		}
+		rite:tascodrugites = {
+			remove_rite_tenet = tenet_communal_identity
+			remove_rite_tenet = tenet_pastoral_isolation
+			add_rite_tenet = tenet_gnosticism
+			if = {
+				limit = { has_pam_dlc_trigger = yes }
+				add_rite_tenet = tenet_hyperdulia
+			}
+			else = { add_rite_tenet = tenet_doceticism }
+		}
+	}
+}
