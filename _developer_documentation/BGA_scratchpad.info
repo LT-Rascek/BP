@@ -9,6 +9,10 @@ Bugs:
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
 
+To Test:
+- Ethnic religion picks up culture divergence
+- Ethnic religion picks up new culture formation
+
 Selection Criteria issues:
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
@@ -22,13 +26,6 @@ Mechanics:
 	- bp_county_has_roman_faith_trigger
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
-
-Custom Localization:
-- PamFingerboneSaint
-- GetRiteEcumenismFullOrEmpty
-- GetGovernmentAuthority
-- GetFaithSacredLanguage
-- GetFaithSacredLanguageCharacter
 
 Governments:
 - Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
@@ -127,6 +124,9 @@ Religion:
 	- Fundamentalism for the Celtiberians as they held out against Romanization
 - Finnish Paganism splits
 - Custom localizations for himyarite_judaism
+- Revamp the following effects that are tied to possibly non-Saints/non-existent-Saints
+	- pam_create_saint_fingerbone_relic_effect
+	- GetRiteEcumenismFullOrEmpty (New types of ecumenism?)
 
 Mechanics:
 - Figure out how we're going to handle church structure doctrines; in the west it should be tending towards Papal Primacy and Collegiality in the East

@@ -704,6 +704,7 @@ GetGovernmentTypeIcon = {
 	}
 }
 
+##### Changed from Vanilla: Added WtWSMS Governments
 GetRealmOrDomicileTooltip = {
 	type = character
 	
@@ -827,6 +828,63 @@ GetRealmOrDomicileTooltip = {
 	text = {
 		trigger = { always = no }
 		localization_key = REALM_TOOLTIP
+		fallback = yes
+	}
+}
+
+##### Changed from Vanilla: Added WtWSMS Governments
+GetGovernmentAuthority = {
+	type = character
+
+	text = {
+		trigger = { realm_law_use_imperial_bureaucracy = yes }
+		localization_key = imperial_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_tribal_authority = yes }
+		localization_key = tribal_authority
+	}
+	text = {
+		trigger = { realm_law_use_nomadic_authority = yes }
+		localization_key = nomadic_authority
+	}
+	text = {
+		trigger = { realm_law_use_celestial_bureaucracy = yes }
+		localization_key = celestial_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_meritocratic_bureaucracy = yes }
+		localization_key = meritocratic_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_japanese_bureaucracy = yes }
+		localization_key = japanese_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_crown_authority = yes }
+		localization_key = crown_authority
+	}
+	##### Changed from Vanilla vvvvv
+	text = {
+		trigger = { realm_law_use_iranian_dynastic_authority_trigger = yes }
+		localization_key = iranian_dynastic_authority
+	}
+	text = {
+		trigger = { realm_law_use_rajamandala_authority_trigger = yes }
+		localization_key = rajamandala_authority
+	}
+	text = {
+		trigger = { realm_law_use_roman_dynastic_authority_trigger = yes }
+		localization_key = roman_dynastic_authority
+	}
+	text = {
+		trigger = { realm_law_use_prefeudal_authority_trigger = yes }
+		localization_key = prefeudal_authority
+	}
+	##### Changed from Vanilla ^^^^^
+	text = {
+		trigger = { always = no }
+		localization_key = government_authority
 		fallback = yes
 	}
 }
