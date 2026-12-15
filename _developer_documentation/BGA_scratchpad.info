@@ -1,6 +1,4 @@
-﻿- Doctrines don't seem to be able to block tenet selection; let PDX know
-
-=======================
+﻿=======================
 Bugs too lazy to do at this moment:
 -----------------------
 Bugs:
@@ -14,8 +12,11 @@ To Test:
 - Ethnic religion picks up new culture formation
 
 Selection Criteria issues:
+- Doctrines don't seem to be able to block tenet selection; let PDX know
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
+	- "Overhaul pam_latin_as_liturgical_language_trigger and has_pam_dlc_trigger (and related)
+	for localization purposes"
 
 =======================
 Mechanics:
@@ -27,17 +28,11 @@ Mechanics:
 	- bp_protect_religion_specific_trigger
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 
-Governments:
-- Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
-
 GUI:
 - Branched Rite GUI is using incorrect icons for ritual doctrines
-- "Overhaul pam_latin_as_liturgical_language_trigger and has_pam_dlc_trigger (and related)
-	for localization purposes"
 
 Localizations:
 - Fixup existing religion localizations and resort
-- Insular Celtic using St. Patrick? If so, fix.
 
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
@@ -57,6 +52,9 @@ Holy Orders:
 	- Augustinian Canons exist as a monastic order
 - Names of Antiochene, Maronite, Hayk Monks are incorrect
 
+History:
+- Tenet history for all faiths in the game...
+
 Localization:
 - Kushite Pagan Deity Locs
 
@@ -65,13 +63,12 @@ Localization:
 -----------------------
 
 - At start situation event block
-- Integrate Christian Situation w/o schism
+- Integrate Christian Situation w/o schism or remove wholesale
+	- Need to create standards for mission great projects if no Christian situation
+- Make sure title grants aren't going sideways
 
 General Review:
 - Odacer (just him) is _slow_ in the religion view, but only for certain faiths
-
-History:
-- Tenet history for all faiths in the game...
 
 =======================
 0.4.1:
@@ -85,6 +82,9 @@ Buildings:
 
 Game Concepts:
 - General Game Concept Cleanup
+
+Governments:
+- Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
 
 History:
 - Review all character rites (ugh)
