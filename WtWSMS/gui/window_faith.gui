@@ -1320,13 +1320,17 @@ window = {
 							size = { 0 10 }
 						}
 						
-						flowcontainer = {
+						fixedgridbox = {
 							name = "rite_associated_cultures"
 							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = expanding
 
+							addrow = 50
+							addcolumn = 275
+
 							datamodel_wrap = 2
-							
+							flipdirection = yes
+
 							datamodel = "[FaithWindow.GetSelectedRite.GetCultures]"
 
 							spacing = 50
@@ -3042,9 +3046,9 @@ types FaithWindow
 		datacontext = "[DoctrineItem.GetDoctrine]"
 		size = { 275 50 }
 
-	##### Changed from Vanilla vvvvv
-	visible = "[Not(EqualTo_string(DoctrineItem.GetDoctrine.GetKey,'specific_to_religion_general'))]"
-	##### Changed from Vanilla ^^^^^
+		##### Changed from Vanilla vvvvv
+		visible = "[Not(EqualTo_string(DoctrineItem.GetDoctrine.GetKey,'specific_to_religion_general'))]"
+		##### Changed from Vanilla ^^^^^
 
 		background = {
 			using = Background_Area
@@ -3520,7 +3524,10 @@ types FaithWindow
 			}
 
 			### Doctrine Groups with their selected Doctrine
+			##### Changed from Vanilla vvvvv
 			fixedgridbox = {
+				ignoreinvisible = yes
+				##### Changed from Vanilla ^^^^^
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 

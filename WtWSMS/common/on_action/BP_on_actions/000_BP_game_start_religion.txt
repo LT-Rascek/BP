@@ -13,7 +13,6 @@ on_game_start_after_lobby = {
 bp_game_start_religion = {
 	on_actions = {
 		#Religious Stuff
-		give_every_rite_specific_to_religion_doctrine
 		override_vanilla_names
 		update_rite_doctrines_and_tenets
 		BP_set_religion_effects_by_date
@@ -28,21 +27,6 @@ bp_game_start_religion_after_lobby = {
 	on_actions = {
 		move_cathedrals_to_correct_baronies_and_set_buildings
 		set_character_personal_tenets
-	}
-}
-
-give_every_rite_specific_to_religion_doctrine = {
-	effect = {
-		#Note: this gives every faith something in the "Specific to Religion" box to prevent game
-		#crashes. This is a load-bearing game start on-action and if you touch it, you will be hit
-		#40 times with a wet noodle.
-		every_religion_global = {
-			every_faith = {
-				every_faith_rite = {
-					add_rite_doctrine = specific_to_religion_general
-				}
-			}
-		}
 	}
 }
 

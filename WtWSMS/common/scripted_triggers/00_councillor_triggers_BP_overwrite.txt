@@ -463,15 +463,6 @@ task_conversion_valid_county_trigger = {
 		}
 		NOT = { this.faith.religious_head = scope:councillor_liege.faith.religious_head }
 	}
-	#Roman government minority rulers can't convert if they've aligned themselves with the Romans
-	trigger_if = {
-		limit = { scope:councillor_liege = { has_realm_law_flag = imperial_church_protected } }
-		
-		custom_description = {
-			text = imperial_church_protected_state
-			bp_county_has_roman_faith_trigger = no
-		}
-	}
 	trigger_if = {
 		limit = {
 			scope:councillor_liege.rite = {

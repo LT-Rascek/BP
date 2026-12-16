@@ -138,16 +138,42 @@ conversion_doctrine_legalized_faith_malus = {
 
 #Early Slavs
 conversion_imperial_church_defended_value = 0.5
-conversion_imperial_church_defended = {
+conversion_imperial_church_weight = {
 	value = 0
 	if = {
 		limit = {
 			exists = scope:county
-			scope:councillor_liege = { has_realm_law_flag = imperial_church_defended }
-			bp_county_has_roman_faith_trigger = yes
+			scope:councillor_liege = { has_realm_law_in_group = non_roman_minority_rule_law }
+			scope:county.culture = { has_cultural_parameter = greco_roman_social_tradition }
 		}
 		subtract = court_chaplain_conversion_base_total
-		multiply = conversion_imperial_church_defended_value
+		multiply = {
+			value = 0.25
+			if = {
+				limit = { bp_county_has_roman_faith_trigger = yes }
+				
+				if = {
+					limit = { scope:councillor_liege = { has_realm_law = non_roman_minority_rule_law_0 } }
+					add = -0.25 #Yes; oppressing the Romans helps your conversion rate
+				}
+				else_if = {
+					limit = { scope:councillor_liege = { has_realm_law = non_roman_minority_rule_law_1 } }
+					add = 0.00
+				}
+				else_if = {
+					limit = { scope:councillor_liege = { has_realm_law = non_roman_minority_rule_law_2 } }
+					add = 0.25
+				}
+				else_if = {
+					limit = { scope:councillor_liege = { has_realm_law = non_roman_minority_rule_law_3 } }
+					add = 0.50
+				}
+				else_if = {
+					limit = { scope:councillor_liege = { has_realm_law = non_roman_minority_rule_law_4 } }
+					add = 0.75
+				}
+			}
+		}
 	}
 }
 

@@ -368,12 +368,12 @@ court_chaplain_conversion_contextual_bonuses = {
 	###Roman Minority Government & protection: greatly slows down the action
 	if = {
 		limit = {
-			scope:councillor_liege = { has_realm_law_flag = imperial_church_defended }
+			scope:councillor_liege = { has_realm_law_in_group = non_roman_minority_rule_law }
 			bp_county_has_roman_faith_trigger = yes
 		}
 		add = {
-			value = scope:councillor.conversion_imperial_church_defended
-			desc = COURT_CHAPLAIN_CONVERSION_IMPERIAL_CHURCH_DEFENDED
+			value = scope:councillor.conversion_imperial_church_weight
+			desc = COURT_CHAPLAIN_CONVERSION_NON_MINORITY_LAW
 		}
 	}
 	### Legal Faith doctrine
