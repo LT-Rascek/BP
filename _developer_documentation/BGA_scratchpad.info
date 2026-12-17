@@ -1,69 +1,61 @@
 ﻿=======================
-Bugs too lazy to do at this moment:
------------------------
 Bugs:
+-----------------------
 - Attica holder is high tribal (ugh)
-- Franks are gallican (ugh)
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
 
-To Test:
-- Ethnic religion picks up culture divergence
-- Ethnic religion picks up new culture formation
-
-Selection Criteria issues:
+Selection Criteria bugs:
 - Doctrines don't seem to be able to block tenet selection; let PDX know
 - These relate to the scripted_gui triggers:
 	- doctrine_inverted_pluralism_pluralistic_trigger is borked, not showing up for doctrine selection for theism
 	- "Overhaul pam_latin_as_liturgical_language_trigger and has_pam_dlc_trigger (and related)
 	for localization purposes"
 
-=======================
-Mechanics:
------------------------
+- Lots of Pagans missing Right to Rule and vegetarian stances
 
 GUI:
-- Realm GUI isn't showing all the laws and not plotting things correctly
 - Branched Rite GUI is using incorrect icons for ritual doctrines
-
-Localizations:
-- Fixup existing religion localizations and resort
-
-CBs:
-- Add in Sub-Roman Transition check for claim wars???
-
-=======================
-Final Tiddly Bits:
------------------------
-Vanilla Conformity:
-- culture_is_or_has_ancestor_trigger replaces one of our homebrews and bring other in-line
-	- the_culture_or_parent_or_above_with_heritage_is_trigger
-- Make WtWSMS rites conformal name-wise with CK3 (use `_rite` instead of `_church`)
 
 Holy Orders:
 - CotE monks not getting any land, Georgian monks not getting any land
+- Names of Antiochene, Maronite, Hayk Monks are incorrect
+
+General Review:
+- Odacer (just him) is _slow_ in the religion view, but only for certain faiths
+
+=======================
+Database:
+-----------------------
+Localizations:
+- Fixup existing religion localizations and resort
+
+=======================
+Mechanics:
+-----------------------
+CBs:
+- Add in Sub-Roman Transition check for claim wars???
+
+Holy Orders:
 - Severus of Noricum Augustinians and related
 	- Augustinian Order, Severus should be a monastic in Noricum
 	- Augustinian Canons exist as a monastic order
-- Names of Antiochene, Maronite, Hayk Monks are incorrect
 
 History:
 - Tenet history for all faiths in the game...
 
-Localization:
-- Kushite Pagan Deity Locs
+- Gothic rite manipulation - it currently is pretty borked
 
-=======================
-0.4.0: Final
------------------------
-
-- At start situation event block
 - Integrate Christian Situation w/o schism or remove wholesale
 	- Need to create standards for mission great projects if no Christian situation
-- Make sure title grants aren't going sideways
 
-General Review:
-- Odacer (just him) is _slow_ in the religion view, but only for certain faiths
+=======================
+Testing:
+-----------------------
+To Test:
+- Ethnic religion picks up culture divergence
+- Ethnic religion picks up new culture formation
+- Make sure title grants aren't going sideways
 
 =======================
 0.4.1:

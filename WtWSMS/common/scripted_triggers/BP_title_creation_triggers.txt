@@ -365,7 +365,7 @@ creation_trigger_k_thracia_trigger = {
 			text = culture_parent_or_culture_descent_same_heritage
 			subject = culture:thracian
 			OR = {
-				the_culture_or_parent_is_trigger = { CULTURE = culture:thracian }
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:thracian }
 				the_culture_or_parent_or_above_with_heritage_is_trigger = { CULTURE = culture:thracian }
 			}
 		}
@@ -387,7 +387,7 @@ creation_trigger_k_illyria_trigger = {
 			text = culture_parent_or_culture_descent_same_heritage
 			subject = culture:illyrian
 			OR = {
-				the_culture_or_parent_is_trigger = { CULTURE = culture:illyrian }
+				culture_is_or_has_ancestor_trigger = { CULTURE = culture:illyrian }
 				the_culture_or_parent_or_above_with_heritage_is_trigger = { CULTURE = culture:illyrian }
 			}
 		}

@@ -50,7 +50,10 @@
 			limit = {
 				is_ai = no
 				NOT = { has_character_flag = migration_general_events_0001_var }
-				has_game_rule = wtwsms_start_event_migration_period_v0001_enabled
+				trigger_if = {
+					limit = { has_game_rule = wtwsms_start_event_migration_period_v0001_disabled }
+					months_from_game_start < 1
+				}
 			}
 			trigger_event = migration_general_events.0001
 		}
