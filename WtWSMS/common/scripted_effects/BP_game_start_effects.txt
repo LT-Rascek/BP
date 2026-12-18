@@ -882,6 +882,10 @@ basic_unreformed_paganism_change_effect = { #Rite Scope
 		limit = { NOT = { rite_has_doctrine = doctrine_ritual_vegetarianism_no_statement } }
 		change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
 	}
+	if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_right_to_rule_divine } }
+		change_rite_doctrine = doctrine_right_to_rule_divine
+	}
 }
 #For places where we know a bishop exists, but have no reliable record
 create_extant_fictional_bishops_effect = {

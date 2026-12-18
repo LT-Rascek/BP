@@ -160,16 +160,24 @@ update_rite_doctrines_and_tenets = {
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
 			change_rite_doctrine = doctrine_buddhism_liturgical_language_magadhan
+			change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
 		}
 		rite:mahayana = {
 			change_rite_doctrine = special_doctrine_is_buddhist_faith
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
+			change_rite_doctrine = doctrine_ritual_vegetarianism_clerics
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
+			change_rite_doctrine = doctrine_buddhism_liturgical_language_none
 		}
 		rite:vajrayana = {
 			change_rite_doctrine = special_doctrine_is_buddhist_faith
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
+			change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
+			change_rite_doctrine = doctrine_buddhism_liturgical_language_none
 		}
 		#christianity_religion
 		rite:apostolic_christianity ?= { set_rite_enabled = no }
@@ -312,9 +320,14 @@ update_rite_doctrines_and_tenets = {
 		#waaqism_religion
 		rite:ngaiism_pagan ?= { set_rite_enabled = no }
 		#west_african_bori_religion
+		rite:west_african_bori_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_orisha_religion
+		rite:west_african_orisha_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_religion
+		rite:west_african_pagan = { basic_unreformed_paganism_change_effect = yes }
+		rite:west_african_bidu_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_roog_religion
+		rite:west_african_roog_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#yazidi_religion
 		rite:yazidi ?= { set_rite_enabled = no }
 		rite:meshefaresism ?= { set_rite_enabled = no }
@@ -328,6 +341,37 @@ update_rite_doctrines_and_tenets = {
 		}
 		#zunism_religion
 		rite:zun_pagan ?= { set_rite_enabled = no }
+		### General catch all
+		every_religion_global = {
+			every_faith = {
+				every_faith_rite = {
+					if = {
+						limit = {
+							NOR = {
+								rite_has_doctrine = doctrine_right_to_rule_divine
+								rite_has_doctrine = doctrine_right_to_rule_material
+								rite_has_doctrine = doctrine_right_to_rule_rajadharma
+								rite_has_doctrine = doctrine_right_to_rule_sassanid
+								rite_has_doctrine = doctrine_right_to_rule_nomadic
+							}
+						}
+						change_rite_doctrine = doctrine_right_to_rule_divine
+					}
+					if = {
+						limit = {
+							NOR = {
+								rite_has_doctrine = doctrine_ritual_vegetarianism_required
+								rite_has_doctrine = doctrine_ritual_vegetarianism_clerics
+								rite_has_doctrine = doctrine_ritual_vegetarianism_partial
+								rite_has_doctrine = doctrine_ritual_vegetarianism_no_statement
+							}
+						}
+						change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+					}
+					change_rite_doctrine = specific_to_religion_general
+				}
+			}
+		}
 	}
 }
 
