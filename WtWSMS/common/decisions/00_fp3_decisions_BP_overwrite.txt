@@ -1,0 +1,27 @@
+﻿##### vvvvv Removed Decisions vvvvv #####
+
+##### Changed from Vanilla: Removed ineligible decision
+adopt_a_new_faith_for_persia_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = major
+
+	desc = form_portugal_decision_desc
+	selection_tooltip = form_portugal_decision_tooltip
+	ai_goal = yes
+
+	is_shown = { always = no }
+	
+	is_valid = { always = no }
+
+	is_valid_showing_failures_only = { always = no }
+
+	cost = {}
+
+	effect = {}
+	
+	ai_potential = { always = no }
+
+	ai_will_do = { base = 0 }
+}

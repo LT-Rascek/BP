@@ -184,14 +184,6 @@ miaphysitism = {
 		etchmiadzin
 	}
 
-	doctrines = {
-		special_doctrine_ecumenical_miaphysite
-		special_doctrine_is_eastern_christian_faith
-		doctrine_no_head
-		doctrine_ritual_vegetarianism_partial
-		doctrine_christian_liturgical_rite_alexandrian_rite
-	}
-
 	localization = { # Utilizes the 'East Christian' Saints, shared by Coptics and Armenians
 		#HealthGod
 		HealthGodName = east_christian_health_god_name
@@ -264,24 +256,6 @@ nestorian_faith = {
 		nisibis
 	}
 
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_divine_liturgy
-		fallback_tenet = tenet_communion
-	}
-
-	tenets = {
-		tenet_communal_identity
-		tenet_adaptive
-	}
-
-	doctrines = {
-		doctrine_monasticism_accepted
-		doctrine_pluralism_righteous
-		special_doctrine_is_eastern_christian_faith
-		doctrine_christian_liturgical_rite_east_syriac_rite
-	}
-
 	holy_order_names = {
 		{ name = "holy_order_order_of_saint_addai" }
 	}
@@ -347,26 +321,7 @@ arian = {
 		alexandria
 		antioch
 	}
-	
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_acts_of_apostles
-		fallback_tenet = tenet_mendicant_preachers
-	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_divine_liturgy
-		fallback_tenet = tenet_communion
-	}
 
-	tenets = {
-		tenet_arianism
-	}
-	
-	doctrines = {
-		doctrine_christian_liturgical_rite_latin
-	}
-	
 	# Uses mostly western Saints with a few deviations (no Saint Nick, Brigid, or Catherine)
 	localization = { 
 		#FertilityGod
@@ -435,32 +390,7 @@ montanism = {
 		antioch
 		carthage
 	}
-	
-	tenets = {
-		tenet_ecstatic_prophecy
-		tenet_asceticism
-		tenet_rigorism
-	}
-	
-	doctrines = {
-		doctrine_gender_equal
-		doctrine_no_head
-		doctrine_theocracy_lay_clergy
-		#Marriage
-		doctrine_divorce_disallowed
-		#Crimes
-		doctrine_homosexuality_crime
-		doctrine_adultery_men_crime
-		#Clergy
-		doctrine_clerical_function_alms_and_pacification
-		doctrine_clerical_gender_either
-		#Monasticism
-		doctrine_monasticism_forbidden
-		#Others
-		doctrine_no_anointment
-		doctrine_sacraments_absent
-	}
-	
+
 	holy_order_names = {
 		{ name = "holy_order_bretheren_of_the_holy_spirit" }
 		{ name = "holy_order_spiritales" }
@@ -512,12 +442,6 @@ donatism = {
 		#Only Pagan sites in games, but a stretch goal for players
 		ghirza
 		garama
-	}
-	
-	tenets = {
-		tenet_redeeming_struggle
-		tenet_communal_identity
-		tenet_rigorism
 	}
 	
 	holy_order_names = {
@@ -605,22 +529,6 @@ pneumatomachianism = {
 		alexandria
 	}
 	
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_celestial_hierarchy
-		fallback_tenet = tenet_pentarchy
-	}
-	
-	tenets = {
-		tenet_communion
-		tenet_anomoeanism
-	}
-	
-	doctrines = {
-		doctrine_pluralism_fundamentalist
-		doctrine_christian_liturgical_rite_greek
-	}
-	
 	holy_order_names = {
 		{ name = "holy_order_macedonian_order" }
 		{ name = "holy_order_army_of_pneumatomachi" }
@@ -695,21 +603,6 @@ melchisdechianism = {
 		antioch
 		alexandria
 		rome
-	}
-	
-	tenets = {
-		tenet_gnosticism
-		tenet_pacifism
-		tenet_esotericism
-	}
-	
-	doctrines = {
-		doctrine_theocracy_lay_clergy
-		doctrine_temporal_head
-		doctrine_clerical_succession_temporal_fixed_appointment
-		#Crimes
-		doctrine_adultery_men_crime
-		doctrine_witchcraft_accepted
 	}
 	
 	localization = {
@@ -829,18 +722,6 @@ priscillianism = {
 		santiago #Keeping with Hispania-centricism
 		rome # Priscillian conflicted fiercely with the Pope
 		sevilla
-	}
-	
-	tenets = {
-		tenet_gnosticism
-		tenet_astrology
-		tenet_complex_exegesis
-	}
-	
-	doctrines = {
-		doctrine_pluralism_fundamentalist
-		doctrine_clerical_function_recruitment
-		doctrine_ritual_vegetarianism_required
 	}
 	
 	holy_order_names = {
@@ -983,23 +864,6 @@ audianism = {
 		beirut
 	}
 	
-	tenets = {
-		tenet_jewish_syncretism
-		tenet_literalism
-		tenet_pastoral_isolation
-	}
-	
-	doctrines = {
-		doctrine_no_head
-		#Crimes (based on Partisan sources, but it gives flavor)
-		doctrine_adultery_men_accepted
-		doctrine_adultery_women_accepted
-		#Clerical Function
-		doctrine_clerical_function_alms_and_pacification
-		#Others
-		doctrine_no_anointment
-	}
-	
 	localization = { # Utilizes the 'East Christian' Saints, shared by Coptics and Armenians
 		#HealthGod
 		HealthGodName = east_christian_health_god_name
@@ -1068,24 +932,6 @@ nazarene = {
 		babylon
 		damascus
 	}
-	
-	tenets = {
-		tenet_jewish_syncretism
-		tenet_communal_identity
-		tenet_pastoral_isolation
-	}
-	
-	doctrines = {
-		doctrine_no_head
-		doctrine_pluralism_pluralistic
-		doctrine_theocracy_lay_clergy
-		#Clerical Function
-		doctrine_clerical_function_alms_and_pacification
-		doctrine_clerical_marriage_allowed
-		doctrine_clerical_succession_temporal_fixed_appointment
-		#Others
-		doctrine_no_anointment
-	}
 }
 #Others
 pelagianism = {
@@ -1107,25 +953,6 @@ pelagianism = {
 		armagh
 		lyon
 		aquileia
-	}
-	
-	tenets = {
-		tenet_pelagianism
-		tenet_religious_legal_pronouncements
-		tenet_vows_of_poverty
-	}
-	
-	doctrines = {
-		#Marriage
-		doctrine_divorce_approval
-		#Crimes
-		doctrine_kinslaying_any_dynasty_member_crime
-		#Clerical Function
-		doctrine_clerical_function_alms_and_pacification
-		doctrine_clerical_succession_spiritual_fixed_appointment
-		doctrine_clerical_marriage_allowed
-		#Others
-		doctrine_no_anointment
 	}
 	
 	holy_order_names = {

@@ -1,0 +1,1730 @@
+﻿#00_rite_types
+
+hanafi = { # Hanafi madhhab, prominent Sunni
+	name = hanafi
+	desc = hanafi_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_rub_el_hizb_arch_01
+	founder = d_sunni
+
+	color = { 0.0 0.33 0.23 }
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_religious_legal_pronouncements
+		tenet_legalism
+	}
+
+	doctrines = {
+		muhammad_succession_sunni_doctrine
+		doctrine_temporal_head
+	}
+}
+
+hanbali = { # Hanbali madhhab
+	name = hanbali
+	desc = hanbali_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_quran_02
+
+	color = { 0.6 0.8 0.2 }
+
+	tenets = {
+		tenet_aniconism
+		tenet_literalism
+		tenet_asceticism
+	}
+
+	doctrines = {
+		muhammad_succession_sunni_doctrine
+		doctrine_pluralism_fundamentalist
+	}
+}
+
+maliki = { # Maliki madhhab
+	name = maliki
+	desc = maliki_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.0 0.8 0.2 }
+	icon = islam_tuareg_01
+
+	tenets = {
+		tenet_adaptive
+		tenet_religious_legal_pronouncements
+		tenet_legalism
+	}
+
+	doctrines = {
+		muhammad_succession_sunni_doctrine
+		doctrine_pluralism_pluralistic
+	}
+}
+
+shafii = { # Shafi'i madhhab
+	name = shafii
+	desc = shafii_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.43 0.51 0.22 }
+	icon = islam_flower_01
+
+	tenets = {
+		tenet_mendicant_preachers
+		tenet_religious_legal_pronouncements
+		tenet_legalism
+	}
+
+	doctrines = {
+		muhammad_succession_sunni_doctrine
+		doctrine_temporal_head
+	}
+}
+
+nabi = { # Literal companions of and the followers of the Prophet (saw) at his time and after his departure
+	name = nabi
+	desc = nabi_desc
+	faith = sadr_al_islam
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_alhamdulillah_06
+	create = no
+	history = yes
+
+	color = { 0.4 0 0.2 }
+
+	tenets = {
+		tenet_legalism
+		tenet_literalism
+		tenet_mendicant_preachers
+	}
+
+	doctrines = {
+		# default Islam
+	}
+}
+
+sahabah = { # Literal companions of and the followers of the Prophet (saw) at his time and after his departure, this should be shown as "disabled" as noone alive has it.
+	name = sahabah
+	desc = sahabah_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_takbir_08
+	create = no
+	history = yes
+
+	color = { 0.4 0 0.2 }
+
+	tenets = {
+		tenet_legalism
+		tenet_literalism
+		tenet_mendicant_preachers
+	}
+
+	doctrines = {
+		# default Islam
+	}
+}
+
+tabiun = { # Those who never met the Prophet (saw), but the ones who came after the first generation - this should be shown as "disabled" as noone alive has it.
+	name = tabiun
+	desc = tabiun_desc
+	faith = sunni
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_prayermat_01
+	create = no
+	history = yes
+
+	color = { 0.4 0 0.2 }
+
+	tenets = {
+		tenet_legalism
+		tenet_literalism
+		tenet_mendicant_preachers
+	}
+
+	doctrines = {
+		# default Islam
+	}
+}
+
+## Shia ##
+ismaili = { #Seveners (Prominent Shia)
+	name = ismaili
+	desc = ismaili_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_hamsa_02
+	founder = d_shiite
+
+	color = { 0.7 0.67 0.53 }
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_esotericism
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		doctrine_temporal_head
+		muhammad_succession_shia_doctrine
+		doctrine_witchcraft_shunned
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+hafizi = { #Sub-set of Ismaili Shiites that fervently supported the primacy of their caliph.
+	name = hafizi
+	desc = hafizi_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	icon = islam_zulfiqar_shield_04
+	founder = d_shiite
+	create = no
+
+	color = { 0.5 0.8 0.4 }
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_unrelenting_faith
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		doctrine_temporal_head
+		muhammad_succession_shia_doctrine
+		doctrine_pluralism_fundamentalist
+		doctrine_witchcraft_shunned
+		doctrine_clerical_function_recruitment
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+alawite = { #Sub-set of Ismaili Shiites that fervently supported the primacy of their caliph.
+	name = alawite
+	desc = alawite_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.2 0.4 0.1 }
+	icon = islam_rub_el_hizb_01
+
+	tenets = {
+		tenet_esotericism
+		tenet_reincarnation
+		tenet_inner_journey
+	}
+
+	doctrines = {
+		doctrine_divorce_allowed
+		doctrine_adultery_men_crime
+		doctrine_spiritual_head
+		doctrine_adultery_women_crime
+		doctrine_pilgrimage_forbidden
+		muhammad_succession_shia_doctrine
+	}
+}
+
+alevi = {
+	name = alevi
+	desc = alevi_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.4 0.6 0.1 }
+	icon = islam_rub_el_hizb_floral_08
+
+	tenets = {
+		tenet_esotericism
+		tenet_inner_journey
+		tenet_ritual_celebrations
+	}
+
+	doctrines = {
+		muhammad_succession_zandaqa_doctrine	#Technically Shia
+		doctrine_adultery_women_crime
+		doctrine_adultery_men_crime
+		doctrine_witchcraft_shunned
+		doctrine_clerical_gender_either
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		HouseOfWorship = alevi_house_of_worship
+		HouseOfWorship2 = alevi_house_of_worship_2
+		HouseOfWorship3 = alevi_house_of_worship_3
+		HouseOfWorshipPlural = alevi_house_of_worship_plural
+		ReligiousText = alevi_religious_text
+		ReligiousText2 = alevi_religious_text_2
+		ReligiousText3 = alevi_religious_text_3
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+qarmatian = { #A branch of the Isma'ili with syncretic Zoroastrian elements
+	#Founded a utopian republic in al-Hasa
+	name = qarmatian
+	desc = qarmatian_desc
+	faith = qarmatian
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.1 0.8 0.1 }
+	icon = islam_khatim_filled_09
+
+	tenets = {
+		tenet_unrelenting_faith
+		tenet_communal_possessions
+		tenet_gnosticism
+	}
+
+	doctrines = {
+		muhammad_succession_zandaqa_doctrine	#Technically Shia
+		doctrine_no_head # Believes in the Imams, but disagree with mainline Shias as to who they are. Does not believe the true Imam has been reincarnated yet.
+		doctrine_pluralism_fundamentalist
+		doctrine_witchcraft_shunned
+		doctrine_monogamy
+		doctrine_gender_equal # While the differences between men and women were a bit more complex, Equal is a suitable abstraction for lack of male-pref
+		doctrine_pilgrimage_forbidden
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+nizari = { #
+	name = nizari
+	desc = nizari_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	founder = d_nizari
+
+	color = { 0.2 0.7 0.1 }
+	icon = islam_zulfiqar_07
+
+	tenets = {
+		tenet_religious_legal_pronouncements
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		muhammad_succession_shia_doctrine
+		doctrine_clerical_succession_spiritual_fixed_appointment
+		doctrine_clerical_function_recruitment
+	}
+
+	# Fedayeen, else Struggle & Submission
+	tenet_selection_pair = {
+		requires_dlc_flag = legacy_of_persia
+		tenet = tenet_fp3_fedayeen
+		fallback_tenet = tenet_struggle_submission
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+zayidi = {
+	name = zayidi
+	desc = zayidi_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	founder = d_zayidi
+
+	color = { 0.3 0.8 0.2 }
+	icon = islam_khatim_05
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_unrelenting_faith
+		tenet_legalism
+	}
+
+	doctrines = {
+		muhammad_succession_shia_doctrine
+		doctrine_witchcraft_shunned
+		doctrine_pluralism_pluralistic
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+imami = {
+	name = imami
+	desc = imami_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	founder = d_imami
+
+	color = { 0.1 0.5 0.1 }
+	icon = islam_rub_el_hizb_iranian_03
+
+	tenets = {
+		tenet_legalism
+		tenet_false_conversion_sanction
+		tenet_religious_legal_pronouncements
+	}
+
+	doctrines = {
+		muhammad_succession_shia_doctrine
+		doctrine_witchcraft_shunned
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		BishopMale = islam_ayatollah
+		BishopMalePlural = islam_ayatollah_plural
+		BishopFemale = islam_ayatollah
+		BishopFemalePlural = islam_ayatollah_plural
+		BishopNeuter = islam_ayatollah
+		BishopNeuterPlural = islam_ayatollah_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+ghulat = {
+	name = ghulat
+	desc = ghulat_desc
+	faith = shia
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	founder = d_ghulat
+
+	color = { 0.4 0.8 0.3 }
+	icon = islam_rub_el_hizb_knot_06
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_false_conversion_sanction
+		tenet_esotericism
+	}
+
+	doctrines = {
+		muhammad_succession_zandaqa_doctrine	#Technically Shia
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+## Kharijite ##
+ibadi = { # Prominent Kharijite
+	name = ibadi
+	desc = ibadi_desc
+	faith = kharijite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.7 0.5 0.7 }
+	icon = islam_quran_04
+
+	tenets = {
+		tenet_literalism
+		tenet_religious_legal_pronouncements
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		muhammad_succession_muhakkima_doctrine
+		doctrine_no_head
+		doctrine_witchcraft_shunned
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+
+#	holy_order_names = {
+#		{ name = "holy_order_haruriyya" }
+#	}
+}
+
+azariqa = {
+	name = azariqa
+	desc = azariqa_desc
+	faith = kharijite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.3 0.7 0.7 }
+	icon = islam_zulfiqar_shield_06
+
+	tenets = {
+		tenet_legalism
+		tenet_warmonger
+		# tenet_unrelenting_faith
+	}
+
+	doctrines = {
+		muhammad_succession_muhakkima_doctrine
+		doctrine_temporal_head
+		doctrine_witchcraft_shunned
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_crime
+		doctrine_gender_equal
+		doctrine_pluralism_fundamentalist
+	}
+
+	# Fedayeen, else Struggle & Submission - what should be replaced?
+	tenet_selection_pair = {
+		requires_dlc_flag = legacy_of_persia
+		tenet = tenet_fp3_fedayeen
+		fallback_tenet = tenet_struggle_submission
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+najdat = {
+	name = najdat
+	desc = najdat_desc
+	faith = kharijite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.6 0.7 0.7 }
+	icon = islam_takbir_03
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_religious_legal_pronouncements
+		tenet_legalism
+	}
+
+	doctrines = {
+		muhammad_succession_muhakkima_doctrine
+		doctrine_temporal_head
+		doctrine_witchcraft_shunned
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+sufri = {
+	name = sufri
+	desc = sufri_desc
+	faith = kharijite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.3 0.5 0.5 }
+	icon = islam_prayermat_09
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_literalism
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		muhammad_succession_muhakkima_doctrine
+		doctrine_no_head
+		doctrine_divorce_allowed
+		doctrine_witchcraft_shunned
+		doctrine_gender_equal
+		doctrine_clerical_gender_either
+	}
+
+	localization = {
+		PriestMale = islam_shia_priest
+		PriestMalePlural = islam_shia_priest_plural
+		PriestFemale = islam_shia_priest
+		PriestFemalePlural = islam_shia_priest_plural
+		PriestNeuter = islam_shia_priest
+		PriestNeuterPlural = islam_shia_priest_plural
+		ReligiousHeadName = islam_shia_religious_head_title
+		ReligiousHeadNameFemale = islam_shia_religious_head_title
+		ReligiousHeadTitleName = islam_shia_religious_head_title_name
+	}
+}
+
+
+bon = {
+	name = bon
+	desc = bon_desc
+	faith = bon_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 10 235 255 }
+	icon = bon
+
+	tenets = {
+		tenet_mountain_worship
+		tenet_esotericism
+		tenet_eastern_syncretism
+	}
+}
+
+yazidi = {
+	name = yazidi
+	desc = yazidi_desc
+	faith = yazidi_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.2 0.2 0.7 }
+	icon = yazidism
+
+	tenets = {
+		tenet_communal_identity
+		tenet_reincarnation
+		tenet_islamic_syncretism
+	}
+}
+
+meshefaresism = {
+	name = meshefaresism
+	desc = meshefaresism_desc
+	faith = yazidi_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.5 0.1 0.5 }
+	icon = meshefaresism
+
+	tenets = {
+		tenet_islamic_syncretism
+		tenet_reincarnation
+		tenet_ritual_celebrations
+	}
+}
+
+kitebacilweism = {
+	name = kitebacilweism
+	desc = kitebacilweism_desc
+	faith = yazidi_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.1 0.1 0.8 }
+	icon = kitebacilweism
+
+	tenets = {
+		tenet_literalism
+		tenet_islamic_syncretism
+		tenet_communal_identity
+	}
+}
+
+krishnaism = {
+	name = krishnaism
+	desc = krishnaism_desc
+	faith = vaishnava_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 1.0 0.0 0.5 }
+	icon = krishnaism
+
+	tenets = {
+		tenet_reincarnation
+		tenet_bhakti
+		tenet_ritual_celebrations
+	}
+
+	doctrines = {
+		doctrine_monasticism_accepted
+	}
+}
+
+ari = {
+	name = ari
+	desc = ari_desc
+	faith = vajrayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 99 0 57 }
+	icon = ari_buddhism
+
+	tenets = {
+		tenet_ritual_celebrations
+		tenet_esotericism
+		tenet_astrology
+	}
+
+	doctrines = {
+		doctrine_polygamy
+		doctrine_kinslaying_accepted
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_deviancy_accepted
+		doctrine_witchcraft_accepted
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_gender_male_only
+	}
+}
+
+pundarika = {
+	name = pundarika
+	desc = pundarika_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 255 115 30 }
+	icon = tiantai
+
+	tenets = {
+		tenet_pursuit_of_knowledge
+		tenet_literalism
+		tenet_inner_journey
+	}
+
+	doctrines = {
+		doctrine_pluralism_righteous
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+mantrayana = {
+	name = mantrayana
+	desc = mantrayana_desc
+	faith = vajrayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 255 25 5 }
+	icon = mantrayana
+
+	tenets = {
+		tenet_ritual_celebrations
+		tenet_esotericism
+		tenet_inner_journey
+	}
+
+	doctrines = {
+		doctrine_pluralism_righteous
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+dhyana = {
+	name = dhyana
+	desc = dhyana_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 170 37 28 }
+	icon = dhyana
+
+	tenets = {
+		tenet_asceticism
+		tenet_no_mind
+		tenet_inner_journey
+	}
+
+	doctrines = {
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+sukhavati = {
+	name = sukhavati
+	desc = sukhavati_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 139 64 21 }
+	icon = sukhavati
+
+	tenets = {
+		tenet_bhakti
+		tenet_ritual_celebrations
+		tenet_pure_land
+	}
+
+	doctrines = {
+		doctrine_pluralism_righteous
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+avatamsaka = {
+	name = avatamsaka
+	desc = avatamsaka_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 179 92 68 }
+	icon = avatamsaka
+
+	tenets = {
+		tenet_inner_journey
+		tenet_pursuit_of_knowledge
+		tenet_harmonious_society
+	}
+
+	doctrines = {
+		doctrine_monasticism_encouraged
+		doctrine_pluralism_righteous
+		doctrine_consanguinity_restricted
+		doctrine_bastardry_all
+		doctrine_homosexuality_shunned
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+maitreya = {
+	name = maitreya
+	desc = maitreya_desc
+	faith = maitreya_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 255 110 0 }
+	icon = maitreyanism
+
+	tenets = {
+		tenet_asceticism
+		tenet_unrelenting_faith
+		tenet_extinction_of_dharma
+	}
+
+	doctrines = {
+		doctrine_pluralism_fundamentalist
+		doctrine_consanguinity_restricted
+		doctrine_bastardry_all
+		doctrine_homosexuality_shunned
+		doctrine_polygamy
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+vinaya = {
+	name = vinaya
+	desc = vinaya_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 240 190 40 }
+	icon = vinaya
+
+	tenets = {
+		tenet_vows_of_poverty
+		tenet_religious_legal_pronouncements
+		tenet_legalism
+	}
+
+	doctrines = {
+		doctrine_pluralism_righteous
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+yogacara = {
+	name = yogacara
+	desc = yogacara_desc
+	faith = mahayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 153 50 204 }
+	icon = yogacara
+
+	tenets = {
+		tenet_no_mind
+		tenet_inner_journey
+		tenet_pursuit_of_knowledge
+	}
+
+	doctrines = {
+		doctrine_pluralism_righteous
+		doctrine_polygamy
+		doctrine_bastardry_legitimization
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+
+lamaism = {
+	name = lamaism
+	desc = lamaism_desc
+	faith = vajrayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.9 0.2 0.0 }
+	icon = lamaism_buddhism
+
+	tenets = {
+		tenet_dharmic_pacifism
+		tenet_inner_journey
+		tenet_esotericism
+	}
+
+	doctrines = {
+		doctrine_monasticism_encouraged
+		doctrine_gender_equal
+		doctrine_polygamy
+		doctrine_adultery_men_accepted
+		doctrine_adultery_women_accepted
+		doctrine_deviancy_accepted
+		doctrine_witchcraft_accepted
+		doctrine_funeral_sky_burial
+	}
+}
+
+acharya = {
+	name = acharya
+	desc = acharya_desc
+	faith = vajrayana_faith
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 255 140 0 }
+	icon = acharya
+
+	tenets = {
+		tenet_mystical_birthright
+		tenet_esotericism
+		tenet_ritual_hospitality
+	}
+
+	doctrines = {
+		doctrine_monasticism_encouraged
+		doctrine_polygamy
+		doctrine_adultery_men_accepted
+		doctrine_witchcraft_accepted
+		doctrine_clerical_marriage_allowed
+		doctrine_clerical_gender_male_only
+		doctrine_pilgrimage_local_rites
+	}
+}
+
+#01_christian_heresy_rite_types
+cathar_rite = {
+	name = cathar_rite
+	desc = cathar_rite_desc
+	faith = cathar
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.5 0.5 0.9 }
+	icon = christianity_cathar
+
+	tenets = {
+		tenet_consolamentum
+		tenet_pacifism
+		tenet_gnosticism
+	}
+
+	doctrines = {
+		doctrine_no_head
+		doctrine_gender_equal
+		doctrine_divorce_disallowed
+		doctrine_homosexuality_accepted
+		doctrine_adultery_men_shunned
+		doctrine_adultery_women_shunned
+		doctrine_clerical_function_alms_and_pacification
+		doctrine_clerical_gender_either
+		doctrine_no_anointment
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+waldensian_rite = {
+	name = waldensian_rite
+	desc = waldensian_rite_desc
+	faith = waldensian
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.4 0.2 0.5 }
+	icon = christianity_waldensian
+
+	tenets = {
+		tenet_vows_of_poverty
+		tenet_mendicant_preachers
+		tenet_aniconism
+	}
+
+	doctrines = {
+		doctrine_pluralism_pluralistic
+		doctrine_theocracy_lay_clergy
+		doctrine_pilgrimage_forbidden
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+lollard_rite = {
+	name = lollard_rite
+	desc = lollard_rite_desc
+	faith = lollard
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.5 0.8 0.8 }
+	icon = christianity_lollard
+
+	tenets = {
+		tenet_pacifism
+		tenet_aniconism
+		tenet_literalism
+	}
+
+	doctrines = {
+		doctrine_theocracy_lay_clergy
+		doctrine_pilgrimage_forbidden
+		doctrine_clerical_marriage_allowed
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+hussite_rite = {
+	name = hussite_rite
+	desc = hussite_rite_desc
+	faith = hussite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.8 0.4 0.2 }
+	icon = christianity_chalice_01
+
+	tenets = {
+		tenet_communion
+		tenet_literalism
+		tenet_aniconism
+	}
+
+	doctrines = {
+		doctrine_theocracy_lay_clergy
+		doctrine_pilgrimage_forbidden
+		doctrine_clerical_marriage_allowed
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+joachimite_rite = {
+	name = joachimite_rite
+	desc = joachimite_rite_desc
+	faith = joachimite
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.35 0.3 0.65 }
+	icon = christianity_ladder_01
+
+	tenets = {
+		tenet_esotericism
+		tenet_vows_of_poverty
+		tenet_mendicant_preachers
+	}
+
+	doctrines = {
+		doctrine_no_head
+		doctrine_theocracy_lay_clergy
+		doctrine_pilgrimage_forbidden
+		doctrine_no_anointment
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+iconoclast_rite = {
+	name = iconoclast_rite
+	desc = iconoclast_rite_desc
+	faith = iconoclast
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.5 0.2 0.4 }
+	icon = christianity_iconoclasm
+
+	tenets = {
+		tenet_communion
+		tenet_pentarchy
+		tenet_aniconism
+	}
+
+	doctrines = {
+		special_doctrine_is_eastern_christian_faith
+	}
+}
+
+bogomilist_rite = {
+	name = bogomilist_rite
+	desc = bogomilist_rite_desc
+	faith = bogomilist
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+	create = no
+
+	color = { 0.7 0.0 0.2 }
+	icon = christianity_bogomilist
+
+	tenets = {
+		tenet_gnosticism
+		tenet_pacifism
+		tenet_mendicant_preachers
+	}
+
+	doctrines = {
+		doctrine_no_head
+		doctrine_gender_equal
+		doctrine_theocracy_lay_clergy
+		doctrine_clerical_function_alms_and_pacification
+		doctrine_clerical_gender_either
+		doctrine_no_anointment
+		doctrine_monasticism_absent
+		special_doctrine_is_eastern_christian_faith
+	}
+}
+
+paulician_rite = {
+	name = paulician_rite
+	desc = paulician_rite_desc
+	faith = paulician
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.6 0.1 0.4 }
+	icon = christianity_paulicanism
+
+	tenets = {
+		tenet_gnosticism
+		tenet_aniconism
+		tenet_unrelenting_faith
+	}
+
+	doctrines = {
+		doctrine_pluralism_fundamentalist
+		doctrine_clerical_function_recruitment
+		doctrine_pilgrimage_forbidden
+		doctrine_monasticism_absent
+		special_doctrine_is_eastern_christian_faith
+	}
+}
+
+adoptionist_rite = {
+	name = adoptionist_rite
+	desc = adoptionist_rite_desc
+	faith = adoptionist
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 1.0 0.2 0.2 }
+	icon = fp2_adoptionist
+
+	tenets = {
+		tenet_religious_legal_pronouncements
+		tenet_literalism
+	}
+	tenet_selection_pair = {
+		requires_dlc_flag = by_god_alone
+		tenet = tenet_adoptionism
+		fallback_tenet = tenet_communion
+	}
+
+	doctrines = {
+		doctrine_pluralism_fundamentalist
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+
+#02_mainline_rite_types
+aluk = {
+	faith = aluk
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 105 72 175 }
+
+	tenets = {
+		tenet_sanctity_of_nature
+		tenet_ritual_celebrations
+		tenet_ancestor_worship
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+bilikuism = {
+	faith = bilikuism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 9 86 115 }
+
+	tenets = {
+		tenet_religious_legal_pronouncements
+		tenet_sanctity_of_nature
+		tenet_ancestor_worship
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+		doctrine_pluralism_righteous
+	}
+}
+
+pulugaism = {
+	faith = pulugaism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.2 0.75 0.61 }
+
+	tenets = {
+		tenet_human_sacrifice
+		tenet_ancestor_worship
+		tenet_sanctity_of_nature
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+		doctrine_gender_male_dominated
+		doctrine_clerical_gender_male_only
+	}
+}
+
+bimoism = {
+	faith = bimoism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 154 123 93 }
+
+	tenets = {
+		tenet_literalism
+		tenet_sanctity_of_nature
+		tenet_ancestor_worship
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+conversos = {
+	faith = conversos
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.4 0.5 0.8 }
+
+	tenets = {
+		tenet_communion
+		tenet_communal_identity
+		tenet_jewish_syncretism
+	}
+
+	doctrines = {
+		doctrine_pluralism_pluralistic
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_crime
+		doctrine_kinslaying_extended_family_crime
+		special_doctrine_ecumenical_christian
+		doctrine_monasticism_absent
+		special_doctrine_is_western_christian_faith
+	}
+}
+
+dayawism = {
+	faith = dayawism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 125 229 84 }
+
+	tenets = {
+		tenet_ancestor_worship
+		tenet_mountain_worship
+		tenet_adorcism
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+hantuism = {
+	faith = hantuism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 66 92 17 }
+
+	tenets = {
+		tenet_unrelenting_faith
+		tenet_sun_worship
+		tenet_eastern_syncretism
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+dab_qhuas = {
+	faith = dab_qhuas
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 115 79 150 }
+
+	tenets = {
+		tenet_ancestor_worship
+		tenet_reincarnation
+		tenet_adorcism
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+masmudi = {
+	faith = masmudi
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0 0.6 0.2 }
+
+	tenets = {
+		tenet_struggle_submission
+		tenet_warmonger
+		tenet_literalism
+	}
+
+	doctrines = {
+		muhammad_succession_sunni_doctrine
+		doctrine_pluralism_fundamentalist
+	}
+}
+
+quranist = {
+	faith = quranist
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.2 0.7 0.1 }
+
+	tenets = {
+		tenet_literalism
+		tenet_legalism
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		special_doctrine_jizya
+		muhammad_succession_zandaqa_doctrine
+		doctrine_no_head
+		doctrine_homosexuality_crime
+		doctrine_adultery_men_crime
+		doctrine_adultery_women_crime
+		doctrine_deviancy_crime
+		doctrine_pluralism_fundamentalist
+	}
+}
+
+druze = {
+	faith = druze
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.3 0.7 0.1 }
+
+	tenets = {
+		tenet_gnosticism
+		tenet_reincarnation
+		tenet_false_conversion_sanction
+	}
+
+	doctrines = {
+		doctrine_monogamy
+		muhammad_succession_zandaqa_doctrine
+		doctrine_divorce_allowed
+		doctrine_adultery_women_crime
+		doctrine_adultery_men_crime
+		doctrine_witchcraft_shunned
+		doctrine_clerical_gender_either
+		doctrine_pilgrimage_forbidden
+	}
+}
+
+kaharingan = {
+	faith = kaharingan
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 86 239 245 }
+
+	tenets = {
+		tenet_unrelenting_faith
+		tenet_communal_identity
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+
+	tenet_selection_pair = {
+		requires_dlc_flag = all_under_heaven
+		tenet = tenet_cranial_trophies
+		fallback_tenet = tenet_human_sacrifice
+	}
+}
+
+kamuyism_pagan = {
+	faith = kamuyism_pagan
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 50 20 10 }
+
+	tenets = {
+		tenet_sanctity_of_nature
+		tenet_communal_identity
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+
+	tenet_selection_pair = {
+		requires_dlc_flag = all_under_heaven
+		tenet = tenet_takamin
+		fallback_tenet = tenet_ancestor_worship
+	}
+}
+
+moism = {
+	faith = moism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 55 48 81 }
+
+	tenets = {
+		tenet_mystical_birthright
+		tenet_astrology
+		tenet_ancestor_worship
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+mu = {
+	faith = mu
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 250 100 100 }
+
+	tenets = {
+		tenet_adorcism
+		tenet_mountain_worship
+		tenet_ritual_celebrations
+	}
+}
+
+satsana_phi = {
+	faith = satsana_phi
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 71 32 70 }
+
+	tenets = {
+		tenet_ritual_celebrations
+		tenet_communal_identity
+		tenet_ancestor_worship
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+tolotang = {
+	faith = tolotang
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 52 138 118 }
+
+	tenets = {
+		tenet_unrelenting_faith
+		tenet_sun_worship
+		tenet_eastern_syncretism
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
+
+utaki = {
+	faith = utaki
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 141 96 255 }
+
+	tenets = {
+		tenet_mountain_worship
+		tenet_communal_identity
+		tenet_ancestor_worship
+	}
+}
+
+gayomarthianism = {
+	faith = gayomarthianism
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.8 0.6 0.2 }
+
+	tenets = {
+		tenet_ritual_celebrations
+		tenet_communal_identity
+		tenet_astrology
+	}
+
+	doctrines = {
+		doctrine_witchcraft_shunned
+		doctrine_spiritual_head
+		doctrine_major_branch_behdin
+	}
+}
+
+zun_pagan = {
+	faith = zun_pagan
+	##### Changed from Vanilla vvvvv
+	create = no
+	##### Changed from Vanilla ^^^^^
+
+	color = { 0.9 1.0 0.0 }
+
+	tenets = {
+		tenet_unrelenting_faith
+		tenet_sun_worship
+		tenet_eastern_syncretism
+	}
+
+	doctrines = {
+		unreformed_faith_doctrine
+	}
+}
