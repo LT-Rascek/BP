@@ -921,3 +921,19 @@ create_extant_fictional_bishops_effect = {
 	}
 	else = { scope:new_bishop = { change_government = theocracy_government } }
 }
+make_tenet_known_if_unknown_effect = {
+	if = {
+		limit = {
+			this.main_rite = {
+				has_tenet_status = {
+					tenet = $TENET$
+					status = unknown
+				}
+			}
+		}
+		set_tenet_status = {
+			tenet = $TENET$
+			status = known
+		}
+	}
+}

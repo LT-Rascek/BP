@@ -1,10 +1,9 @@
 ﻿=======================
 Bugs:
 -----------------------
-- Attica holder is high tribal (ugh)
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
-- Clean up invalid main rite for faith bugs
+- Invalid main rite '%s' for faith '%s'
 
 Holy Orders:
 - CotE monks not getting any land, Georgian monks not getting any land
@@ -12,6 +11,9 @@ Holy Orders:
 
 General Review:
 - Odoacer (just him) is _slow_ in the religion view, but only for certain faiths
+
+GFX:
+- Maronite, Sedism (faith) icon
 
 =======================
 Mechanics:
@@ -24,20 +26,10 @@ Holy Orders:
 	- Augustinian Order, Severus should be a monastic in Noricum
 	- Augustinian Canons exist as a monastic order
 
-History:
-- Tenet history for all faiths in the game...
-
-- Gothic rite manipulation - it currently is pretty borked
-
-- Integrate Christian Situation w/o schism or remove wholesale
-	- Need to create standards for mission great projects if no Christian situation
-
 =======================
 Testing:
 -----------------------
 To Test:
-- Ethnic religion picks up culture divergence
-- Ethnic religion picks up new culture formation
 - Make sure title grants aren't going sideways
 - Doctrines don't seem to be able to block tenet selection?
 
@@ -52,6 +44,9 @@ Buildings:
 	- Add necessary cathedrals in history files (Lyon, Jerusalem, &c.)
 	- Update the triggers involved for cathedrals
 - Temple buildings should be unlocked
+
+Struggles/Situations:
+- Integrate Christian Situation w/o schism or remove wholesale, or create a new one
 
 Game Concepts:
 - General Game Concept Cleanup

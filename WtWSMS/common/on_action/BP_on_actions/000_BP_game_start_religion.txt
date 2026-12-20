@@ -20,6 +20,7 @@ bp_game_start_religion = {
 		set_doctrines_by_date
 		generate_bishops_for_extant_dioceses
 		send_bishops_to_employers_by_date
+		set_unreformed_pagan_tenet_status
 	}
 }
 
@@ -611,6 +612,51 @@ send_bishops_to_employers_by_date = {
 					target = character:1900009
 					remove_existing_councillor = yes
 				}
+			}
+		}
+	}
+}
+
+set_unreformed_pagan_tenet_status = {
+	effect = {
+		every_religion_global = {
+			every_faith = {
+				limit = {
+					OR = {
+						this = faith:akom_pagan
+						this = faith:aluk
+						this = faith:baltic_pagan
+						this = faith:bimoism
+						this = faith:bon_faith
+						this = faith:dab_qhuas
+						this = faith:dayawism
+						this = faith:finnish_pagan
+						this = faith:hantuism
+						this = faith:kaharingan
+						this = faith:kamuyism_pagan
+						this = faith:melieism
+						this = faith:moism
+						this = faith:mu
+						this = faith:rrmeaism
+						this = faith:satsana_phi
+						this = faith:shamanism
+						this = faith:shinto_faith
+						this = faith:siberian_pagan
+						this = faith:somali_pagan
+						this = faith:tolotang
+						this = faith:utaki
+						this = faith:west_african_bori_pagan
+						this = faith:west_african_orisha_pagan
+						this = faith:west_african_pagan
+						this = faith:west_african_roog_pagan
+					}
+				}
+				make_tenet_known_if_unknown_effect = { TENET = tenet_adaptive }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_ancestor_worship }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_ritual_celebrations }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_sanctity_of_nature }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_astrology }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_sun_worship }
 			}
 		}
 	}
