@@ -22,6 +22,7 @@ establish_roman_premierships = {
 temp_patch_of_bga_bugs = {
 	trigger = { has_dlc_feature = by_god_alone }
 	effect = {
+		#Kartli Pentarch bug
 		create_title_and_vassal_change = {
 			type = created
 			save_scope_as = change
@@ -34,6 +35,24 @@ temp_patch_of_bga_bugs = {
 		}
 		resolve_title_and_vassal_change = scope:change
 		title:d_et_kartli.holder = { change_government = ecclesiastical_government }
+		#Extra Nestorian Rite Bug
+		faith:nestorian = {
+			every_faith_character = {
+				limit = {
+					NOT = { this.rite = rite:nestorian }
+					NOT = { this.rite = rite:nasrani }
+				}
+				set_character_rite = rite:nestorian
+			}
+			random_faith_rite = {
+				limit = {
+					NOT = { this = rite:nestorian }
+					NOT = { this = rite:nasrani }
+				}
+				set_rite_enabled = no
+				rite:nestorian = { set_main_rite = this }
+			}
+		}
 	}
 }
 

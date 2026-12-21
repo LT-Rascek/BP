@@ -330,7 +330,7 @@
 	if = {
 		limit = { always = yes }
 		title:b_fishabur = {
-			#holder.liege = { get_title = prev } # grab from theocrat baron vassal
+			holder.liege = { get_title = prev } # grab from theocrat baron vassal
 			save_scope_as = monastic_barony
 		}
 		character:assyrian_monk_476 = { save_scope_as = monastic_leader }
@@ -364,13 +364,7 @@
 				}
 			}
 		}
-		if = {
-			limit = {
-				NOT = { title:b_fishabur.lessee = character:assyrian_monk_476 }
-				NOT = { title:b_fishabur.holder = character:assyrian_monk_476 }
-			}
-			title:b_fishabur = { lease_out_to_holy_order = character:assyrian_monk_476.holy_order }
-		}
+		title:b_mardin = { lease_out_to_holy_order = scope:new_holy_order }
 	}
 
 	##Rightful dayroye

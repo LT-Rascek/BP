@@ -3,11 +3,7 @@ Bugs:
 -----------------------
 - The relaunch migration timer stays with the character
 - White peace rewards attackers' allies
-- Invalid main rite '%s' for faith '%s'
-
-Holy Orders:
-- CotE monks not getting any land, Georgian monks not getting any land
-- Platonic Academy name is wrong
+- Run code through validation suite
 
 General Review:
 - Odoacer (just him) is _slow_ in the religion view, but only for certain faiths
@@ -17,11 +13,6 @@ Mechanics:
 -----------------------
 Localizations:
 - 000_BP_4.0_TO_DO_l_english.yml
-
-Holy Orders:
-- Severus of Noricum Augustinians and related
-	- Augustinian Order, Severus should be a monastic in Noricum
-	- Augustinian Canons exist as a monastic order
 
 =======================
 Testing:
@@ -33,6 +24,10 @@ To Test:
 =======================
 0.4.1:
 -----------------------
+Bugs:
+- Invalid main rite '%s' for faith '%s'
+	- This is related to Nestorianism, but God only knows why this is firing.
+
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
 
