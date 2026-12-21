@@ -175,7 +175,12 @@ tenet_ecstatic_prophecy = {
 
 	is_shown = {}
 
-	can_pick = {}
+	can_pick = {
+		custom_description = {
+			text = doctrine_no_head_of_faith_trigger
+			doctrine:doctrine_no_head = { is_in_list = selected_doctrines }
+		}
+	}
 	can_pick_as_personal_tenet = {
 		NOT = { has_trait = cynical }
 	}

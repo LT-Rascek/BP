@@ -356,7 +356,7 @@ culture_emergence_events.0001 = {
 				exists = scope:existing_hybrid_culture
 			}
 			custom_tooltip = culture_emergence_events.0001.existing_hybrid
-			custom_tooltip = culture_emergence_events.0001.vassals
+			custom_tooltip = culture_emergence_events.vassals
 			hidden_effect = {
 				new_culture_created_vassal_conversion_effect = {
 					CONVERTEE = root
@@ -392,7 +392,7 @@ culture_emergence_events.0001 = {
 				exists = scope:existing_hybrid_culture
 			}
 			custom_tooltip = culture_emergence_events.0001.existing_hybrid
-			custom_tooltip = culture_emergence_events.0001.vassals
+			custom_tooltip = culture_emergence_events.vassals
 			hidden_effect = {
 				new_culture_created_vassal_conversion_effect = {
 					CONVERTEE = root
@@ -403,7 +403,7 @@ culture_emergence_events.0001 = {
 		}
 		else = {
 			custom_tooltip = culture_emergence_events.0001.new_hybrid
-			custom_tooltip = culture_emergence_events.0001.vassals
+			custom_tooltip = culture_emergence_events.vassals
 			
 			hidden_effect = {
 				root = { set_variable = { name = dominant_culture value = root.culture } }
