@@ -1304,58 +1304,6 @@ window = {
 							vbox_doctrine_category = {}
 						}
 					}
-					##### Changed from Vanilla vvvvv
-					size = { 0 10 }
-					vbox  = {
-						visible = "[GetScriptedGui( 'bp_rite_gui_show_associated_cultures_trigger_effect' ).IsValid( GuiScope.SetRoot( FaithWindow.GetSelectedRite.MakeScope ).End )]"
-						datacontext = "[FaithWindow.GetSelectedRite]"
-						
-						text_label_center = {
-							layoutpolicy_horizontal = expanding
-
-							text = "RITE_ASSOCIATED_CULTURES"
-						}
-						
-						spacer = {
-							size = { 0 10 }
-						}
-						
-						fixedgridbox = {
-							name = "rite_associated_cultures"
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
-
-							addrow = 50
-							addcolumn = 275
-
-							datamodel_wrap = 2
-							flipdirection = yes
-
-							datamodel = "[FaithWindow.GetSelectedRite.GetCultures]"
-
-							item = {
-								button_standard = {
-									icon = {
-										size = { 25 25 }
-										texture = "gfx/interface/icons/flat_icons/culture.dds"
-										modify_texture = {
-											texture = "gfx/interface/colors/gold.dds"
-											blend_mode = add
-										}
-									}
-									maximumsize = { 250 -1 }
-									minimumsize = { 200 @rite_button_height }
-
-									onclick = "[OpenGameViewData( 'culture_window', Culture.GetID )]"
-
-									text = "[Culture.GetNameNoTooltip]"
-
-									tooltipwidget = { culture_tooltip_click = {} }
-								}
-							}
-						}
-					}
-					##### Changed from Vanilla ^^^^^
 				}
 			}
 
@@ -4696,6 +4644,9 @@ types FaithWindow
 		oncreate = "[PdxGuiTabs.AddTab( 'tenets' )]"
 		oncreate = "[PdxGuiTabs.AddTab( 'doctrines' )]"
 		oncreate = "[PdxGuiTabs.AddTab( 'saints' )]"
+		##### Changed from Vanilla vvvvv
+		oncreate = "[PdxGuiTabs.AddTab( 'cultures' )]"
+		##### Changed from Vanilla ^^^^^
 		datacontext = "[FaithWindow.GetFaith]"
 
 		state = {
@@ -4757,6 +4708,9 @@ types FaithWindow
 				{
 					text = "[Select_CString( EqualTo_string( PdxGuiTabItem.GetKey, 'saints' ), FaithWindow.GetFaith.Custom( 'PamSaintOrAncestorTitleNounPlural' ), PdxGuiTabItem.LocalizeTab( 'belief_tab' ) )]"
 					max_width = 120
+					##### Changed from Vanilla vvvvv
+					multiline = yes
+					##### Changed from Vanilla ^^^^^
 				}
 
 				blockoverride "on_click"
@@ -5440,6 +5394,63 @@ types FaithWindow
 					}
 				}
 			}
+			
+			##### Changed from Vanilla vvvvv
+			
+			### Cultures
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 15 5 }
+				visible = "[PdxGuiTabs.IsTabSet( 'cultures' )]"
+
+					datacontext = "[FaithWindow.GetSelectedRite]"
+					
+					text_label_center = {
+						layoutpolicy_horizontal = expanding
+
+						text = "RITE_ASSOCIATED_CULTURES"
+					}
+					
+					fixedgridbox = {
+						name = "rite_associated_cultures"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+
+						addrow = 50
+						addcolumn = 290
+
+						datamodel_wrap = 2
+						flipdirection = yes
+
+						datamodel = "[FaithWindow.GetSelectedRite.GetCultures]"
+
+						item = {
+							button_standard = {
+								spacer = { size = { 10 0 } }
+								icon = {
+									parentanchor = left|vcenter
+									size = { 25 25 }
+									texture = "gfx/interface/icons/flat_icons/culture.dds"
+									modify_texture = {
+										texture = "gfx/interface/colors/gold.dds"
+										blend_mode = add
+									}
+								}
+								maximumsize = { 290 -1 }
+								minimumsize = { 290 @rite_button_height }
+
+								onclick = "[OpenGameViewData( 'culture_window', Culture.GetID )]"
+
+								text = "[Culture.GetNameNoTooltip]"
+
+								tooltipwidget = { culture_tooltip_click = {} }
+							}
+						}
+					}
+
+			}
+			##### Changed from Vanilla ^^^^^
 		}
 	}
 
