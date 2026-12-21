@@ -155,7 +155,6 @@ pass_cultural_law = {
 			limit = { scope:reinforce_status_quo = yes }
 			give_nickname = nick_the_lawgiver
 			root.dynasty ?= { add_dynasty_modifier = { modifier = adopted_status_quo_law years = 100 } }
-			add_prestige = 500
 			add_prestige_level = 1
 		}
 		else_if = {

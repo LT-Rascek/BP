@@ -17,16 +17,17 @@ bp_game_start_religion = {
 		update_rite_doctrines_and_tenets
 		BP_set_religion_effects_by_date
 		convert_christian_chars_to_rites
-		swap_tenets_based_on_dlc
 		set_doctrines_by_date
 		generate_bishops_for_extant_dioceses
 		send_bishops_to_employers_by_date
+		set_unreformed_pagan_tenet_status
 	}
 }
 
 bp_game_start_religion_after_lobby = {
 	on_actions = {
 		move_cathedrals_to_correct_baronies_and_set_buildings
+		set_character_personal_tenets
 	}
 }
 
@@ -142,6 +143,7 @@ update_rite_doctrines_and_tenets = {
 			remove_rite_tenet = tenet_esotericism
 			add_rite_tenet = tenet_bhakti
 			change_rite_doctrine = doctrine_oral_storytelling
+			set_main_rite = yes
 		}
 		#buddhism_religion
 		rite:ari ?= { set_rite_enabled = no }
@@ -160,16 +162,24 @@ update_rite_doctrines_and_tenets = {
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
 			change_rite_doctrine = doctrine_buddhism_liturgical_language_magadhan
+			change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
 		}
 		rite:mahayana = {
 			change_rite_doctrine = special_doctrine_is_buddhist_faith
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
+			change_rite_doctrine = doctrine_ritual_vegetarianism_clerics
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
+			change_rite_doctrine = doctrine_buddhism_liturgical_language_none
 		}
 		rite:vajrayana = {
 			change_rite_doctrine = special_doctrine_is_buddhist_faith
 			change_rite_doctrine = doctrine_theocracy_lay_clergy
 			change_rite_doctrine = doctrine_scriptural
+			change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+			change_rite_doctrine = doctrine_right_to_rule_rajadharma
+			change_rite_doctrine = doctrine_buddhism_liturgical_language_none
 		}
 		#christianity_religion
 		rite:apostolic_christianity ?= { set_rite_enabled = no }
@@ -191,15 +201,9 @@ update_rite_doctrines_and_tenets = {
 		rite:conversos ?= { set_rite_enabled = no }
 		#confucianism_religion
 		#dab_qhuas_religion
-		rite:dab_qhuas = {
-			set_rite_enabled = no
-			basic_unreformed_paganism_change_effect = yes
-		}
+		rite:dab_qhuas ?= { set_rite_enabled = no }
 		#dayawism_religion
-		rite:dayawism = {
-			set_rite_enabled = no
-			basic_unreformed_paganism_change_effect = yes
-		}
+		rite:dayawism ?= { set_rite_enabled = no }
 		#dualism_religion
 		rite:mingism ?= { set_rite_enabled = no }
 		#finno_ugric_religion
@@ -312,9 +316,14 @@ update_rite_doctrines_and_tenets = {
 		#waaqism_religion
 		rite:ngaiism_pagan ?= { set_rite_enabled = no }
 		#west_african_bori_religion
+		rite:west_african_bori_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_orisha_religion
+		rite:west_african_orisha_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_religion
+		rite:west_african_pagan = { basic_unreformed_paganism_change_effect = yes }
+		rite:west_african_bidu_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#west_african_roog_religion
+		rite:west_african_roog_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#yazidi_religion
 		rite:yazidi ?= { set_rite_enabled = no }
 		rite:meshefaresism ?= { set_rite_enabled = no }
@@ -328,6 +337,37 @@ update_rite_doctrines_and_tenets = {
 		}
 		#zunism_religion
 		rite:zun_pagan ?= { set_rite_enabled = no }
+		### General catch all
+		every_religion_global = {
+			every_faith = {
+				every_faith_rite = {
+					if = {
+						limit = {
+							NOR = {
+								rite_has_doctrine = doctrine_right_to_rule_divine
+								rite_has_doctrine = doctrine_right_to_rule_material
+								rite_has_doctrine = doctrine_right_to_rule_rajadharma
+								rite_has_doctrine = doctrine_right_to_rule_sassanid
+								rite_has_doctrine = doctrine_right_to_rule_nomadic
+							}
+						}
+						change_rite_doctrine = doctrine_right_to_rule_divine
+					}
+					if = {
+						limit = {
+							NOR = {
+								rite_has_doctrine = doctrine_ritual_vegetarianism_required
+								rite_has_doctrine = doctrine_ritual_vegetarianism_clerics
+								rite_has_doctrine = doctrine_ritual_vegetarianism_partial
+								rite_has_doctrine = doctrine_ritual_vegetarianism_no_statement
+							}
+						}
+						change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
+					}
+					change_rite_doctrine = specific_to_religion_general
+				}
+			}
+		}
 	}
 }
 
@@ -405,51 +445,51 @@ convert_christian_chars_to_rites = {
 		#African Rite
 		change_ruler_and_court_rite_by_county_faith_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = african_church
+			NEW_RITE = african_rite
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = african_church
+			NEW_RITE = african_rite
 			KINGDOM = k_mauretania
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = african_church
+			NEW_RITE = african_rite
 			KINGDOM = k_africa
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = african_church
+			NEW_RITE = african_rite
 			KINGDOM = k_tripolitania
 		}
 		#Gallican Rite
 		change_ruler_and_court_rite_by_county_faith_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 			KINGDOM = k_septem_provincae
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 			KINGDOM = k_lugdunensis
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 			KINGDOM = k_brittany
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 			KINGDOM = k_maxima_sequanorum
 		}
 		change_ruler_and_court_rite_by_kingdom_effect = {
 			ORIG_FAITH = christian_faith
-			NEW_RITE = gallican_church
+			NEW_RITE = gallican_rite
 			KINGDOM = k_belgica
 		}
 		#Ethiopian Orthodox
@@ -459,25 +499,6 @@ convert_christian_chars_to_rites = {
 		}
 		#Handle edge cases:
 		title:d_raetia_curiensis.holder ?= { set_character_faith_history = faith:christian_faith }
-	}
-}
-
-swap_tenets_based_on_dlc = {
-	trigger = {
-		OR = {
-			has_dlc_feature = all_under_heaven
-			has_dlc_feature = roads_to_power
-		}
-	}
-	effect = {
-		rite:roman_pagan = {
-			remove_rite_tenet = tenet_pursuit_of_power
-			add_rite_tenet = tenet_pursuit_of_power_dlc
-		}
-		rite:sol_invictus = {
-			remove_rite_tenet = tenet_pursuit_of_power
-			add_rite_tenet = tenet_pursuit_of_power_dlc
-		}
 	}
 }
 
@@ -573,6 +594,66 @@ send_bishops_to_employers_by_date = {
 				}
 			}
 		}
+		#Clermont
+		if = {
+			limit = {
+				current_year >= 470
+				current_year < 486
+			}
+			character:1900009 = { set_employer = title:d_aquitanica_prima.holder }
+			title:d_aquitanica_prima.holder = { #Victorius of Auvergene
+				assign_councillor_type = {
+					type = councillor_court_chaplain
+					target = character:1900009
+					remove_existing_councillor = yes
+				}
+			}
+		}
+	}
+}
+
+set_unreformed_pagan_tenet_status = {
+	effect = {
+		every_religion_global = {
+			every_faith = {
+				limit = {
+					OR = {
+						this = faith:akom_pagan
+						this = faith:aluk
+						this = faith:baltic_pagan
+						this = faith:bimoism
+						this = faith:bon_faith
+						this = faith:dab_qhuas
+						this = faith:dayawism
+						this = faith:finnish_pagan
+						this = faith:hantuism
+						this = faith:kaharingan
+						this = faith:kamuyism_pagan
+						this = faith:melieism
+						this = faith:moism
+						this = faith:mu
+						this = faith:rrmeaism
+						this = faith:satsana_phi
+						this = faith:shamanism
+						this = faith:shinto_faith
+						this = faith:siberian_pagan
+						this = faith:somali_pagan
+						this = faith:tolotang
+						this = faith:utaki
+						this = faith:west_african_bori_pagan
+						this = faith:west_african_orisha_pagan
+						this = faith:west_african_pagan
+						this = faith:west_african_roog_pagan
+					}
+				}
+				make_tenet_known_if_unknown_effect = { TENET = tenet_adaptive }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_ancestor_worship }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_ritual_celebrations }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_sanctity_of_nature }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_astrology }
+				make_tenet_known_if_unknown_effect = { TENET = tenet_sun_worship }
+			}
+		}
 	}
 }
 
@@ -586,6 +667,15 @@ move_cathedrals_to_correct_baronies_and_set_buildings = {
 				}
 				set_location = { location = title:b_yerevan.title_province }
 			}
+		}
+	}
+}
+
+set_character_personal_tenets = {
+	effect = {
+		if = {
+			limit = { exists = character:145226 }
+			character:145226 = { force_set_personal_tenet = tenet_miaphysitism_wtwsms }
 		}
 	}
 }

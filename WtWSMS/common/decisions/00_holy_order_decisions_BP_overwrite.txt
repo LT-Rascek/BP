@@ -53,19 +53,12 @@ create_holy_order_decision = {
 
 		character_can_create_holy_order_basic_trigger = yes
 
-		# Jomsvikings should use their special decision if appropriate.
-		trigger_if = {
-			limit = { has_fp1_dlc_trigger = yes }
-			faith = {
-				fp1_valid_norse_faith_for_jomsvikings_trigger = no
-			}
-		}
-		
 		##### Changed from Vanilla vvvvv
 		OR = {
+			# Jomsvikings should use their special decision if appropriate.
 			trigger_if = {
 				limit = { has_fp1_dlc_trigger = yes }
-				faith = { fp1_valid_norse_faith_for_jomsvikings_trigger = no }
+				faith = { fp1_valid_norse_faith_for_jomsvikings_trigger = yes }
 			}
 			can_create_military_holy_order_trigger = yes
 		}

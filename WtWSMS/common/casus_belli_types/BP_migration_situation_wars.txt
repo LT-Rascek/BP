@@ -105,8 +105,8 @@ bp_migration_war_cb = {
 		hidden_effect = {
 			scope:attacker = { update_number_of_bp_migrations_effect = yes }
 			if = {
-				limit = { scope:attacker = { has_character_flag = migration_can_move_capital } }
-				scope:attacker = { remove_character_flag = migration_can_move_capital }
+				limit = { scope:attacker = { has_variable = migration_can_move_capital } }
+				scope:attacker = { remove_variable = migration_can_move_capital }
 			}
 		}
 	}
@@ -476,8 +476,8 @@ bp_migration_war_duchy_cb = {
 		hidden_effect = {
 			scope:attacker = { update_number_of_bp_migrations_effect = yes }
 			if = {
-				limit = { scope:attacker = { has_character_flag = migration_can_move_capital } }
-				scope:attacker = { remove_character_flag = migration_can_move_capital }
+				limit = { scope:attacker = { has_variable = migration_can_move_capital } }
+				scope:attacker = { remove_variable = migration_can_move_capital }
 			}
 		}
 	}

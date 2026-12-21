@@ -16,6 +16,7 @@ manichean = {
 	doctrines = {
 		doctrine_ritual_vegetarianism_clerics
 		doctrine_sacraments_central
+		doctrine_monasticism_accepted #Hearers and elect and all that
 	}
 }
 mingism = {
@@ -32,11 +33,11 @@ mingism = {
 		tenet_esotericism
 	}
 
-	# Theism comes from the religion's doctrine_monotheist; a polytheist Rite diverges 150 on that group alone, past the threshold that splits a Rite into its own Faith.
 	doctrines = {
 		doctrine_pluralism_pluralistic
 		doctrine_monasticism_encouraged
 		doctrine_sacraments_central
+		doctrine_ritual_vegetarianism_clerics
 	}
 }
 western_manichean = {
@@ -57,6 +58,7 @@ western_manichean = {
 		doctrine_ritual_vegetarianism_clerics
 		doctrine_pluralism_righteous
 		doctrine_sacraments_central
+		doctrine_monasticism_accepted #Hearers and elect and all that
 	}
 }
 #Valentianism
@@ -130,6 +132,8 @@ mandeaism = {
 		tenet_pacifism
 		tenet_ethnic_religion
 	}
+	
+	cultures = { chaldean }
 	
 	doctrines = {
 		#Main
@@ -276,6 +280,8 @@ sabianism = {
 	doctrines = {
 		doctrine_pluralism_pluralistic
 	}
+	
+	cultures = { assyrian chaldean }
 	
 	localization = { # Gods mostly shared with Dualism/Mandeaism
 		#HighGodName

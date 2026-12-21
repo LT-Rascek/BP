@@ -11,3 +11,9 @@
 		}
 	}
 }
+bp_rite_gui_show_associated_cultures_trigger_effect = {
+	scope = rite
+	is_valid = {
+		any_rite_culture = { count > 0 exists = this }
+	}
+}

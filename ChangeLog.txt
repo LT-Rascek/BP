@@ -2,19 +2,40 @@
 -----------
 
 Major Tweaks:
+- Certain Tenets require writing to be able to be chosen (e.g., Scholasticism)
+- Removed Minorities in preparation for Vanilla 1.21 Changes (Silk & Silver)
 - Overhauled entire religious system in light of BGA modifications
    - No faith or rite starts with Anointment
    - Most Pagan Faiths modified to be Rites of Singular (or much fewer in number) faiths
    - Chalcedonianism overhauled to include many vanilla rites
 
-Add Doctrines:
+Rules:
+- Removed WtWSMS custom default conversion and culture promotion rates, as new game mechanics have superseded them
+- Removed WtWSMS tweaks to Strong Believers tenet, as other mechanics now supersede it
+- Added game rule to disable the Migration Situation splash event at game start
+
+Changed Doctrines:
+- Sacraments doctrines now trigger +100 divergence to change
+- Dorsutdin no longer converts a county to the head of faith's culture
+- "Monasticism Encouraged" requires clergy to be monastics
+- The implicit Monasticism of Buddhist, Jain, and Nastika faiths has been removed, instead using "Monasticism Encouraged" doctrine
+- Hinduism uses "Monasticism Accepted" instead of "Monasticism Encouraged"
 - Added "Greco-Roman Polytheism" doctrine
    - Provides greater divergence Tolerance
    - Treats, and is treated by, other pagans as astray
    - Raises Heresy Threshold significantly and reduces rite divergence fervor impact
 
+Overhauled Faiths:
+- Cybelian Paganism uses "Monasticism Encouraged"
+- Added Apostolic Christianity, Second Temple Judaism, and Antenicene Christianity for historical characters
+- Added a large number of saints for various Abrahamic faiths
+
 Overhauled Doctrines:
+- Overhauled "Judaic Demiurge" doctrine, which views Jewish Traits like "House of David" negatively
 - Overhauled the preservation Group of Doctrines
+   - "Canonical" doctrine added, necessary to unlock certain tenets associated with Christology or Exegesis
+   - "Scriptural" doctrine unlocks some tenets, fewer than "Canonical"
+- "Greek Rite", "Antiochene Rite", "Alexandrian Rite", "Assyrian Rite", and "Ge'ez Rite" unlock the "Commission Icon" decision, if not otherwise blocked
 - Overhauled the Theism Group of Doctrines:
    - Monotheism:
       - Unrelated faiths are evil
@@ -30,6 +51,9 @@ Overhauled Doctrines:
       - Considers "Philosophical Movement" Tenet Rites to be Astray
       - Must use "Pluralistic" Doctrine
       - All faiths viewed as astray, Holy Wars forbidden
+      - Level of Devotion Impact: -20%
+      - Level of Fame Impact: +20%
+      - Cynical and Zealous traits have no impact on number of Personal Tenet Slots
 
 Overhauled Tenets:
 - Christian Syncretism:
@@ -38,7 +62,7 @@ Overhauled Tenets:
 - Sun Worship:
    - Able to be selected by unreformed faiths, or faiths whose main rite has the tenet
 - Literalism:
-   - Core Tenet: Requires "Scriptural" or "Canonical" Preservation Doctrine for Core Tenet, not having Complex Exegesis, Alexandrian School, Antiochene School Tenets
+   - Core Tenet: Requires "Canonical" Preservation Doctrine for Core Tenet, not having Complex Exegesis, Alexandrian School, Antiochene School Tenets
    - Personal Tenet: Requires "Writing" Innovation and not having Complex Exegesis, Alexandrian School, or Antiochene School selected as Personal Tent
 - Gnosticism:
    - Is a Soteriology Tenet
@@ -64,7 +88,7 @@ Overhauled Tenets:
       - Ambitious Trait: +0.5 Monthly Influence (With "Roads to Power" or "All Under Heaven")
       - Ambitious Trait: +0.5 Monthly Prestige (Without "Roads to Power" or "All Under Heaven")
 
-WtWSMS Christology Tenets:
+WtWSMS Christian Tenets:
 - Only one can be picked at a time for a Rite or Characters
 - Arianism:
    - Virtue: Fickle
@@ -78,6 +102,39 @@ WtWSMS Christology Tenets:
    - Personal:
       - Legitimacy Gain: +10%
       - Max Political Schemes: +1
+- Anomoeanism:
+   - Virtue: Zealous
+   - Sin: Arrogant
+   - General:
+      - Zealous Trait more Common
+      - Holy War Casus Bellorum can target rulers whose rite lacks the tenet
+      - Same Rite Opinion: +10
+   - Personal:
+      - Spiritual Fulfillment per converted landless character: +3
+      - Spiritual Fulfillment per converted ruler: +10
+- Antinomianism:
+   - Virtue: Forgiving (x2)
+   - Sin: Vengeful (x2)
+   - General:
+      - Enemy Hostile Scheme Success Chance: +5
+      - Max Personal Schemes: +1
+      - Enables abandoning hooks, even if lacking the Forgiving Trait
+   - Personal:
+      - Stress Loss and Spiritual Fulfillment from abandoning hostile hook types
+      - Hostile Scheme Success Chance: -10
+      - Same Rite County Opinion Add: +5
+      - General Opinion: +10
+- Apollinarism:
+   - Virtue: Erudite Oracle, Mastermind Philosopher
+   - Sin: Conscientious Scribe
+   - General:
+      - Zealous provides +2 Learning instead of +2 Martial
+      - Cynical provides +2 Martial instead of +2 Learning
+      - Clergy Opinion: +5
+   - Personal:
+      - Gain the Religious Scholar Trait, or experience in it if already has it
+      - Zealous Spiritual Fulfilment Loss is reduced
+      - Learning per Stress Level: +2
 - Dyophysitism:
    - Virtue: Humble
    - Sin: Arbitrary
@@ -89,6 +146,15 @@ WtWSMS Christology Tenets:
    - Personal:
       - Monthly Prestige Gain: +10%
       - Spiritual Fulfilment Gain: +10%
+- Eutychianism:
+   - Virtue: Patient
+   - Sin: Impatient
+   - General:
+      - Spiritual Fulfilment Gain: +15%
+      - Spiritual Fulfilment Loss: -15%
+   - Personal:
+      - Clergy Opinion: +10
+      - Chance to gain old age traits: -50%
 - Miaphysitism (WtWSMS Version):
    - Virtue: Humble
    - Sin: Arbitrary
@@ -100,10 +166,63 @@ WtWSMS Christology Tenets:
    - Personal:
       - Monthly Piety Gain: +10%
       - Spiritual Fulfilment Gain: +10%
+- Modalism:
+   - Virtue: Fickle
+   - Sin: Stubborn
+   - General:
+      - Diplomacy per Level of Devotion: +1
+      - Same Faith Opinion: +10
+   - Personal:
+      - Can immediately reset lifestyle perks on selection
+      - Can reset lifestyle perks every 10 years
+      - Half Stress from lifestyle resetting perks
+- Monophysitism (WtWSMS Version):
+   - Virtue: Stubborn
+   - Sin: Fickle
+   - General:
+      - Zealot Vassals much more common
+      - Max Sway Schemes: +1
+      - Same Faith Opinion: +10
+      - Same Rite County Opinion: +5
+   - Personal:
+      - Monthly Piety Gain Per Powerful Happy Vassal: +0.25
+      - Tyranny Gain Multiplier: -10%
+      - Spiritual Fulfilment Gain: +10%
+- Nestorianism:
+   - Virtue: Humble
+   - Sin: Arrogant
+   - General:
+      - Zealot Vassals much more common
+      - Max Sway Schemes: +1
+      - Same Faith Opinion: +10
+      - Monthly Lifestyle XP: +5%
+   - Personal:
+      - Monthly Prestige Gain Per Powerful Happy Vassal: +0.10
+      - Monthly Legitimacy Gain: +0.05
+      - Spiritual Fulfilment Gain: +10%
+- Pneumareneomaism:
+   - Virtues: Stubborn
+   - Sins: Fickle
+   - General:
+      - Theologian Trait: Monthly Prestige: +10%, Monthly Piety: +10%
+      - Erudite Trait: Owned Personal Scheme Success: +5%, Owned Hostile Scheme Success: +5%
+      - Different Faith Opinion: -10
+   - Personal:
+      - Max Political Schemes: +1
+      - Zealot Vassal Opinion: +10
+      - Literalist Debate Enabled
+
+WtWSMS Syncreticism Tenets:
+- Egyptian Syncertism:
+   - Virtues: Diligent
+   - Sins: Lazy
+- Zoroastrian Syncertism:
+   - Virtues: Honest
+   - Sins: Sadistic
 
 WtWSMS Tenets:
 - Alexandrian School:
-   - Core Tenet: Requires "Canonical" or "Scriptural" Doctrine, not being Fundamentalist, not having Literalism, Complex Exegesis, Antiochene School
+   - Core Tenet: Requires "Canonical" Doctrine, not being Fundamentalist, not having Literalism, Complex Exegesis, Antiochene School
    - Personal Tenet: Requires Writing, no other Exegesis Tenet
    - Virtue: Patient
    - Sin: Impatient
@@ -117,7 +236,7 @@ WtWSMS Tenets:
       - Monthly Learning Lifestyle Experience: +10%
       - 5% chance a child with Learning Focus gains 500 Lifestyle Experience on adulthood
 - Antiochene School:
-   - Core Tenet: Requires "Canonical" or "Scriptural" Doctrine, not being Fundamentalist, not having Literalism, Complex Exegesis, Antiochene School
+   - Core Tenet: Requires "Canonical" Doctrine, not being Fundamentalist, not having Literalism, Complex Exegesis, Antiochene School
    - Personal Tenet: Requires Writing, no other Exegesis Tenet
    - Virtue: Humble
    - Sin: Arrogant
@@ -137,9 +256,9 @@ WtWSMS Tenets:
    - General:
       - Enables the Animal Sacrifice Activity
       - Can sanctify wooden furniture and animal artifacts
+      - Hunter Lifestyle XP Gain: +10%
    - Personal:
       - Belligerent Opinion: +5
-      - Hunter Lifestyle XP Gain: +10%
       - Animal Sacrifice Activities grant fulfillment
       - Enables the "Excessive" Animal Sacrifice Activity Option
 - Bridal Chamber
@@ -154,7 +273,7 @@ WtWSMS Tenets:
       - Hostile Scheme Success Chance towards Spouses: -50%
       - Romance schemes on the spouse are easier
 - Complex Exegesis:
-   - Core Tenet: Requires "Scriptural" or "Canonical" Preservation Doctrine for Core Tenet, not having Literalism, Alexandrian School, Antiochene School Tenets
+   - Core Tenet: Requires "Canonical" Preservation Doctrine for Core Tenet, not having Literalism, Alexandrian School, Antiochene School Tenets
    - Requires culture has "Writing" to select as a personal tenet, and not have Literalism as a tenet
    - Virtues: Scholar, Mystic
    - General:
@@ -164,6 +283,7 @@ WtWSMS Tenets:
       - Stress breaks have a chance to remove sins, dependent on the level of stress break
       - Stress breaks have a chance to give learning XP, relative to the level of stress
 - Ecstatic Prophecy:
+   - Requires: No Head Doctrine
    - Virtue: Possessed
    - Sin: Cynical
    - General:
@@ -323,13 +443,155 @@ WtWSMS Tenets:
       - Martial Per Piety Level: +1
       - Prowess per Stress Level: +2
       - Advantage against Infidels: +3
-     
+
+Holy Sites:
+- Holy Sites per Faith Overhauled (Most Pertinent):
+   - Chalcedonianism:
+      - Eminent: Jerusalem, Rome, Constantinople
+      - Others: Alexandria, Antioch, Carthage, Lyon, Aquileia, Sevilla
+   - Arianism:
+      - Eminent: Jerusalem, Rome, Constantinople
+      - Others: Alexandria, Antioch
+   - Miaphysitism:
+      - Eminent: Alexandria, Jerusalem, Antioch
+      - Others: Aksum, Dvin, Etchmiadzin, Rome
+   - Trenkyanism:
+      - Eminent: Jerusalem, Baghdad, Kerala
+      - Others: Farz, Antioch
+   - Montanism:
+      - Eminent: Pepuza
+      - Others: Constantinople, Antioch, Carthage
+   - Donatism:
+      - Eminent: Jerusalem, Carthage, Hippo
+      - Others: Ghirza, Garama
+   - Pneumatomachianism:
+      - Eminent: Jerusalem, Rome, Constantinople
+      - Others: Alexandria, Antioch
+   - Melchisdechianism:
+      - Eminent: Jerusalem
+      - Others: Constantinople, Antioch, Alexandria, Rome
+   - Marcionism:
+      - Eminent: Jerusalem, Antioch, Sinope
+      - Others: Constantinople, Baghdad
+   - Priscilianism:
+      - Eminent: Jerusalem, Alexandria, Avila
+      - Others: Albret, Rome, Sevilla
+   - Audianism:
+      - Eminent: Alexandria, Jerusalem, Antioch
+      - Others: Carthage, Beirut
+   - Nazarene:
+      - Eminent: Jerusalem, Antioch
+      - Others: Alexandria, Babylon, Damascus
+   - Pelagianism:
+      - Eminent: Jerusalem, Rome
+      - Others: Armagh, Lyon, Aquileia
+   - Germanic Paganism:
+      - Eminent: Uppsala, Paderborn, Kassel
+      - Others: Zealand, Ranaheim, Rugen, Plock, Bereg, Kiev
+   - Hypsistarianism:
+      - Eminent: Jerusalem, Oenoanda, Tanais
+      - Others: Chersonesus, Sinope
+   - Amazigh Pagan:
+      - Eminent: Siwa, Garama
+      - Others: Msoura, Madghacen, Carthage, Ghirza, Sijilmasa
+   - Egyptian Paganism:
+      - Eminent: Gizeh
+      - Others: Rosetta, Aswan, Napata, Siwa
+   - Kushite Paganism:
+      - Eminent: Napata, Aswan
+      - Others: Naqis, Sennar, El-Fasher
+   - Basque Paganism:
+      - Eminent: Viscaya, Aneto
+      - Others; Bordeaux, Santiago, Legio
+   - Greco-Roman Paganism:
+      - Eminent: Rome, Athens, Mount Olympus, Olympia
+      - Others: Emessa, Carthage, Vannes, Alexandria
+- Holy Site Effect Changes (Most Pertinent Only):
+   - Aquileia:
+      - County Holder: +1 Diplomacy
+      - (Scaled) County: +1 County Opinion
+      - Faith Characters: +5 Religious Vassal and +5 Clergy Opinion
+      - (Scaled) Faith Characters:+1% Piety Gain
+   - Avila:
+      - County Holder: +5 religious vassal opinion and +5 clergy opinion
+      - (Scaled) County: +1% Taxes and +1% growth factor
+      - Faith Characters: minor sway scheme duration bonus
+      - (Scaled) Faith Characters:get +1% Monthly Learning Lifestyle Experience
+   - Gizeh:
+      - County Holder: +5% Monthly Piety, +10% Piety Reward from events, -10% Piety Loss from events
+      - (Scaled) County: Development Growth: +1%, Development Loss: -1%
+      - Faith Characters: +5 Religious Vassal Opinion, +5 Clergy Opinion, +10 Zealot Opinion
+      - (Scaled) Faith Characters: +2% Spiritual Fulfillment Gain, -2% Spiritual Fulfillment Loss
+   - Hippo:
+      - County Holder: +5 Same Faith Opinion
+      - (Scaled) County: Hostile Raid Time +2.5%
+      - Faith Characters: +1 Learning per Stress Level
+      - (Scaled) Faith Characters: -2.5% Legitimacy Loss
+   - Kassel (i.e., Donar's Oak)
+      - County Holder: +5% Prestige rewards from events, -10% piety loss from events
+      - (Scaled) County: +5% Hostile Raid Time
+      - Faith characters +3 advantage if the primary attacker
+      - (Scaled) Faith Characters:+1% monthly prestige and +1% raid speed
+   - Mount Olympus:
+      - County Holder: +10% Legitimacy Gain
+      - (Scaled) County: -1% Control Decline when at War
+      - Faith Characters: +5 Opinion of Clergy and Religious Vassals
+      - (Scaled) Faith Characters:Gain -1% Legitimacy Loss
+   - Olympia:
+      - County Holder: +2 Martial
+      - (Scaled) County: +1% development growth, +1 Opinion
+      - Faith Characters: +10% Activity Piety
+      - (Scaled) Faith Characters:1% XP in Foot and Equestrian tracks to the tournament lifestyle
+   - Pepuza:
+      - County Holder: +10 Same Faith Opinion, +10% Piety
+      - (Scaled) County: +1% development growth, +1 Opinion
+      - Faith Characters: -10% Church Holding Build Gold Cost
+      - (Scaled) Faith Characters Gain 1% development growth
+   - Rosetta:
+      - County Holder: +5 Floodplains advantage, +5 coastal advantage
+      - (Scaled) County: +0.5% Development Growth, -0.5% Development Decline
+      - Faith Characters: +1 Floodplains minimum combat roll, -5% Floodplains Gold Construction Cost
+      - (Scaled) Faith Characters: Floodplains Development Growth: +1%
+   - Siwa:
+      - County Holder: +1 Learning, +5 different faith opinion
+      - (Scaled) County: -1 Desert Travel Danger, -1 Oasis Travel Danger
+      - Faith Characters: +5% Monthly Piety
+      - (Scaled) Faith Characters: +2% Spiritual Fulfillment Gain, +1% Spiritual Fulfillment Loss
+   - Zealand:
+      - County Holder: +0.5 Monthly Piety, +10% Piety from Events
+      - (Scaled) County: +1 County Opinion
+      - Faith Characters: +1% Stress Loss and -1% Stress Gain
+      - (Scaled) Faith Characters: tiny health penalty negation
 
 Culture:
+- Bavlim culture use MENA clothing instead of Byzantine clothing
 - Sardinian uses "Ancient Miners" instead of "Stalwart Defenders"
 - "Hirds" Tradition is more readily available
 
+Innovations:
+- "Formalized Rituals" Tribal Innovation or a reformed faith unlocks the "Demand Conversion" interaction with unreformed landed vassals
+- "State Religion" Classical Antiquity Innovation unlocks the "Demand Conversion" interaction with landed vassals in general
+
 Decisions:
+- "Integrate Unreformed Faith to [FAITH]" Decision Added
+   - Available to rites with a doctrine enabling (i.e., like Greco-Roman Polytheism)
+   - Takes the largest unreformed faith in your realm and makes it a part of your faith, tweaking doctrines accordingly
+   - Requires controlling a majority of the rite in question, the rite being unreformed, and either head of rite or controlling the head of rite through a puppet
+   - Available once every 50 years, globally
+- "Pass Cultural Law" Decision will not refund 500 prestige now
+- "Automutilation" Decision:
+   - Has increased odds of wounding
+   - Will now give a random amount of stress, but more likely to be a small amount if Zealous
+- "Consecrate Bloodline" Decision not available to Jews, as "House of David" Trait replaces it for Judaism
+- "Create a Head of Faith" decision modified
+   - Requires State Religion Innovation
+   - Requires your rite to have some form of Head of Faith
+   - Requires controlling at least 67% of your faith's counties
+   - If not an independent ruler, must be of your top liege's religion
+   - Is blocked by activities and physical limitations
+- Overhauled Personal Deity Decisions for all but Hinduism, Germanic Paganism
+   - Added Generic Deity descriptions for rites without specific deity Modifiers
+   - Merged all WtWSMS Personal Deity decisions into a single decision with a selection widget
 - Removed the following decisions as overcome by mechanics:
    - "Establish an Autocephalous Church"
    - "Adopt the Blot"
@@ -339,12 +601,20 @@ Decisions:
    - "Automutilation"
    - "Raise Agonisitci"
    - "Select Hindu Philosophy"
+   - "Commission Icon"
 
 Laws:
-- Remove Kurutlai Elective Succession, as it is overtaken by "Khans of the Steppe"
+- Tweaked Non-Roman Minority Rule Laws:
+   - Being a non-Roman Ruler of a Sub-Roman realm has an implicit 25% reduction in conversion speed
+   - If the county faith is the same faith as a state rite of any Roman Empire, an additional speed reduction is applied
+      - This amount varies, depending on how accommodating the ruler is to the Romans
+- Removed Kurutlai Elective Succession, as it is overtaken by "Khans of the Steppe"
 
 History:
 - Added some Arian saints including Ulfilas
+
+Traits:
+- "House of David" Trait has opinion modifiers attached
 
 Map:
 - Made Zabadonay (5925) Desert Mountain instead of Drylands, lining up with the height map
@@ -358,9 +628,19 @@ Interface:
 - "Revoke Federate" interaction moved to Vassal Category
 
 Tweaks:
+- Alternate History Rules:
+   - Added "Patristic World" as a game rule, wherein the tenets and doctrines of heresies and pagan faiths are taken from Patristic sources without nuance.
 - Removed WtWSMS "Erudite" trait as Vanilla has overtaken it.
 
+Localization:
+- Fixed the Celtic Church using anachronistic names for it's saints
+
 Bugs:
+- Automutilation decision properly applies risk of wounding
+- Now that migration wars include some Men-At-Arms, the Migratory armies use supply
+- Fixed lack of interaction between the Messianic and other Halakha doctrines
+- Single county grants where the only holding is tribal will be tribal now for Roman governments
+- Fixed bug with "Revoke Federate" interaction
 - Fixed up some inaccurate law applications during successful revolts
 - Fixed bug where High Tribal Organization would temporarily decline as a result of Civil Wars
 - Fixed up Temple Building related construction bugs
@@ -1990,7 +2270,7 @@ Religion:
    - Chinese, Magadhi Prakrit for Buddhists, depending on Buddhist Canon
    - Avestan for Zoroastrians
 - Holy Sites:
-   - Added another Kerala holy site for Dravidian Paganism, mirroring Jersualem's effects instead of the overpowered Vanilla Kerala effect
+   - Added another Kerala holy site for Dravidian Paganism, mirroring Jerusalem's effects instead of the overpowered Vanilla Kerala effect
 - Doctrines:
    - Theism Doctrine:
       - Added "Monist" as a Theism doctrine for certain faiths with an explicit Monist or Pantheist outlook

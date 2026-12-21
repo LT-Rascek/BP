@@ -1,33 +1,4 @@
-﻿##### Changed from Vanilla: Added game rule effect
-conversion_culture_harder_to_convert_default_value = 0.30
-conversion_culture_harder_to_convert_BP_value = 0.40
-conversion_culture_harder_to_convert_game_value = {
-	value = 0
-	if = {
-		limit = { has_game_rule = bp_strong_believers_conversion_resistance }
-		add = conversion_culture_harder_to_convert_BP_value
-	}
-	else = { add = conversion_culture_harder_to_convert_default_value }
-}
-conversion_culture_harder_to_convert_gui_value = {
-	value = conversion_culture_harder_to_convert_game_value
-	multiply = 100
-}
-conversion_culture_harder_to_convert = {
-	value = 0
-	if = {
-		limit = {
-			exists = scope:county
-			scope:county.culture = {
-				has_cultural_parameter = harder_to_convert_county_faith
-			}
-		}
-		subtract = court_chaplain_conversion_base_total
-		multiply = conversion_culture_harder_to_convert_game_value
-	}
-}
-
-##### Changed from Vanilla: Applied various BP effects
+﻿##### Changed from Vanilla: Applied various BP effects
 court_chaplain_conversion_contextual_bonuses = {
 	#Perk Bonus
 	if = {
@@ -368,12 +339,12 @@ court_chaplain_conversion_contextual_bonuses = {
 	###Roman Minority Government & protection: greatly slows down the action
 	if = {
 		limit = {
-			scope:councillor_liege = { has_realm_law_flag = imperial_church_defended }
+			scope:councillor_liege = { has_realm_law_in_group = non_roman_minority_rule_law }
 			bp_county_has_roman_faith_trigger = yes
 		}
 		add = {
-			value = scope:councillor.conversion_imperial_church_defended
-			desc = COURT_CHAPLAIN_CONVERSION_IMPERIAL_CHURCH_DEFENDED
+			value = scope:councillor.conversion_imperial_church_weight
+			desc = COURT_CHAPLAIN_CONVERSION_NON_MINORITY_LAW
 		}
 	}
 	### Legal Faith doctrine
@@ -383,7 +354,7 @@ court_chaplain_conversion_contextual_bonuses = {
 			exists = scope:county
 			scope:county.rite = { rite_has_parameter = general_religious_protection_from_zoroastrian_cults }
 		}
-		add = {
+		subtract = {
 			value = scope:councillor.conversion_doctrine_legalized_faith_malus
 			desc = COURT_CHAPLAIN_CONVERSION_DOCTRINE_LEGAL_FAITH_MALUS
 		}
@@ -426,6 +397,7 @@ court_chaplain_conversion_contextual_bonuses = {
 		limit = {
 			exists = scope:county
 			scope:county.rite = { rite_has_parameter = tenet_ethnic_religion_conversion_resistence }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
 		}
 		add = {
 			value = scope:councillor.conversion_ethnic_religion
@@ -633,78 +605,21 @@ court_chaplain_conversion_contextual_bonuses = {
 		limit = {
 			exists = scope:county
 			scope:councillor.faith = {
-				controls_holy_site_with_parameter = vaspurakan_same_culture_conversion_bonus
-			}
-			title:b_van = { #c_vaspurakan
-				is_holy_site_of = scope:councillor.faith
-			}
-			scope:county.culture = scope:councillor.liege.culture
-		}
-		add = {
-			value = scope:councillor.conversion_holy_site_vaspurakan
-			desc = COURT_CHAPLAIN_CONVERSION_HOLY_SITE_VASPURAKAN
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:county
-			scope:councillor.faith = {
-				controls_holy_site_with_parameter = vannes_celtic_conversion_bonus
-			}
-			title:b_vannes = { #c_vannes
-				is_holy_site_of = scope:councillor.faith
-			}
-			scope:county.culture = { has_cultural_pillar = heritage_celtic }
-		}
-		add = {
-			value = scope:councillor.conversion_holy_site_vannes
-			desc = COURT_CHAPLAIN_CONVERSION_HOLY_SITE_VANNES
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:county
-			scope:councillor.faith = {
 				controls_holy_site_with_parameter = vannes_celtic_conversion_bonus
 			}
 			title:b_vannes = {
 				is_holy_site_of = scope:councillor.faith
 			}
 			scope:county.culture = scope:councillor.liege.culture
+			NOT = {
+				scope:councillor_liege.rite = {
+					rite_has_parameter = enables_integration_of_unreformed_faiths
+				}
+			}
 		}
 		add = {
 			value = scope:councillor.conversion_holy_site_second_vannes
 			desc = COURT_CHAPLAIN_CONVERSION_HOLY_SITE_VANNES_2
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:county
-			scope:councillor.faith = {
-				controls_holy_site_with_parameter = mt_tondrak_resistance_bonus
-			}
-			title:b_bagavan = {
-				is_holy_site_of = scope:councillor.faith
-			}
-		}
-		add = {
-			value = scope:councillor.conversion_holy_site_mt_tondrak
-			desc = COURT_CHAPLAIN_CONVERSION_HOLY_SITE_MT_TONDRAK
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:county
-			scope:councillor.faith = {
-				controls_holy_site_with_parameter = amida_resistance_bonus
-			}
-			title:b_amid = { #c_amida
-				is_holy_site_of = scope:councillor.faith
-			}
-		}
-		add = {
-			value = scope:councillor.conversion_holy_site_amida
-			desc = COURT_CHAPLAIN_CONVERSION_HOLY_SITE_AMIDA
 		}
 	}
 	##### Changed from Vanilla: WtWSMS new Holy Sites special effects ^^^^^
@@ -1214,15 +1129,6 @@ court_chaplain_conversion_factors = {
 			desc = GAME_RULE_SIGNIFICANTLY_FASTER_REASON
 		}
 	}
-	##### Changed from Vanilla vvvvv
-	else_if = { #Special BP conversion speed
-		limit = { has_game_rule = bp_default_culture_conversion_speed }
-		multiply = {
-			value = bp_default_faith_conversion_value
-			desc = GAME_RULE_DEFAULT_BP_FAITH_CONVERSION_VALUE
-		}
-	}
-	##### Changed from Vanilla ^^^^^
 	
 	### SEA Minorities stuff vvv
 	

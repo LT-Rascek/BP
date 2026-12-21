@@ -1,0 +1,25 @@
+﻿# Called from code when a player refunds their perks
+# Root is the player
+on_perks_refunded = {
+	effect = {
+		refund_all_perks = yes
+		##### Changed from Vanilla vvvvv
+		if = {
+			limit = { has_personal_tenet_flag = half_stress_from_perk_reset }
+			add_stress = refund_perks_stress_impact_halved
+		}
+		else = {
+			add_stress = refund_perks_stress_impact
+		}
+		if = {
+			limit = { has_personal_tenet_flag = can_reset_perks_10_years }
+			add_character_flag = { flag = has_refunded_perks years = 10 }
+		}
+		else = {
+			add_character_flag = { flag = has_refunded_perks }
+		}
+		##### Changed from Vanilla ^^^^^
+		remove_all_landless_inspector_modifiers = yes
+		remove_all_perk_lifestyle_traits_effect = yes
+	}
+}

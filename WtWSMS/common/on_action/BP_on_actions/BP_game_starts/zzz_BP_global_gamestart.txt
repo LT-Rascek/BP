@@ -3,6 +3,8 @@
 on_game_start_after_lobby = {
 	on_actions = {
 		establish_roman_premierships
+		temp_patch_of_bga_bugs
+		alt_history_effects
 	}
 	events = {}
 }
@@ -13,6 +15,43 @@ establish_roman_premierships = {
 		every_ruler = {
 			limit = { bp_has_access_to_roman_ministry_trigger = yes }
 			establish_premiership_if_necessary_effect = yes
+		}
+	}
+}
+
+temp_patch_of_bga_bugs = {
+	trigger = { has_dlc_feature = by_god_alone }
+	effect = {
+		#Extra Nestorian Rite Bug
+		faith:nestorian = {
+			every_faith_character = {
+				limit = {
+					NOT = { this.rite = rite:nestorian }
+					NOT = { this.rite = rite:nasrani }
+				}
+				set_character_rite = rite:nestorian
+			}
+			random_faith_rite = {
+				limit = {
+					NOT = { this = rite:nestorian }
+					NOT = { this = rite:nasrani }
+				}
+				set_rite_enabled = no
+				rite:nestorian = { set_main_rite = this }
+			}
+		}
+	}
+}
+
+alt_history_effects = {
+	effect = {
+		if = {
+			limit = { has_game_rule = paganify_enabled }
+			paganify_easter_egg_effect = yes
+		}
+		else_if = {
+			limit = { has_game_rule = patristic_enabled }
+			patristic_easter_egg_effect = yes
 		}
 	}
 }

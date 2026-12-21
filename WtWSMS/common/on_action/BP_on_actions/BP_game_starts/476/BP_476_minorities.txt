@@ -81,8 +81,8 @@
 ####			# Faiths
 ####			
 ####			## Donatism and African Christianity
-####			every_county = { limit = { this.kingdom = title:k_africa } add_minority_faith_granular_minimum_effect = { FAITH = faith:african_church } }
-####			every_county = { limit = { this.kingdom = title:k_mauretania } add_minority_faith_granular_minimum_effect = { FAITH = faith:african_church } }
+####			every_county = { limit = { this.kingdom = title:k_africa } add_minority_faith_granular_minimum_effect = { FAITH = faith:african_rite } }
+####			every_county = { limit = { this.kingdom = title:k_mauretania } add_minority_faith_granular_minimum_effect = { FAITH = faith:african_rite } }
 ####			every_county = { limit = { this.kingdom = title:k_africa } add_minority_faith_granular_minimum_effect = { FAITH = faith:donatism } }
 ####			every_county = { limit = { this.kingdom = title:k_mauretania } add_minority_faith_granular_minimum_effect = { FAITH = faith:donatism } }
 ####			## Cybellianism
@@ -238,8 +238,8 @@
 ####			every_county = { limit = { this.duchy = title:d_arabia } add_minority_faith_granular_effect = { FAITH = faith:monophysitism } }
 ####			every_county = { limit = { this.duchy = title:d_palestinia_salutaris } add_minority_faith_granular_effect = { FAITH = faith:monophysitism } }
 ####			## Maronites
-####			title:c_baalbek = { add_large_faith_to_county_effect = { FAITH = faith:maronite_church } }
-####			title:c_antiocheia = { add_small_faith_to_county_effect = { FAITH = faith:maronite_church } }
+####			title:c_baalbek = { add_large_faith_to_county_effect = { FAITH = faith:maronite_rite } }
+####			title:c_antiocheia = { add_small_faith_to_county_effect = { FAITH = faith:maronite_rite } }
 ####			## West Syriacs
 ####			title:c_antiocheia = { add_large_faith_to_county_effect = { FAITH = faith:syrian_orthodox } }
 ####			title:c_alexandretta = { add_large_faith_to_county_effect = { FAITH = faith:syrian_orthodox } }
@@ -607,7 +607,7 @@
 ####				limit = { this.kingdom = title:k_septem_provincae }
 ####				if = {
 ####					limit = { this.culture = culture:romano_gallic }
-####					add_minority_faith_granular_minimum_effect = { FAITH = faith:gallican_church }
+####					add_minority_faith_granular_minimum_effect = { FAITH = faith:gallican_rite }
 ####					add_minority_faith_granular_effect = { FAITH = faith:pelagianism }
 ####				}
 ####				add_large_culture_to_county_effect = { CULTURE = culture:romano_gallic }
@@ -625,7 +625,7 @@
 ####						this.kingdom = title:k_germania_inferior
 ####					}
 ####				}
-####				add_minority_faith_granular_effect = { FAITH = faith:gallican_church }
+####				add_minority_faith_granular_effect = { FAITH = faith:gallican_rite }
 ####				add_minority_faith_granular_effect = { FAITH = faith:hellenic_pagan }
 ####				add_minority_culture_granular_effect = { CULTURE = culture:romano_gallic }
 ####			}
@@ -634,7 +634,7 @@
 ####					this.kingdom = title:k_brittany
 ####					NOT = { this = title:c_french_leon } #The lone hold-out
 ####				}
-####				add_small_faith_to_county_effect = { FAITH = faith:gallican_church }
+####				add_small_faith_to_county_effect = { FAITH = faith:gallican_rite }
 ####				add_small_culture_to_county_effect = { CULTURE = culture:briton }
 ####			}
 ####			#Frankish presence

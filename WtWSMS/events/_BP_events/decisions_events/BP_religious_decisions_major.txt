@@ -2,9 +2,8 @@
 
 #### Save this for major religion events; smaller ones should use the religion's namespace
 
-#### 0001-0100: Christian Events
 #### 0101-0200: Zoroastrian Events
-#### 0203-0300: Germanic Events
+#### 0201-0300: Faith Romanization Events
 
 #################### Zoroastrian Events ####################
 
@@ -92,5 +91,70 @@ BP_religious_decisions_major.0101 = {
 	option = {
 		trigger = { NOT = { this = scope:legalizing_emperor } }
 		name = BP_religious_decisions_major.0101.o.getreaction
+	}
+}
+
+BP_religious_decisions_major.0201 = {
+	type = character_event
+	theme = faith
+	override_background = { reference = temple }
+	content_source = dlc_WtWSMS
+	
+	immediate = {
+		if = {
+			limit = { root = scope:romanizer }
+			romanize_faith_effect = yes
+		}
+		else = { show_as_tooltip = { romanize_faith_effect = yes } }
+	}
+	
+	title = BP_religious_decisions_major.0201.t
+	desc = BP_religious_decisions_major.0201.desc
+	
+	right_portrait = {
+		character = scope:romanizer
+		animation = personality_rational
+	}
+	
+	option = {
+		trigger = { this = scope:romanizer }
+		name = BP_religious_decisions_major.0201.o.good
+		every_player = {
+			limit = {
+				NOT = { this = scope:romanizer }
+				OR = {
+					in_diplomatic_range = scope:romanizer
+					this.faith = scope:the_old_faith
+				}
+			}
+			trigger_event = { id = BP_religious_decisions_major.0201 }
+		}
+	}
+	
+	option = {
+		trigger = {
+			NOT = { this = scope:romanizer }
+			root.rite = scope:the_target_rite
+		}
+		name = BP_religious_decisions_major.0201.o.inevitable
+	}
+	
+	option = {
+		trigger = {
+			NOT = { this = scope:romanizer }
+			NOT = { root.rite = scope:the_target_rite }
+			root.faith = scope:the_old_faith
+		}
+		name = BP_religious_decisions_major.0201.o.frustrating
+	}
+	
+	option = {
+		fallback = yes
+		trigger = {
+			NOT = { this = scope:romanizer }
+			NOT = { root.rite = scope:the_target_rite }
+			NOT = { root.faith = scope:the_old_faith }
+		}
+		name = BP_religious_decisions_major.0201.o.generic
 	}
 }

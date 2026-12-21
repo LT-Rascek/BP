@@ -159,10 +159,10 @@ unique_christology_trigger = {
 			tenet:tenet_apollinarism = { is_in_list = selected_doctrines }
 			tenet:tenet_eutychianism = { is_in_list = selected_doctrines }
 			tenet:tenet_nestorianism = { is_in_list = selected_doctrines }
-			tenet:tenet_unitarianism = { is_in_list = selected_doctrines }
+			#tenet:tenet_unitarianism = { is_in_list = selected_doctrines }
 			tenet:tenet_modalism = { is_in_list = selected_doctrines }
 			tenet:tenet_doceticism = { is_in_list = selected_doctrines }
-			tenet:tenet_monothelitism = { is_in_list = selected_doctrines }
+			#tenet:tenet_monothelitism = { is_in_list = selected_doctrines }
 			##### Changed from Vanilla ^^^^^
 		}
 	}
@@ -184,10 +184,10 @@ unique_christology_personal_trigger = {
 				has_personal_tenet = tenet_apollinarism
 				has_personal_tenet = tenet_eutychianism
 				has_personal_tenet = tenet_nestorianism
-				has_personal_tenet = tenet_unitarianism
+				#has_personal_tenet = tenet_unitarianism
 				has_personal_tenet = tenet_modalism
 				has_personal_tenet = tenet_doceticism
-				has_personal_tenet = tenet_monothelitism
+				#has_personal_tenet = tenet_monothelitism
 				##### Changed from Vanilla ^^^^^
 			}
 		}
@@ -208,10 +208,10 @@ unique_christology_personal_trigger = {
 				has_personal_tenet = tenet_apollinarism
 				has_personal_tenet = tenet_eutychianism
 				has_personal_tenet = tenet_nestorianism
-				has_personal_tenet = tenet_unitarianism
+				#has_personal_tenet = tenet_unitarianism
 				has_personal_tenet = tenet_modalism
 				has_personal_tenet = tenet_doceticism
-				has_personal_tenet = tenet_monothelitism
+				#has_personal_tenet = tenet_monothelitism
 				##### Changed from Vanilla ^^^^^
 			}
 		}
@@ -386,10 +386,6 @@ faith_is_syncretic_with = {
 			prev = { has_doctrine_parameter = sinitic_syncretic_actor }
 		}
 		##### Changed from Vanilla vvvvv
-		trigger_else_if = {
-			limit = { religion_tag = hellenism_religion }
-			prev = { has_doctrine_parameter = hellenism_syncretic_actor }
-		}
 		trigger_else_if = {
 			limit = { has_doctrine = special_doctrine_is_egyptian_faith }
 			prev = { has_doctrine_parameter = egyptian_syncretic_actor }

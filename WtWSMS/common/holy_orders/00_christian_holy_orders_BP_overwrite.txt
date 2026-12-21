@@ -1,0 +1,231 @@
+﻿#Georgian Monasteries - the monastic communities of Kartli, Kakheti and Tao-Klarjeti
+ho_christian_georgian_monasteries = {
+
+	type = monastic
+	government = monastic_holy_order_government
+	title = d_georgian_monasteries
+	name = "holy_order_georgian_monasteries"
+	coat_of_arms = "ho_georgian_monasteries"
+
+	trigger = {
+		trigger_if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:founder = { has_variable = georgian_monastic_founder }
+			OR = {
+				##### Changed from Vanilla vvvvv
+				scope:province.county ?= title:c_kartli
+				scope:province.county ?= title:c_tbilisi
+				##### Changed from Vanilla ^^^^^
+				scope:province.county ?= title:c_kakheti
+				scope:province.county ?= title:c_tao
+			}
+		}
+		trigger_else = {
+			scope:founder = {
+				faith = {
+					has_doctrine_parameter = is_eastern_christian_faith
+				}
+				culture = {
+					OR = {
+						this = culture:georgian
+						any_parent_culture_or_above = {
+							this = culture:georgian
+						}
+					}
+				}
+			}
+			scope:province = {
+				kingdom = title:k_georgia
+			}
+		}
+	}
+
+	weight = {
+		value = 5
+		#Trying to put them here on game start
+		if = {
+			limit = {
+				years_from_game_start < 1
+
+				scope:founder = { has_variable = georgian_monastic_founder }
+			}
+			add = 10000
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:new_holy_order = { set_order_tenet = tenet:tenet_dulia }
+		}
+	}
+}
+
+#Monks of Hayk' - the monastic communities of Greater Armenia
+ho_christian_monks_of_hayk = {
+
+	type = monastic
+	government = monastic_holy_order_government
+	title = d_monks_of_hayk
+	name = "holy_order_monks_of_hayk"
+	coat_of_arms = "ho_monks_of_hayk"
+
+	trigger = {
+		trigger_if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:founder = { has_variable = hayk_monk_founder }
+			OR = {
+				##### Changed from Vanilla vvvvv
+				scope:province.county ?= title:c_bagrewand
+				##### Changed from Vanilla ^^^^^
+				scope:province.county ?= title:c_hayk
+				scope:province.county ?= title:c_khachen
+			}
+		}
+		trigger_else = {
+			scope:founder = {
+				faith = faith:miaphysitism
+				culture = {
+					OR = {
+						this = culture:armenian
+						any_parent_culture_or_above = {
+							this = culture:armenian
+						}
+					}
+				}
+			}
+			scope:province = {
+				kingdom = title:k_armenia
+			}
+		}
+	}
+
+	weight = {
+		value = 5
+		#Trying to put them here on game start
+		if = {
+			limit = {
+				years_from_game_start < 1
+
+				scope:founder = { has_variable = hayk_monk_founder }
+			}
+			add = 10000
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:new_holy_order = { set_order_tenet = tenet:tenet_communal_identity }
+		}
+	}
+}
+
+#Sons of the Covenant - Syriac ascetics serving the Church of the East
+ho_christian_sons_of_the_covenant = {
+
+	type = monastic
+	government = monastic_holy_order_government
+	title = d_sons_of_the_covenant
+	name = "holy_order_sons_of_the_covenant"
+	coat_of_arms = "ho_sons_of_the_covenant"
+
+	trigger = {
+		trigger_if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:founder = { has_variable = sons_of_the_covenant_founder }
+			scope:province.county ?= title:c_ninive
+		}
+		trigger_else = {
+			scope:founder = {
+				faith = faith:nestorian
+			}
+			scope:province = {
+				geographical_region = world_jazira
+			}
+		}
+	}
+
+	weight = {
+		value = 5
+		if = {
+			limit = {
+				years_from_game_start < 1
+
+				scope:founder = { has_variable = sons_of_the_covenant_founder }
+			}
+			add = 10000
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:new_holy_order = { set_order_tenet = tenet:tenet_anachoresis }
+		}
+	}
+}
+
+#Rightful dayroye - the monks of the Syriac Orthodox heartland
+ho_christian_rightful_dayroye = {
+
+	type = monastic
+	government = monastic_holy_order_government
+	title = d_rightful_dayroye
+	name = "holy_order_rightful_dayroye"
+	coat_of_arms = "ho_rightful_dayroye"
+
+	trigger = {
+		trigger_if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:founder = { has_variable = rightful_dayroye_founder }
+			##### Changed from Vanilla vvvvv
+			scope:province.county ?= title:c_aintab
+			##### Changed from Vanilla ^^^^^
+		}
+		trigger_else = {
+			scope:founder = {
+				faith = faith:miaphysitism
+				rite = rite:antiochian_rite
+			}
+			scope:province = {
+				geographical_region = world_jazira
+			}
+		}
+	}
+
+	weight = {
+		value = 5
+		if = {
+			limit = {
+				years_from_game_start < 1
+
+				scope:founder = { has_variable = rightful_dayroye_founder }
+			}
+			add = 10000
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				scope:founder = { has_variable = monastic_game_start_founder }
+			}
+			scope:new_holy_order = { set_order_tenet = tenet:tenet_pastoral_isolation }
+		}
+	}
+}

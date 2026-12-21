@@ -2402,7 +2402,12 @@ tradition_elite_rulership = {
 	
 	is_shown = { always = no }
 	can_pick = { always = no }
-	can_pick_for_hybridization = { always = no }
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = cannot_select_tradition_elite_rulership_for_hybridization
+			always = no
+		}
+	}
 	
 	parameters = {
 		traditionalist_culture_feature = yes

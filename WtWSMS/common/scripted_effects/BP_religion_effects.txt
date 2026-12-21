@@ -130,3 +130,41 @@ bp_learn_liturgical_language_effect = {
 		learn_language = language_gothic
 	}
 }
+
+bp_spiritual_fulfillment_from_conversion_effect = {
+	scope:puppet_or_actor = {
+		if = {
+			limit = { # SP if personal tenet - converting the mighty pays more
+				has_personal_tenet_flag = bp_spiritual_fulfillment_from_converts
+				scope:recipient ?= { is_landed = yes }
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt
+				left_icon = scope:puppet_or_actor
+				change_spiritual_fulfillment = major_spiritual_fulfillment_value
+			}
+		}
+		else_if = {
+			limit = {
+				has_personal_tenet_flag = bp_spiritual_fulfillment_from_converts
+			}
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt
+				left_icon = scope:puppet_or_actor
+				change_spiritual_fulfillment = minor_spiritual_fulfillment_value
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:is_puppet_action ?= yes
+			scope:puppet_or_actor = { has_personal_tenet_flag = bp_spiritual_fulfillment_from_converts }
+		}
+		scope:actor = {
+			send_interface_toast = {
+				title = conversion_tenet_acts_of_the_apostles_effect_sp_tt_puppeteer
+				left_icon = scope:puppet_or_actor
+			}
+		}
+	}
+}

@@ -165,3 +165,14 @@ heritage_is_shown_trigger = {
 		}
 	}
 }
+##### Changed from Vanilla: Added custom_description
+culture_is_or_has_ancestor_trigger = {
+	custom_description = {
+		text = the_culture_or_parent_is
+		subject = $CULTURE$
+		OR = {
+			this = $CULTURE$
+			any_parent_culture = { this = $CULTURE$ }
+		}
+	}
+}

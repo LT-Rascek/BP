@@ -1,4 +1,18 @@
-﻿haymanot = {
+﻿rabbinism = {
+	name = rabbinism
+	desc = rabbinism_desc
+	faith = rabbinic_faith
+
+	color = { 0.1 0.7 1.0 }
+	icon = rabbinism
+
+	tenets = {
+		tenet_legalism
+		tenet_religious_legal_pronouncements
+		tenet_pursuit_of_knowledge
+	}
+}
+haymanot = {
 	faith = haymanot
 
 	color = { 0.1 0.5 0.9 }
@@ -18,6 +32,8 @@
 		 #Better matches haymanot uniqueness (https://en.wikipedia.org/wiki/Haymanot#Monasticism)
 		doctrine_monasticism_accepted ##### Changed from Vanilla: WtWSMS Feature
 	}
+	
+	cultures = { sidamic }
 }
 samaritan = {
 	faith = samaritan
@@ -36,7 +52,7 @@ samaritan = {
 		doctrine_pluralism_righteous
 		doctrine_monogamy
 	}
-	
+
 	cultures = { samaritan_culture }
 }
 kabarism = {
@@ -70,7 +86,7 @@ tzadikite = {
 	tenets = {
 		tenet_ethnic_religion
 		tenet_unrelenting_faith
-		tenet_religious_legal_pronouncements
+		tenet_esotericism
 	}
 	
 	doctrines = {
@@ -95,15 +111,16 @@ ebionite = {
 		tenet_vows_of_poverty
 		tenet_religious_legal_pronouncements
 	}
-
+	
 	doctrines = {
 		doctrine_pluralism_fundamentalist
 		doctrine_spiritual_head
 		temple_authority_messianic_doctrine
+		doctrine_anointment_permitted
 		doctrine_ritual_vegetarianism_required
-		
 		doctrine_is_early_jewish_christian_group
 	}
+	
 }
 elcesaite = {
 	name = elcesaite
@@ -113,11 +130,11 @@ elcesaite = {
 	color = { 0.75 0.70 0.60 }
 
 	tenets = {
+		tenet_esotericism
 		tenet_gnosticism
-		tenet_vows_of_poverty
-		tenet_religious_legal_pronouncements
+		tenet_false_conversion_sanction
 	}
-
+	
 	doctrines = {
 		doctrine_pluralism_pluralistic
 		doctrine_no_head
@@ -147,7 +164,7 @@ himyarite_judaism = {
 		tenet_communal_identity
 		tenet_religious_legal_pronouncements
 	}
-
+	
 	doctrines = {
 		temple_authority_kohanim_doctrine #Going with "Priestly" caste interpretation, separates use from TFE
 		doctrine_no_head
@@ -162,7 +179,7 @@ bavlim_judaism = {
 	color = bavlim
 
 	tenets = {
-		tenet_legalism
+		tenet_ethnic_religion
 		tenet_religious_legal_pronouncements
 		tenet_pursuit_of_knowledge
 	}
@@ -170,5 +187,30 @@ bavlim_judaism = {
 	doctrines = {
 		temple_authority_rabbinic_doctrine
 		doctrine_temporal_head
+		special_doctrine_legalized_faith_persia
 	}
+	
+	cultures = { assyrian chaldean }
+}
+second_temple_judaism = {
+	name = second_temple_judaism
+	desc = second_temple_judaism
+	faith = second_temple_judaism
+	convert = no
+	history = yes
+	
+	tenets = {
+		tenet_ethnic_religion
+		tenet_legalism
+		tenet_ritual_celebrations
+	}
+	
+	doctrines = {
+		doctrine_pluralism_fundamentalist
+		doctrine_theocracy_temporal #Separate high priesthood
+		doctrine_clerical_succession_spiritual_fixed_appointment
+		doctrine_pilgrimage_mandatory #Jerusalem as the summit of the faith
+	}
+	
+	cultures = { hebrew judean }
 }

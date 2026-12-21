@@ -138,54 +138,6 @@ unique_soteriology_personal_trigger = {
 		}
 	}
 }
-#Eucharistic Tenets
-unique_eucharsitic_tenet_trigger = {
-	custom_tooltip = {
-		text = INCOMPATIBLE_TENET_OTHER_COMMUNION_TRIGGER
-		NOR = {
-			tenet:tenet_memorialism = { is_in_list = selected_doctrines }
-			tenet:tenet_repudiation = { is_in_list = selected_doctrines }
-			#Handle having both Divine Office and Communion
-			AND = {
-				tenet:tenet_divine_liturgy = { is_in_list = selected_doctrines }
-				tenet:tenet_communion = { is_in_list = selected_doctrines }
-			}
-		}
-	}
-}
-#Changed from Vanilla: Extended to all WtWSMS Christologies
-unique_eucharsitic_tenet_personal_trigger = {
-	trigger_if = {
-		limit = { has_global_variable = game_has_started }
-		custom_tooltip = {
-			text = INCOMPATIBLE_TENET_OTHER_COMMUNION_TRIGGER
-			NOR = {
-				has_personal_tenet = tenet_memorialism
-				has_personal_tenet = tenet_repudiation
-				#Handle having both Divine Office and Communion
-				AND = {
-					has_personal_tenet = tenet_divine_liturgy
-					has_personal_tenet = tenet_communion
-				}
-			}
-		}
-	}
-	trigger_else = {
-		# prevent startup assert error
-		custom_tooltip = {
-			text = INCOMPATIBLE_TENET_OTHER_CHRISTOLOGY_TRIGGER
-			NOR = {
-				has_personal_tenet = tenet_memorialism
-				has_personal_tenet = tenet_repudiation
-				#Handle having both Divine Office and Communion
-				AND = {
-					has_personal_tenet = tenet_divine_liturgy
-					has_personal_tenet = tenet_communion
-				}
-			}
-		}
-	}
-}
 
 broadly_jewish_character_trigger = {
 	OR = {
@@ -196,5 +148,58 @@ broadly_jewish_character_trigger = {
 				rite_has_parameter = jewish_syncretic_actor
 			}
 		}
+	}
+}
+
+check_if_rite_exists_trigger = {
+	trigger_if = {
+		limit = { exists = $RITE$ }
+		rite ?= rite:lamaism
+	}
+	trigger_else = { always = no }
+}
+
+pam_ai_meaningful_egyptian_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+		any_sub_realm_county = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { religion_tag = kushitism_religion }
+		}
+	}
+}
+
+pam_ai_meaningful_zoroastrian_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+		any_sub_realm_county = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { religion_tag = zoroastrianism_religion }
+		}
+	}
+}
+
+rite_has_liturgical_language_trigger = {
+	OR = {
+		rite_has_parameter = liturgical_language_aramaic
+		rite_has_parameter = liturgical_language_armenian
+		rite_has_parameter = liturgical_language_avestan
+		rite_has_parameter = liturgical_language_chinese
+		rite_has_parameter = liturgical_language_coptic
+		rite_has_parameter = liturgical_language_ethiopic
+		rite_has_parameter = liturgical_language_gothic
+		rite_has_parameter = liturgical_language_greek
+		rite_has_parameter = liturgical_language_israelite
+		rite_has_parameter = liturgical_language_latin
+		rite_has_parameter = liturgical_language_magadhan
+		rite_has_parameter = liturgical_language_sanskrit
 	}
 }

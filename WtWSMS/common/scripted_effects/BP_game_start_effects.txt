@@ -882,6 +882,10 @@ basic_unreformed_paganism_change_effect = { #Rite Scope
 		limit = { NOT = { rite_has_doctrine = doctrine_ritual_vegetarianism_no_statement } }
 		change_rite_doctrine = doctrine_ritual_vegetarianism_no_statement
 	}
+	if = {
+		limit = { NOT = { rite_has_doctrine = doctrine_right_to_rule_divine } }
+		change_rite_doctrine = doctrine_right_to_rule_divine
+	}
 }
 #For places where we know a bishop exists, but have no reliable record
 create_extant_fictional_bishops_effect = {
@@ -908,5 +912,28 @@ create_extant_fictional_bishops_effect = {
 		}
 	}
 	resolve_title_and_vassal_change = scope:change
-	scope:new_bishop = { change_government = ecclesiastical_government }
+	if = {
+		limit = {
+			scope:new_bishop.religion = religion:christianity_religion
+			has_dlc_feature = by_god_alone
+		}
+		scope:new_bishop = { change_government = ecclesiastical_government }
+	}
+	else = { scope:new_bishop = { change_government = theocracy_government } }
+}
+make_tenet_known_if_unknown_effect = {
+	if = {
+		limit = {
+			this.main_rite = {
+				has_tenet_status = {
+					tenet = $TENET$
+					status = unknown
+				}
+			}
+		}
+		set_tenet_status = {
+			tenet = $TENET$
+			status = known
+		}
+	}
 }

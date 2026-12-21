@@ -1305,6 +1305,137 @@ restore_carthage_decision = {
 	##### Changed from Vanilla ^^^^^^
 }
 
+##### Changed from Vanilla: Blocked for Jews (House of David)
+
+### Consecrate Bloodline ###
+declare_bloodline_holy_decision = {
+	picture = {
+		trigger = {
+			culture = { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+			reference = "gfx/interface/illustrations/event_scenes/tgp_holysite_asia.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_india_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep2_holysite_indian.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_family_tree.dds"
+	}
+	decision_group_type = major
+	desc = declare_bloodline_holy_decision_desc
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	is_shown = {
+		highest_held_title_tier >= 3 #Dukes and higher.
+		is_lowborn = no
+		faith ?= { NOT = { has_doctrine_parameter = unreformed } }
+		is_landless_adventurer = no
+		OR = {  #Either headless faith, religious head himself, or in good relations with other religious head.
+			root.faith ?= { has_doctrine = doctrine_no_head }
+			AND = {
+				exists = root.faith.religious_head
+				root != root.faith.religious_head
+			}
+			AND = {
+				root = root.faith.religious_head
+				faith ?= { has_doctrine = doctrine_temporal_head } #Should not be available for the Pope and such.
+			}
+		}
+		OR = { #Should not be available to non-Temporal religious heads.
+			root != root.faith.religious_head
+			root.faith ?= { has_doctrine = doctrine_temporal_head }
+		}
+		NOT = { #Just once per Faith.
+			faith = {
+				exists = var:variable_savior_found
+			}
+		}
+		NOR = {
+			faith.religion ?= faith:sunni.religion #Uses Sayyid mechanics already.
+			faith.religion ?= faith:mazdayasna.religion #Must aim to become Saoshyant instead.
+			##### Changed from Vanilla vvvvv
+			faith.religion ?= religion:judaism_religion #House of David Trait already
+			##### Changed from Vanilla ^^^^^
+			has_trait = divine_blood
+			has_trait = consecrated_blood
+			has_trait = savior
+			has_trait = paragon
+			has_trait = blood_of_prophet
+			has_trait = sayyid
+			has_trait = saoshyant_descendant
+			has_trait = saoshyant
+			dynasty ?= {
+				exists = var:variable_made_bloodline_holy
+				dynasty:japanese_yamato ?= this # Already divine
+			}
+		}
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				exists = root.faith.religious_head
+				root != root.faith.religious_head
+			}
+			root.faith.religious_head = {
+				opinion = {
+					target = root
+					value >= 75
+				}
+			}
+		}
+		custom_description = {
+			text = faith_is_reformed
+			subject = root
+			faith = { NOT = { has_doctrine_parameter = unreformed } }
+		}
+		custom_description = {
+			text = "consecrate_bloodline_holy_site"
+			faith = {
+				any_holy_site_barony = {
+					OR = {
+						county.holder = root
+						county.holder.top_liege = { this = root }
+					}
+					count >= 1
+				}
+			}
+		}
+		piety_level >= 5
+	}
+
+	cost = {
+		piety = 2500
+	}
+
+	effect = {
+		gain_legitimizing_legend_seed_tooltip_effect = yes
+		trigger_event = major_decisions.0100
+		show_as_tooltip = {
+			declare_bloodline_holy_decision_effect = yes
+		}
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
 ##### vvvvv Removed Decisions vvvvv #####
 
 ##### Changed from Vanilla: Removed (we use different mechanics)

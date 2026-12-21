@@ -1042,6 +1042,10 @@ types RiteCreationWindow
 		datacontext = "[DoctrineType.GetGroup]"
 		size = { 240 53 }
 
+	##### Changed from Vanilla vvvvv
+	visible = "[Not(EqualTo_string(DoctrineItem.GetDoctrine.GetKey,'specific_to_religion_general'))]"
+	##### Changed from Vanilla ^^^^^
+
 		background = {
 			using = Background_Area
 			margin = { 5 5 }

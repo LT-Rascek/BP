@@ -6,25 +6,35 @@ BP_demand_conversion_trigger = {
 				rite_has_parameter = tenet_ethnic_religion_conversion_demand_restrictions
 			}
 		}
-		scope:recipient.culture = scope:actor.culture
+		scope:actor.rite = { any_rite_culture = { this = scope:recipient.culture } }
 	}
-	trigger_if = { #State Religion Required
-		limit = { scope:recipient = { is_landed = yes } }
+	#Formalized Rituals unlocks converting unreformed vassals
+	trigger_if = {
+		limit = {
+			scope:recipient = { is_vassal_of = scope:actor }
+			scope:recipient.rite = { rite_has_parameter = unreformed }
+		}
+		custom_description = {
+			text = actor_does_not_have_reformed_faith_or_formalized_rituals
+			subject = scope:actor
+			object = scope:recipient
+			OR = {
+				scope:actor.culture = { has_innovation = innovation_formalized_rituals }
+				NOT = { scope:actor.rite = { rite_has_parameter = unreformed } }
+			}
+		}
+	}
+	#State Religion allows demand conversion of reformed vassals
+	trigger_if = {
+		limit = {
+			scope:recipient = { is_vassal_of = scope:actor }
+			NOT = { scope:recipient.rite = { rite_has_parameter = unreformed } }
+		}
 		custom_description = {
 			text = actor_does_not_has_innovation_state_religion
 			subject = scope:actor
 			object = scope:recipient
-			OR = {
-				AND = {
-					scope:actor.culture = { has_innovation = innovation_state_religion }
-					NOT = { scope:recipient.rite = { rite_has_parameter = unreformed } }
-					scope:recipient = { settled_government_trigger = yes }
-				}
-				OR = {
-					scope:recipient.rite = { rite_has_parameter = unreformed }
-					scope:recipient = { settled_government_trigger = no }
-				}
-			}
+			scope:actor.culture = { has_innovation = innovation_state_religion }
 		}
 	}
 	trigger_if = { #Iranian_Dynastic Faith protection
@@ -73,7 +83,7 @@ BP_demand_conversion_trigger = {
 BP_block_ai_from_random_federate_generation_trigger = {
 	trigger_if = {
 		limit = {
-			is_ai = yes
+			scope:actor = { is_ai = yes }
 			OR = {
 				scope:actor = { government_has_flag = government_is_roman_administrative }
 				scope:actor = { government_has_flag = government_is_subroman_administrative }

@@ -10,12 +10,6 @@ one_third_military_strength = {
 	divide = 3
 }
 
-## Autocephaly
-number_of_realm_counties_of_faith_ratio = {
-	value = number_of_faith_counties_controlled_by_player
-	divide = root.sub_realm_size
-}
-
 ## General Feature Counts
 
 #Culture
@@ -30,19 +24,6 @@ number_of_culture_counties_controlled_by_player = {
 number_of_culture_counties_controlled_ratio = {
 	value = number_of_culture_counties_controlled_by_player
 	divide = number_of_culture_counties_in_game
-}
-#Faith
-number_of_faith_counties_in_game = {
-	value = 0
-	every_county = { if = { limit = { faith = root.faith } add = 1 } }
-}
-number_of_faith_counties_controlled_by_player = {
-	value = 0
-	every_sub_realm_county = { if = { limit = { faith = root.faith } add = 1 } }
-}
-number_of_faith_counties_controlled_ratio = {
-	value = number_of_faith_counties_controlled_by_player
-	divide = number_of_faith_counties_in_game
 }
 #Holy Sites
 number_of_holy_sites_for_faith = {
@@ -356,5 +337,49 @@ general_gold_cost_by_tier_kingdom_or_greater = {
 		value = primary_title.tier
 		subtract = 2
 		min = 1
+	}
+}
+
+#Establish HOF Decision (Attached for locs only)
+number_of_controlled_faith_counties = {
+	value = 0
+	this.faith = {
+		every_faith_county = {
+			limit = { this.holder.top_liege = root.top_liege }
+			add = 1
+		}
+	}
+}
+number_of_faith_counties = {
+	value = 0
+	this.faith = { every_faith_county = { add = 1 } }
+}
+controlled_faith_counties_percentage = {
+	value = number_of_controlled_faith_counties
+	divide = number_of_faith_counties
+}
+
+#Romanizing a Faith
+romanize_faith_select_religion = {
+	value = 0
+	scope:the_char = {
+		every_realm_county = {
+			limit = { this.religion = scope:the_religion }
+			add = 1
+		}
+	}
+}
+romanize_faith_select_faith = {
+	value = 0
+	every_faith_county = {
+		limit = { this.holder.top_liege = root }
+		add = 1
+	}
+}
+romanize_faith_select_rite = {
+	value = 0
+	every_rite_county = {
+		limit = { this.holder.top_liege = root }
+		add = 1
 	}
 }

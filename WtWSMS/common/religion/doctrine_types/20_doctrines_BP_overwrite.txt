@@ -79,7 +79,9 @@ doctrine_henotheist = { ##### WtWSMS New
 		}
 	}
 	
-	parameters = {}
+	parameters = {
+		more_tenets_unlocked #Loc Only
+	}
 	
 	special_parameters = { #Bascially Paganism in general
 		hostility_levels = {
@@ -235,15 +237,21 @@ doctrine_agnostic = { ##### WtWSMS New
 	}
 	parameters = {
 		holy_wars_forbidden = yes
+		traits_have_no_personal_tenet_effect
 	}
 	
 	special_parameters = {
-		hostility_level_override = { tenet_philsophical_movement = astray }
+		hostility_level_override = { tenet_philosophical_movement = astray }
 		hostility_levels = {
 			same_religion = astray
 			same_family = astray
 			unrelated = astray
 		}
+	}
+	
+	character_modifier = {
+		prestige_level_impact_mult = 0.2
+		piety_level_impact_mult = -0.2
 	}
 }
 
@@ -485,6 +493,7 @@ doctrine_canonical = {
 
 	parameters = {
 		faith_coherence_high
+		canonical_tenets_unlocked #Loc Only
 		full_monasticism_unlocked #Loc Only
 		sacrements_unlocked #Loc Only
 		fundamentalism_unlocked #Loc Only
@@ -514,6 +523,7 @@ doctrine_scriptural = {
 
 	parameters = {
 		faith_coherence_high
+		scriptural_tenets_unlocked #Loc Only
 		full_monasticism_unlocked #Loc Only
 		fundamentalism_unlocked #Loc Only
 		head_of_faith_unlocked #Loc Only
@@ -625,6 +635,58 @@ doctrine_pluralism_fundamentalist = {
 		minority_different_faith_opinion = -20
 	}
 }
+##### Changed from Vanilla: Added Monotheist custom loc
+doctrine_pluralism_pluralistic = {
+	doctrine_group_type = doctrine_pluralism
+	index = 2
+	divergence = 10
+
+	icon = "doctrine_pluralism_pluralistic"
+
+	##### Changed from Vanilla vvvvv
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { doctrine:doctrine_monotheist = { is_in_list = selected_doctrines } }
+				desc = doctrine_pluralism_pluralistic_monotheistic_desc
+			}
+			desc = doctrine_pluralism_pluralistic_desc
+		}
+	}
+	##### Changed from Vanilla ^^^^^
+
+	piety_cost = {
+		value = faith_doctrine_cost_mid
+		if = {
+			limit = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_pluralism_fundamentalist }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	can_pick = {
+		custom_description = {
+			text = incompatible_tenet_pentarchy_trigger
+			NOT = { tenet:tenet_pentarchy = { is_in_list = selected_doctrines } }
+		}
+	}
+
+	parameters = {
+		pluralism_pluralistic_proselytization_penalty
+		pluralism_pluralistic_faction_join_chance
+		pluralism_pluralistic_resistant_to_heresy
+		pluralism_pluralistic_holy_wars_preserve_vassals
+	}
+
+	special_parameters = {
+		hostility_towards_us_mult = 0.5
+		heresy_threshold = 5
+	}
+}
+
 
 ##### Changed from Vanilla: Made Tied into Preservation Doctrines
 doctrine_spiritual_head = {
@@ -783,9 +845,14 @@ doctrine_monasticism_encouraged = {
 		}
 	}
 
+	##### Changed from Vanilla vvvvv
 	parameters = {
 		take_vows_active
+		##### Changed from Vanilla vvvvv
+		clergy_are_always_monks
+		##### Changed from Vanilla ^^^^^
 	}
+	##### Changed from Vanilla ^^^^^
 
 	can_pick = {
 		custom_description = {
@@ -1043,6 +1110,7 @@ doctrine_sacraments_central = {
 doctrine_sacraments_absent = {
 	doctrine_group_type = sacraments_group
 	index = 1
+	divergence = 100
 
 	desc = doctrine_sacraments_absent_desc
 

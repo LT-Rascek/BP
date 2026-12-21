@@ -175,7 +175,12 @@ tenet_ecstatic_prophecy = {
 
 	is_shown = {}
 
-	can_pick = {}
+	can_pick = {
+		custom_description = {
+			text = doctrine_no_head_of_faith_trigger
+			doctrine:doctrine_no_head = { is_in_list = selected_doctrines }
+		}
+	}
 	can_pick_as_personal_tenet = {
 		NOT = { has_trait = cynical }
 	}
@@ -240,11 +245,8 @@ tenet_complex_exegesis = {
 
 	can_pick = {
 		custom_description = {
-			text = requires_scriptural_basis_trigger
-			OR = {
-				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
-				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
-			}
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 		}
 		custom_description = {
 			text = incompatible_tenet_literalism_trigger
@@ -345,6 +347,10 @@ tenet_credobaptism = {
 
 	can_pick = {
 		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		custom_description = {
 			text = doctrine_sacraments_central_trigger
 			doctrine:doctrine_sacraments_central = { is_in_list = selected_doctrines }
 		}
@@ -437,11 +443,8 @@ tenet_alexandrian_school = {
 	can_pick = {
 		religion = religion:christianity_religion
 		custom_description = {
-			text = requires_scriptural_basis_trigger
-			OR = {
-				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
-				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
-			}
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 		}
 		custom_description = {
 			text = doctrine_pluralism_fundamentalist_trigger
@@ -537,11 +540,8 @@ tenet_antiochene_school = {
 	can_pick = {
 		religion = religion:christianity_religion
 		custom_description = {
-			text = requires_scriptural_basis_trigger
-			OR = {
-				doctrine:doctrine_scriptural = { is_in_list = selected_doctrines }
-				doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
-			}
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
 		}
 		custom_description = {
 			text = doctrine_pluralism_pluralistic_trigger

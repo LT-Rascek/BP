@@ -5,7 +5,7 @@
 	situation_group_type = major
 	map_mode = sub_regions
 
-	queue_icon = "gfx/interface/icons/message_feed/marshal_job.dds"
+	icon = "gfx/interface/icons/message_feed/marshal_job.dds"
 
 	is_unique = yes # It can only exist once in the world
 
@@ -50,7 +50,10 @@
 			limit = {
 				is_ai = no
 				NOT = { has_character_flag = migration_general_events_0001_var }
-				has_game_rule = wtwsms_start_event_migration_period_v0001_enabled
+				trigger_if = {
+					limit = { has_game_rule = wtwsms_start_event_migration_period_v0001_disabled }
+					months_from_game_start < 1
+				}
 			}
 			trigger_event = migration_general_events.0001
 		}

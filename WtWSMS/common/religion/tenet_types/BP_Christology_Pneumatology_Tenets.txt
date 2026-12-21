@@ -42,6 +42,12 @@
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -127,6 +133,12 @@ tenet_arianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -171,52 +183,6 @@ tenet_arianism = {
 		}
 	}
 }
-tenet_anomoeanism = {
-	icon = tenet_anomoeanism
-
-	name = tenet_anomoeanism_name
-	desc = tenet_anomoeanism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_anomoeanism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
 tenet_apollinarism = {
 	icon = tenet_apollinarism
 	name = tenet_apollinarism_name
@@ -227,6 +193,12 @@ tenet_apollinarism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -245,20 +217,31 @@ tenet_apollinarism = {
 	divergence_multiplier = 1.5
 
 	character_modifier = {
-		different_faith_opinion = 15
+		clergy_opinion = 5
 	}
 
-	parameters = {}
+	parameters = {
+		zealous_provides_learning_over_martial
+		cynical_provides_martial_over_learning
+		tenet_apollinarism_zealous_fulfilment_nerf
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		tenet_apollinarism_scholar_trait
+	}
+
+	personal_tenet_modifier = {
+		learning_per_stress_level = 2
+	}
 
 	traits = {
 		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			education_learning_5 = { weight = 30 scale = 1 }
+			education_learning_4 = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			education_learning_1 = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -272,6 +255,12 @@ tenet_eutychianism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -289,124 +278,61 @@ tenet_eutychianism = {
 
 	divergence_multiplier = 1.5
 
+	#Lesser version of Docetism, because of the overlap, but does not have the negative
+	#associations with the body
 	character_modifier = {
-		different_faith_opinion = 15
+		character_spiritual_fulfillment_loss_mult = -0.15
+		character_spiritual_fulfillment_gain_mult = 0.15
 	}
 
 	parameters = {}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		less_likely_to_become_infirm #Emphasis on Christ's divinity swallowing his humanity
+	}
+
+	personal_tenet_modifier = {
+		clergy_opinion = 10
+	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			patient = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
-tenet_nestorianism = {
-	icon = tenet_nestorianism
-	name = tenet_nestorianism_name
-	desc = tenet_nestorianism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_nestorianism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
-tenet_unitarianism = {
-	icon = tenet_unitarianism
-	name = tenet_unitarianism_name
-	desc = tenet_unitarianism_desc
-
-	is_shown = {}
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_unitarianism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			impatient = { weight = 15 scale = 1 }
 		}
 	}
 }
 tenet_modalism = {
 	icon = tenet_modalism
-	name = tenet_modalism_name
 	desc = tenet_modalism_desc
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { rite_has_parameter = liturgical_language_latin }
+				desc = tenet_modalism_latin_name
+			}
+			triggered_desc = {
+				trigger = { rite_has_parameter = liturgical_language_greek }
+				desc = tenet_modalism_greek_name
+			}
+			desc = tenet_modalism_name
+		}
+	}
 
 	is_shown = {}
 
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -422,23 +348,30 @@ tenet_modalism = {
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		same_faith_opinion = 10
 	}
 
-	parameters = {}
+	parameters = {
+		diplomacy_per_piety_level = 1 #General Unitarian feature, persuasiveness sort of thing
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		remove_perk_reset_blocker_on_selection
+		can_reset_perks_10_years
+		half_stress_from_perk_reset
+	}
+	
+	personal_tenet_modifier = {}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -467,6 +400,12 @@ tenet_doceticism = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -513,16 +452,23 @@ tenet_doceticism = {
 		}
 	}
 }
-tenet_monothelitism = {
-	icon = tenet_monothelitism
-	name = tenet_monothelitism_name
-	desc = tenet_monothelitism_desc
+tenet_anomoeanism = {
+	icon = tenet_anomoeanism
 
-	is_shown = { always = no } #Availability to be triggered by event
+	name = tenet_anomoeanism_name
+	desc = tenet_anomoeanism_desc
+
+	is_shown = {}
 
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -533,20 +479,84 @@ tenet_monothelitism = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_anomoeanism }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		same_rite_opinion = 10
 	}
 
-	parameters = {}
+	parameters = {
+		zealous_trait_more_common
+		literalism_holy_war_cb_active
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_parameters = {
+		bp_spiritual_fulfillment_from_converts
+	}
+
+	traits = {
+		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
+		virtues = {
+			zealous = { weight = 15 scale = 1 }
+		}
+		sins = {
+			arrogant = { weight = 15 scale = 1 }
+		}
+	}
+}
+tenet_nestorianism = {
+	icon = tenet_nestorianism
+	name = tenet_nestorianism_name
+	desc = tenet_nestorianism_desc
+
+	is_shown = {}
+
+	can_pick = {
+		religion = religion:christianity_religion
+		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+	can_pick_as_personal_tenet = {
+		unique_christology_personal_trigger = yes
+	}
+
+	piety_cost = {
+		value = faith_tenet_cost_low
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_nestorianism }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	divergence_multiplier = 2.0
+
+	character_modifier = {
+		max_sway_schemes_add = 1
+		same_faith_opinion = 10
+		monthly_lifestyle_xp_gain_mult = 0.05
+	}
+
+	parameters = {
+		zealot_vassals_more_common
+	}
+
+	personal_tenet_modifier = {
+		monthly_prestige_gain_per_happy_powerful_vassal_mult = 0.10
+		monthly_legitimacy_add = 0.05
+		character_spiritual_fulfillment_gain_mult = 0.1
+	}
 
 	traits = {
 		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
@@ -554,22 +564,80 @@ tenet_monothelitism = {
 			humble = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			arrogant = { weight = 15 scale = 1 }
 		}
 	}
 }
 
 ##### Christology Duplicates
 tenet_monophysitism_wtwsms = {
-	icon = tenet_two_nature
-	name = tenet_monophysitism_wtwsms_name
-	desc = tenet_monophysitism_wtwsms_desc
+	icon = tenet_monophysitism
 
-	is_shown = { always = no } #Availability to be triggered by event
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_name
+			}		
+			desc = tenet_monophysitism_default_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_desc
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_desc
+			}
+			desc = tenet_monophysitism_default_desc
+		}
+	}
+
+	historical_glossary = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_latin_historical_glossary
+			}
+			triggered_desc = {
+				trigger = {
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_monophysitism_greek_historical_glossary
+			}
+			desc = tenet_monophysitism_default_historical_glossary
+		}
+	}
+
+	is_shown = {}
 
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -580,7 +648,7 @@ tenet_monophysitism_wtwsms = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_monophysitism_wtwsms }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
@@ -588,19 +656,27 @@ tenet_monophysitism_wtwsms = {
 	divergence_multiplier = 1.5
 
 	character_modifier = {
-		different_faith_opinion = 15
+		max_sway_schemes_add = 1
+		same_faith_opinion = 10
 	}
 
-	parameters = {}
+	parameters = {
+		zealot_vassals_much_more_common
+	}
 
-	personal_tenet_parameters = {}
+	personal_tenet_modifier = {
+		monthly_piety_gain_per_happy_powerful_vassal_add = 0.25
+		tyranny_gain_mult = -0.10
+		character_spiritual_fulfillment_gain_mult = 0.1
+	}
 
 	traits = {
+		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 	}
 }
@@ -654,6 +730,12 @@ tenet_miaphysitism_wtwsms = {
 	can_pick = {
 		religion = religion:christianity_religion
 		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 	can_pick_as_personal_tenet = {
 		unique_christology_personal_trigger = yes
@@ -664,7 +746,7 @@ tenet_miaphysitism_wtwsms = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_dyophysitism }
+			limit = { rite_has_tenet = tenet_miaphysitism_wtwsms }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
@@ -687,52 +769,6 @@ tenet_miaphysitism_wtwsms = {
 	}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
-		virtues = {
-			humble = { weight = 15 scale = 1 }
-		}
-		sins = {
-			arbitrary = { weight = 15 scale = 1 }
-		}
-	}
-}
-tenet_adoptionism_wtwsms = {
-	icon = tenet_two_nature
-	name = tenet_adoptionism_wtwsms_name
-	desc = tenet_adoptionism_wtwsms_desc
-
-	is_shown = { always = no } #Availability to be triggered by event
-
-	can_pick = {
-		religion = religion:christianity_religion
-		unique_christology_trigger = yes
-	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
-
-	piety_cost = {
-		value = faith_tenet_cost_low
-
-		# Multiplier for keeping same tenet
-		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
-			multiply = faith_unchanged_doctrine_cost_mult
-		}
-	}
-
-	divergence_multiplier = 1.5
-
-	character_modifier = {
-		different_faith_opinion = 15
-	}
-
-	parameters = {}
-
-	personal_tenet_parameters = {}
-
-	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
 			humble = { weight = 15 scale = 1 }
 		}
@@ -744,7 +780,7 @@ tenet_adoptionism_wtwsms = {
 
 ##### Pneumatology
 tenet_pneumatomachian = {
-	icon = tenet_two_nature
+	icon = tenet_caged_bird
 	name = tenet_pneumatomachian_name
 	desc = tenet_pneumatomachian_desc
 
@@ -752,39 +788,49 @@ tenet_pneumatomachian = {
 
 	can_pick = {
 		religion = religion:christianity_religion
-		unique_christology_trigger = yes
+		##### Changed from Vanilla vvvvv
+		custom_description = {
+			text = requires_canonical_basis_trigger
+			doctrine:doctrine_canonical = { is_in_list = selected_doctrines }
+		}
+		##### Changed from Vanilla ^^^^^
 	}
-	can_pick_as_personal_tenet = {
-		unique_christology_personal_trigger = yes
-	}
+	can_pick_as_personal_tenet = {}
 
 	piety_cost = {
 		value = faith_tenet_cost_low
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_monothelitism }
+			limit = { rite_has_tenet = tenet_pneumatomachian }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
 
-	divergence_multiplier = 1.5
+	divergence_multiplier = 2.0
 
 	character_modifier = {
-		different_faith_opinion = 15
+		different_faith_opinion = -10
 	}
 
-	parameters = {}
+	parameters = {
+		tenet_pneumatomachian_theologian_bonuses
+		tenet_pneumatomachian_erudite_bonuses
+	}
+
+	personal_tenet_modifier = {
+		max_political_schemes_add = 1
+		zealot_opinion = 10
+	}
 
 	personal_tenet_parameters = {}
 
 	traits = {
-		# Doctrinal fidelity to the one-united-nature formula vs. dissimulation under Chalcedonian pressure.
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			stubborn = { weight = 15 scale = 1 }
 		}
 		sins = {
-			arbitrary = { weight = 15 scale = 1 }
+			fickle = { weight = 15 scale = 1 }
 		}
 	}
 }
