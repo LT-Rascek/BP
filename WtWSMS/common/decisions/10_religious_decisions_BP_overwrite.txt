@@ -161,8 +161,8 @@ select_personal_deity_hinduism_decision = {
 		NOT = { government_has_flag = government_is_mandala }
 		
 		##### Changed from Vanilla vvvvv
-		NOT = { faith ?= faith:theravada_faith }
-		NOT = { rite ?= rite:lamaism }
+		NOT = { faith:theravada_faith ?= this.faith }
+		NOT = { rite:lamaism ?= this.rite }
 		##### Changed from Vanilla ^^^^^
 	}
 	##### Changed from Vanilla ^^^^^

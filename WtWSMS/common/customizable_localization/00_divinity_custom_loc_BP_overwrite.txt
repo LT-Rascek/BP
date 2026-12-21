@@ -567,23 +567,19 @@ GetActualBishopTitle = {
 		localization_key = councillor_court_chaplain_buddhism_religion_county
 	}
 
-	##### Changed from Vanilla vvvvv
-
-#	#Shia
-#	text = {
-#		trigger = { liege.highest_held_title_tier >= tier_empire rite ?= rite:ismaili }
-#		localization_key = councillor_court_chaplain_ismaili_empire
-#	}
-#	text = {
-#		trigger = { liege.highest_held_title_tier >= tier_kingdom rite ?= rite:ismaili }
-#		localization_key = councillor_court_chaplain_ismaili_kingdom
-#	}
-#	text = {
-#		trigger = { liege.highest_held_title_tier < tier_duchy rite ?= rite:ismaili }
-#		localization_key = councillor_court_chaplain_ismaili_county
-#	}
-
-	##### Changed from Vanilla ^^^^^
+	#Shia
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_empire rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_empire
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_kingdom
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_county
+	}
 
 	#Islam
 	text = {
@@ -1430,5 +1426,1286 @@ GetActualBishopTitle = {
 	text = {
 		trigger = { liege.highest_held_title_tier < tier_duchy }
 		localization_key = councillor_court_chaplain_theocrat_county
+	}
+}
+
+# GetActualBishopTitle should be updated synchronously with this
+GetActualBishopTitlePossessive = {
+	type = character
+
+	text = {
+		trigger = {
+			pam_is_antipope_trigger = yes
+			is_female = yes
+		}
+		localization_key = anti_religious_head_name_female_possessive
+	}
+
+	text = {
+		trigger = {
+			pam_is_antipope_trigger = yes
+		}
+		localization_key = anti_religious_head_name_possessive
+	}
+
+	text = {
+		trigger = {
+			pam_is_ecumenical_patriarch_trigger = yes
+			is_female = yes
+		}
+		localization_key = ecumenical_matriarch_possessive
+	}
+
+	text = {
+		trigger = {
+			pam_is_ecumenical_patriarch_trigger = yes
+		}
+		localization_key = ecumenical_patriarch_possessive
+	}
+
+	text = {
+		trigger = {
+			exists = faith.religious_head
+			this = faith.religious_head
+			is_female = yes
+		}
+		localization_key = religious_head_name_female_possessive
+	}
+
+	text = {
+		trigger = {
+			exists = faith.religious_head
+			this = faith.religious_head
+		}
+		localization_key = religious_head_name_possessive
+	}
+
+	# Religion-By-Religion Titles for Bishops based on Liege's Tier.
+	# Zunism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:zun_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_zunism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_kingdom
+			faith.religion = faith:zun_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_zunism_religion_duchy_possessive
+	}
+
+	# Zoroastrianism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:mazdayasna.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_zoroastrianism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:mazdayasna.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_zoroastrianism_religion_kingdom_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:mazdayasna.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_zoroastrianism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:mazdayasna.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_zoroastrianism_religion_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:mazdayasna.religion
+		}
+		localization_key = councillor_court_chaplain_zoroastrianism_religion_county_possessive
+	}
+	# African Roog
+	text = {
+		trigger = {
+			faith.religion = faith:west_african_roog_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_west_african_roog_religion_duchy_possessive
+	}
+	# African Bori
+	text = {
+		trigger = {
+			faith.religion = faith:west_african_bori_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_west_african_bori_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			faith.religion = faith:west_african_bori_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_west_african_bori_religion_duchy_female_possessive
+	}
+	# African
+	text = {
+		trigger = {
+			faith.religion = faith:west_african_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_west_african_religion_duchy_possessive
+	}
+	
+	# Tengrism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:tengri_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_tengrism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:tengri_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_tengrism_religion_duchy_possessive
+	}
+
+	#Taoism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = religion:taoism_religion
+		}
+		localization_key = councillor_court_chaplain_taoism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = religion:taoism_religion
+		}
+		localization_key = councillor_court_chaplain_taoism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = religion:taoism_religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_taoism_religion_county_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = religion:taoism_religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_taoism_religion_county_female_possessive
+	}
+
+	#Finno-Ugric
+	text = {
+		trigger = {
+			faith.religion = faith:finnish_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_finno_ugric_religion_duchy_possessive
+	}
+	
+	#Slavic
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:slavic_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_slavic_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:slavic_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_slavic_religion_kingdom_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:slavic_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_slavic_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:slavic_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_slavic_religion_duchy_female_possessive
+	}
+
+	#Baltic
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:baltic_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_baltic_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:baltic_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_baltic_religion_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			is_female = no
+			OR = {
+				faith.religion = faith:baltic_pagan.religion
+				faith.religion = faith:slavic_pagan.religion
+				faith.religion = faith:finnish_pagan.religion
+				faith.religion = faith:zun_pagan.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_baltic_religion_county_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			is_female = yes
+			OR = {
+				faith.religion = faith:baltic_pagan.religion
+				faith.religion = faith:slavic_pagan.religion
+				faith.religion = faith:finnish_pagan.religion
+				faith.religion = faith:zun_pagan.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_baltic_religion_county_female_possessive
+	}
+
+	#Magyarism
+	text = {
+		trigger = {
+			faith.religion = faith:magyar_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_magyarism_religion_county_possessive
+	}
+
+	#Judaism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_empire
+			faith.religion = faith:rabbinic_faith.religion
+		}
+		localization_key = councillor_court_chaplain_judaism_religion_empire_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:rabbinic_faith.religion
+		}
+		localization_key = councillor_court_chaplain_judaism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:rabbinic_faith.religion
+		}
+		localization_key = councillor_court_chaplain_judaism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:rabbinic_faith.religion
+		}
+		localization_key = councillor_court_chaplain_judaism_religion_county_possessive
+	}
+	
+	#Hellenic
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:hellenic_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_hellenism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:hellenic_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_hellenism_religion_kingdom_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:hellenic_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_hellenism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:hellenic_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_hellenism_religion_county_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:hellenic_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_hellenism_religion_county_female_possessive
+	}
+
+	#Norse
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:norse_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_germanic_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:norse_pagan.religion
+		}
+		localization_key = councillor_court_chaplain_germanic_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:norse_pagan.religion
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_germanic_religion_county_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:norse_pagan.religion
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_germanic_religion_county_female_possessive
+	}
+
+	#Dualism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:manichaean_faith.religion
+		}
+		localization_key = councillor_court_chaplain_dualism_religion_county_possessive
+	}
+
+	#Bon
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			faith.religion = faith:bon_faith.religion
+		}
+		localization_key = councillor_court_chaplain_bon_religion_kingdom_possessive
+	}
+
+	#Buddhism/Hinduism/Jainism
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_empire
+			OR = {
+				faith.religion = faith:theravada_faith.religion
+				faith.religion = faith:vaishnava_faith.religion
+				faith.religion = faith:jain_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_buddhism_religion_empire_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			OR = {
+				faith.religion = faith:theravada_faith.religion
+				faith.religion = faith:vaishnava_faith.religion
+				faith.religion = faith:jain_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_buddhism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			OR = {
+				faith.religion = faith:theravada_faith.religion
+				faith.religion = faith:vaishnava_faith.religion
+				faith.religion = faith:jain_faith.religion
+				faith.religion = faith:bon_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_buddhism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			OR = {
+				faith.religion = faith:theravada_faith.religion
+				faith.religion = faith:vaishnava_faith.religion
+				faith.religion = faith:jain_faith.religion
+				faith.religion = faith:bon_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_buddhism_religion_county_possessive
+	}
+
+	#Shia
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_empire rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_empire_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_kingdom_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy rite:ismaili ?= rite } ##### Changed from Vanilla
+		localization_key = councillor_court_chaplain_ismaili_county_possessive
+	}
+
+	#Islam
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_empire faith.religion = faith:sunni.religion }
+		localization_key = councillor_court_chaplain_islam_empire_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom faith.religion = faith:sunni.religion }
+		localization_key = councillor_court_chaplain_islam_kingdom_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_duchy faith.religion = faith:sunni.religion }
+		localization_key = councillor_court_chaplain_islam_duchy_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy faith.religion = faith:sunni.religion }
+		localization_key = councillor_court_chaplain_islam_county_possessive
+	}
+
+	#Yazidi
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_empire faith.religion = faith:yazidi_faith.religion }
+		localization_key = councillor_court_chaplain_yazidi_empire_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom faith.religion = faith:yazidi_faith.religion }
+		localization_key = councillor_court_chaplain_yazidi_kingdom_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_duchy faith.religion = faith:yazidi_faith.religion }
+		localization_key = councillor_court_chaplain_yazidi_duchy_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy faith.religion = faith:yazidi_faith.religion }
+		localization_key = councillor_court_chaplain_yazidi_county_possessive
+	}
+
+	text = {
+		trigger = {
+			is_female = yes
+			faith.religion = faith:catholic.religion
+			NOR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_clerical_region_holy_site_female_possessive
+	}
+	text = {
+		trigger = {
+			faith.religion = faith:catholic.religion
+			NOR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_clerical_region_holy_site_possessive
+	}
+
+	#Orthodox
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_clerical_region_holy_site_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+					any_county_in_clerical_region = {
+						any_county_province = {
+							barony = {
+								is_holy_site_of = root.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_clerical_region_holy_site_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_clerical_region_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+			liege ?= {
+				highest_held_title_tier >= tier_duchy
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+			liege ?= {
+				highest_held_title_tier >= tier_duchy
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			liege.highest_held_title_tier < tier_duchy
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:orthodox
+				rite = {
+					rite_has_doctrine = special_doctrine_is_eastern_christian_faith
+				}
+			}
+			liege.highest_held_title_tier < tier_duchy
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier >= tier_duchy
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_empire
+			is_female = no
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_empire
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			is_female = no
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_kingdom
+			is_female = yes
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier >= tier_duchy
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_duchy_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier < tier_duchy
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_female_possessive
+	}
+	text = {
+		trigger = {
+			liege.highest_held_title_tier < tier_duchy
+			OR = {
+				faith = faith:orthodox
+				faith.religion = faith:manichaean_faith.religion
+			}
+		}
+		localization_key = councillor_court_chaplain_orthodox_county_possessive
+	}
+
+	#Christian
+	text = {
+		trigger = {
+			is_female = yes
+			faith.religion = faith:catholic.religion
+			any_held_title = {
+				tier = tier_duchy
+				has_clerical_region = yes
+			}
+			any_held_title = {
+				tier = tier_duchy
+				is_landless_type_title = no
+			}
+		}
+		localization_key = duke_theocracy_female_christianity_religion_archbishop_holder_possessive
+	}
+	text = {
+		trigger = {
+			faith.religion = faith:catholic.religion
+			any_held_title = {
+				tier = tier_duchy
+				has_clerical_region = yes
+			}
+			any_held_title = {
+				tier = tier_duchy
+				is_landless_type_title = no
+			}
+		}
+		localization_key = duke_theocracy_male_christianity_religion_archbishop_holder_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			faith.religion = faith:catholic.religion
+			any_held_title = {
+				tier = tier_duchy
+				has_clerical_region = yes
+			}
+			any_held_title = {
+				tier = tier_county
+				is_landless_type_title = no
+			}
+		}
+		localization_key = count_theocracy_female_christianity_religion_archbishop_holder_possessive
+	}
+	text = {
+		trigger = {
+			faith.religion = faith:catholic.religion
+			any_held_title = {
+				tier = tier_duchy
+				has_clerical_region = yes
+			}
+			any_held_title = {
+				tier = tier_county
+				is_landless_type_title = no
+			}
+		}
+		localization_key = count_theocracy_male_christianity_religion_archbishop_holder_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_clerical_region_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_clerical_region_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			faith.religion = faith:catholic.religion
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_clerical_region_female_possessive
+	}
+	text = {
+		trigger = {
+			faith.religion = faith:catholic.religion
+			OR = {
+				primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				any_held_title = {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+				liege.primary_title ?= {
+					tier = tier_duchy
+					has_clerical_region = yes
+				}
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_clerical_region_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+			liege ?= {
+				highest_held_title_tier >= tier_duchy
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+			liege ?= {
+				highest_held_title_tier >= tier_duchy
+			}
+		}
+		localization_key = councillor_court_chaplain_catholic_duchy_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			has_council_position = councillor_court_chaplain
+		}
+		localization_key = councillor_court_chaplain_christian_county_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_catholic_duchy_female_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_catholic_duchy_possessive
+	}
+	text = {
+		trigger = {
+			OR = {
+				faith = faith:catholic
+				rite = {
+					rite_has_doctrine = special_doctrine_is_western_christian_faith
+				}
+			}
+			liege.highest_held_title_tier < tier_duchy
+		}
+		localization_key = councillor_court_chaplain_christian_county_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier >= tier_duchy
+			faith.religion = faith:catholic.religion
+		}
+		localization_key = councillor_court_chaplain_christian_duchy_female_possessive
+	}
+	text = {
+		trigger = { 
+			liege.highest_held_title_tier >= tier_empire 
+			is_female = no
+			faith.religion = faith:catholic.religion 
+		}
+		localization_key = councillor_court_chaplain_christian_duchy_possessive
+	}
+	text = {
+		trigger = { 
+			liege.highest_held_title_tier >= tier_empire 
+			is_female = yes
+			faith.religion = faith:catholic.religion 
+		}
+		localization_key = councillor_court_chaplain_christian_duchy_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom faith.religion = faith:catholic.religion }
+		localization_key = councillor_court_chaplain_christian_duchy_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_duchy faith.religion = faith:catholic.religion }
+		localization_key = councillor_court_chaplain_christian_duchy_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier < tier_duchy
+			faith.religion = faith:catholic.religion
+		}
+		localization_key = councillor_court_chaplain_christian_county_female_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy faith.religion = faith:catholic.religion }
+		localization_key = councillor_court_chaplain_christian_county_possessive
+	}
+	# Shinto
+	text = {
+		trigger = {
+			religion = religion:shintoism_religion
+		}
+		localization_key = councillor_court_chaplain_shintoism_religion_possessive
+	}
+
+	#Paganism
+	text = {
+		trigger = {
+			faith = { has_doctrine = pagan_hostility_doctrine }
+			liege.highest_held_title_tier >= tier_kingdom
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_paganism_religion_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			faith = { has_doctrine = pagan_hostility_doctrine }
+			liege.highest_held_title_tier >= tier_kingdom
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_paganism_religion_kingdom_female_possessive
+	}
+	text = {
+		trigger = {
+			faith = { has_doctrine = pagan_hostility_doctrine }
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_paganism_religion_duchy_possessive
+	}
+	text = {
+		trigger = {
+			faith = { has_doctrine = pagan_hostility_doctrine }
+			liege.highest_held_title_tier < tier_duchy
+		}
+		localization_key = councillor_court_chaplain_paganism_religion_county_possessive
+	}
+
+	#Fallback
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier >= tier_empire
+		}
+		localization_key = councillor_court_chaplain_theocrat_empire_female_possessive
+	}
+	text = {
+		trigger = { 
+			liege.highest_held_title_tier >= tier_empire 
+			is_female = no
+		}
+		localization_key = councillor_court_chaplain_theocrat_empire_possessive
+	}
+	text = {
+		trigger = { 
+			liege.highest_held_title_tier >= tier_empire 
+			is_female = yes
+		}
+		localization_key = councillor_court_chaplain_theocrat_empire_female_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier >= tier_kingdom
+		}
+		localization_key = councillor_court_chaplain_theocrat_kingdom_female_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_kingdom }
+		localization_key = councillor_court_chaplain_theocrat_kingdom_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier >= tier_duchy
+		}
+		localization_key = councillor_court_chaplain_theocrat_duchy_female_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier >= tier_duchy }
+		localization_key = councillor_court_chaplain_theocrat_duchy_possessive
+	}
+	text = {
+		trigger = {
+			is_female = yes
+			liege.highest_held_title_tier < tier_duchy
+		}
+		localization_key = councillor_court_chaplain_theocrat_county_female_possessive
+	}
+	text = {
+		trigger = { liege.highest_held_title_tier < tier_duchy }
+		localization_key = councillor_court_chaplain_theocrat_county_possessive
 	}
 }

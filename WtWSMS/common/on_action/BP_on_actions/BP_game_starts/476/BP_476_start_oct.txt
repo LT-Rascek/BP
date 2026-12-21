@@ -7,6 +7,7 @@ bp_game_start_476_oct = {
 		BP_character_events_476_oct
 		BP_setup_legitimacy_476_oct
 		BP_setup_realm_laws_476_oct_DLC
+		BP_starting_state_faiths_476_oct_DLC
 		BP_setup_vassal_contracts_476_oct_DLC
 		BP_remove_claims_476_oct
 		BP_senate_476_oct
@@ -56,6 +57,30 @@ BP_setup_realm_laws_476_oct_DLC = {
 		title:h_italy.holder = {
 			add_law_if_not_has_it_propagate_minority_law_effect = { LAW = non_roman_minority_rule_law_3 }
 			remove_variable = non_roman_minority_rule_law_cooldown
+		}
+	}
+}
+BP_starting_state_faiths_476_oct_DLC = {
+	trigger = { BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes }
+	effect = {
+		title:h_eastern_roman_empire = {
+			set_state_rite = rite:byzantine_rite
+			this.holder = {
+				every_courtier = {
+					limit = { this.faith = rite:byzantine_rite.faith }
+					set_character_rite_history = rite:byzantine_rite
+				}
+				every_vassal_or_below = {
+					if = {
+						limit = { this.faith = rite:byzantine_rite.faith }
+						set_character_rite_history = rite:byzantine_rite
+					}
+					every_courtier = {
+						limit = { this.faith = rite:byzantine_rite.faith }
+						set_character_rite_history = rite:byzantine_rite
+					}
+				}
+			}
 		}
 	}
 }

@@ -1,0 +1,17 @@
+﻿the_christian_church_set_main_power_faith_effect = {
+	religion:christianity_religion = {
+		ordered_faith = {
+			limit = {
+				num_county_followers > 0
+			}
+			order_by = num_county_followers
+			save_temporary_scope_as = tcc_iter_faith
+			situation:the_christian_church ?= { ##### Changed from Vanilla
+				set_variable = {
+					name = tcc_main_power_faith
+					value = scope:tcc_iter_faith
+				}
+			}
+		}
+	}
+}

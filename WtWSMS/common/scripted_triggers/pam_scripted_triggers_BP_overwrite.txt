@@ -20,3 +20,20 @@ pam_ethiopic_as_liturgical_language_trigger = {
 pam_armenian_as_liturgical_language_trigger = {
 	this = { rite_has_parameter = liturgical_language_armenian }
 }
+
+##### changed from Vanilla: Made sure to suppress non-existent rite issues
+pam_rite_is_regional_trigger = {
+	OR = {
+		rite:insular_celtic ?= this
+		rite:georgian_rite ?= this
+		rite:ambrosian_rite ?= this
+		rite:beneventan_rite ?= this
+		rite:mozarabic_church ?= this
+		rite:carolingian_christianity ?= this
+		rite:slavic_rite ?= this
+		rite:coptic_rite ?= this
+		rite:antiochian_rite ?= this
+		rite:ethiopian_rite ?= this
+		rite:armenian_rite ?= this
+	}
+}

@@ -185,11 +185,11 @@ councillor_court_chaplain = {
 					first_valid = {
 						#Shia
 						triggered_desc = {
-							trigger = { highest_held_title_tier >= tier_empire rite = rite:ismaili }
+							trigger = { highest_held_title_tier >= tier_empire rite:ismaili ?= rite } #### Changed from Vanilla
 							desc = councillor_court_chaplain_ismaili_empire
 						}
 						triggered_desc = {
-							trigger = { highest_held_title_tier >= tier_kingdom rite = rite:ismaili }
+							trigger = { highest_held_title_tier >= tier_kingdom rite:ismaili ?= rite } #### Changed from Vanilla
 							desc = councillor_court_chaplain_ismaili_kingdom
 						}
 						#Islam
