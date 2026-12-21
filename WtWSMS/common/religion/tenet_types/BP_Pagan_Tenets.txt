@@ -250,20 +250,20 @@ tenet_eunuch_priests = {
 		sins = {}
 	}
 }
-tenet_philsophical_movement = {
+tenet_philosophical_movement = {
 	icon = tenet_pure_land
 
 	name = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { rite_has_parameter = liturgical_language_greek }
-				desc = tenet_philsophical_movement_greek_name
+				desc = tenet_philosophical_movement_greek_name
 			}
 			triggered_desc = {
 				trigger = { rite_has_parameter = liturgical_language_latin }
-				desc = tenet_philsophical_movement_latin_name
+				desc = tenet_philosophical_movement_latin_name
 			}
-			desc = tenet_philsophical_movement_name
+			desc = tenet_philosophical_movement_name
 		}
 	}
 
@@ -271,13 +271,13 @@ tenet_philsophical_movement = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { rite_has_parameter = liturgical_language_greek }
-				desc = tenet_philsophical_movement_greek_desc
+				desc = tenet_philosophical_movement_greek_desc
 			}
 			triggered_desc = {
 				trigger = { rite_has_parameter = liturgical_language_latin }
-				desc = tenet_philsophical_movement_latin_desc
+				desc = tenet_philosophical_movement_latin_desc
 			}
-			desc = tenet_philsophical_movement_desc
+			desc = tenet_philosophical_movement_desc
 		}
 	}
 
@@ -306,7 +306,7 @@ tenet_philsophical_movement = {
 
 		# Multiplier for keeping same tenet
 		if = {
-			limit = { rite_has_tenet = tenet_philsophical_movement }
+			limit = { rite_has_tenet = tenet_philosophical_movement }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 	}
