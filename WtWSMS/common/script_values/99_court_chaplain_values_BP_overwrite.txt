@@ -179,17 +179,19 @@ court_chaplain_conversion_contextual_bonuses = {
 			desc = COURT_CHAPLAIN_CONVERSION_ADAPTIVE_MODIFIER
 		}
 	}
+	##### Changed from Vanilla vvvvv
 	if = {
 		limit = {
 			scope:councillor.liege.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
 			exists = scope:county
-			scope:county.culture != scope:councillor.liege.culture
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
 		}
 		add = {
 			value = scope:councillor.conversion_communal_identity_resistance
 			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
 		}
 	}
+	##### Changed from Vanilla ^^^^^
 
 	# Tenet Modifiers
 	## Bonuses
@@ -217,6 +219,8 @@ court_chaplain_conversion_contextual_bonuses = {
 			desc = COURT_CHAPLAIN_CONVERSION_ALEXANDRIAN_CATECHISM_MODIFIER
 		}
 	}
+	##### Changed from Vanilla vvvvv
+	
 	### Communal Identity
 	if = {
 		limit = {
@@ -224,13 +228,17 @@ court_chaplain_conversion_contextual_bonuses = {
 			scope:councillor.rite = {
 				rite_has_parameter = same_culture_conversion_bonus_active
 			}
-			scope:county.culture = scope:councillor.liege.culture
+			##### Changed from Vanilla vvvvv
+			scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } }
+			##### Changed from Vanilla ^^^^^
 		}
 		add = {
 			value = scope:councillor.conversion_communal_identity_bonus
 			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
 		}
 	}
+	##### Changed from Vanilla ^^^^^
+	
 	### GHW sans HoF buffs
 	if = {
 		limit = {
@@ -402,6 +410,19 @@ court_chaplain_conversion_contextual_bonuses = {
 		add = {
 			value = scope:councillor.conversion_ethnic_religion
 			desc = COURT_CHAPLAIN_CONVERSION_ETHNIC_RELIGION_RESISTANCE
+		}
+	}
+	### Communal Identity Resistance
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = { rite_has_parameter = tenet_communal_identity_conversion_resistance }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } } }
+		}
+		add = {
+			value = scope:councillor.conversion_communal_identity_other_culture_resistance
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_RESISTANCE
 		}
 	}
 	##### Changed from Vanilla ^^^^^
@@ -1129,10 +1150,46 @@ court_chaplain_conversion_factors = {
 			desc = GAME_RULE_SIGNIFICANTLY_FASTER_REASON
 		}
 	}
-	
-	### SEA Minorities stuff vvv
-	
-	# Because the task needs to complete 3 times with the minority system
-	multiply = 3
-	### SEA Minorities stuff ^^^
+}
+
+
+##### Changed from Vanilla: Tied into Rite Cultures
+conversion_communal_identity_bonus = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor.rite = {
+				rite_has_parameter = same_culture_conversion_bonus_active
+			}
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+		}
+		add = court_chaplain_conversion_base_total
+		multiply = 0.50
+	}
+}
+##### Changed from Vanilla: Tied into Rite Cultures
+conversion_communal_identity_resistance = {
+	value = 0
+	if = {
+		limit = {
+			scope:councillor.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+		}
+		subtract = court_chaplain_conversion_base_total
+		multiply = 0.5
+	}
+}
+conversion_communal_identity_other_culture_resistance = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = { rite_has_parameter = tenet_communal_identity_conversion_resistance }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } } }
+		}
+		subtract = court_chaplain_conversion_base_total
+		multiply = 0.5
+	}
 }

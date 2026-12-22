@@ -84,7 +84,10 @@ tenet_ethnic_religion = {
 		}
 	}
 	can_pick_as_personal_tenet = {
-		root.rite = { rite_has_tenet = tenet_ethnic_religion }
+		custom_description = {
+			text = incompatible_tenet_communal_identity_trigger
+			NOT = { has_personal_tenet = tenet_communal_identity }
+		}
 	}
 
 	piety_cost = {
@@ -100,13 +103,12 @@ tenet_ethnic_religion = {
 	divergence_multiplier = 5.0
 
 	character_modifier = {
-		different_faith_county_opinion_mult = 2.0
 		same_rite_county_opinion_add = 10
-		same_culture_opinion = 10
-		opinion_of_different_faith_liege = -10
+		opinion_of_different_faith_liege = -20
 	}
 
 	parameters = {
+		sanctify_artifacts_communal
 		peasant_and_populist_factions_more_common
 		sanctioned_false_conversion
 		#County Impacts
@@ -117,7 +119,7 @@ tenet_ethnic_religion = {
 	}
 
 	personal_tenet_modifier = {
-		defender_holding_advantage = 5
+		defender_holding_advantage = 3
 		monthly_county_control_decline_at_war_factor = -1.0
 	}
 
@@ -128,10 +130,11 @@ tenet_ethnic_religion = {
 
 	traits = {
 		virtues = {
-			humble = { weight = 15 scale = 1 }
+			trusting = { weight = 15 scale = 1 }
+			loyal = { weight = 10 scale = 1 }
 		}
 		sins = {
-			ambitious = { weight = 15 scale = 1 }
+			disloyal = { weight = 10 scale = 1 }
 		}
 	}
 }

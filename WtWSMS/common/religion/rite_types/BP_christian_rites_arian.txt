@@ -30,17 +30,17 @@ gothic_rite = {
 	desc = gothic_rite_desc
 	faith = arian
 
-	color = visigothic
+	color = gothic
 
 	tenets = {
 		tenet_communal_identity
 		tenet_communion
-		tenet_arianism
+		tenet_unreformed_syncretism
 	}
 	
 	doctrines = {
 		#Main
-		doctrine_no_head
+		doctrine_pluralism_pluralistic
 		
 		#Crime: Mostly from Germanic Law (Communal Faith)
 		doctrine_homosexuality_shunned #Gothic Pagan influence
@@ -60,4 +60,7 @@ gothic_rite = {
 		#Christian Doctrines
 		doctrine_christian_liturgical_rite_gothic
 	}
+	
+	#476 cultures: Goths, Przeworsks, Suebics
+	cultures = { heruli taifal gothic visigothic gepid rygir vandalic burgundian marcomanni danubian_suebi buri suebi skirian } #Suebic
 }

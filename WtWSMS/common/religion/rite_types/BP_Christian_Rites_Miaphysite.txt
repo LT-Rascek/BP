@@ -85,11 +85,7 @@ antiochian_rite = {
 
 	tenets = {
 		tenet_miaphysitism_wtwsms
-	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_anachoresis
-		fallback_tenet = tenet_communal_identity
+		tenet_communal_identity
 	}
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
@@ -97,6 +93,8 @@ antiochian_rite = {
 		tenet = tenet_holy_myron
 		fallback_tenet = tenet_adaptive
 	}
+
+	cultures = { syriac }
 
 	doctrines = {
 		special_doctrine_ecumenical_miaphysite
@@ -159,6 +157,8 @@ armenian_rite = {
 		tenet = tenet_khachkar
 		fallback_tenet = tenet_communion
 	}
+
+	cultures = { armenian corduenian }
 
 	doctrines = {
 		special_doctrine_ecumenical_miaphysite
@@ -390,7 +390,7 @@ byzantine_miaphysite_rite = {
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_divine_liturgy
-		fallback_tenet = tenet_communal_identity
+		fallback_tenet = tenet_communion
 	}
 
 	doctrines = {

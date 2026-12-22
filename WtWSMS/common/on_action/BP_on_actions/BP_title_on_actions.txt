@@ -238,7 +238,7 @@ BP_fix_ecclesiastiac_government_grants = {
 			scope:transfer_type = flag:granted
 			scope:transfer_type = flag:appointment
 		}
-		scope:previous_holder = { government_has_flag = government_is_theocracy }
+		scope:previous_holder ?= { government_has_flag = government_is_theocracy }
 	}
 	effect = {
 		if = {
@@ -254,8 +254,8 @@ BP_fix_ecclesiastiac_government_grants = {
 			if = {
 				limit = {
 					NOR = {
-						culture = { has_innovation = innovation_hereditary_rule }
-						culture = { has_innovation = innovation_aristocracy }
+						culture ?= { has_innovation = innovation_hereditary_rule }
+						culture ?= { has_innovation = innovation_aristocracy }
 					}
 				}
 				change_government = prefeudal_government

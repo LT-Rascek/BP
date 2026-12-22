@@ -16,6 +16,8 @@
 		tenet_adaptive
 	}
 
+	cultures = { assyrian chaldean }
+
 	doctrines = {
 		doctrine_monasticism_accepted
 		doctrine_pluralism_righteous
@@ -30,11 +32,18 @@ nasrani = {
 
 	color = { 0.9 0.25 0.5 }
 
-	tenets = {
-		tenet_eastern_syncretism
-		tenet_communal_identity
-		tenet_adaptive
+	tenet_selection_pair = {
+		requires_dlc_flag = by_god_alone
+		tenet = tenet_dulia
+		fallback_tenet = tenet_ritual_celebrations
 	}
+
+	tenets = {
+		tenet_adaptive
+		tenet_communal_identity
+	}
+
+	cultures = { tamil }
 
 	doctrines = {
 		doctrine_monasticism_accepted

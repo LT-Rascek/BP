@@ -14,7 +14,7 @@
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_apostolic_succession
-		fallback_tenet = tenet_communal_identity
+		fallback_tenet = tenet_legalism
 	}
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
@@ -26,6 +26,8 @@
 		special_doctrine_is_western_christian_faith
 		doctrine_christian_liturgical_rite_latin
 	}
+
+	cultures = { roman corsican sardinian }
 }
 gallican_rite = {
 	name = gallican_rite
@@ -46,13 +48,10 @@ gallican_rite = {
 		tenet = tenet_original_sin
 		fallback_tenet = tenet_communion
 	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_dulia
-		fallback_tenet = tenet_communal_identity
-	}
 
-	tenets = {}
+	tenets = { tenet_communal_identity }
+
+	cultures = { romano_gallic }
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
@@ -76,9 +75,11 @@ mozarabic_church = {
 	}
 
 	tenets = {
-		tenet_dyophysitism
+		tenet_communal_identity
 		tenet_legalism
 	}
+
+	cultures = { romano_hispanic }
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
@@ -110,6 +111,8 @@ insular_celtic = {
 		tenet = tenet_khachkar
 		fallback_tenet = tenet_communal_identity
 	}
+
+	cultures = { briton irish gaelic romano_british }
 
 	doctrines = {
 		special_doctrine_pope_blessing
@@ -220,12 +223,12 @@ ambrosian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tr
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_original_sin
-		fallback_tenet = tenet_communion
+		fallback_tenet = tenet_religious_legal_pronouncements
 	}
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_divine_liturgy
-		fallback_tenet = tenet_communal_identity
+		fallback_tenet = tenet_communion
 	}
 
 	doctrines = {
@@ -233,6 +236,8 @@ ambrosian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tr
 		doctrine_clerical_marriage_allowed
 		doctrine_christian_liturgical_rite_gallican_rite
 	}
+	
+	cultures = { roman }
 }
 aquileian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tradition of its founder St. Ambrose
 	name = aquileian_rite
@@ -258,6 +263,8 @@ aquileian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tr
 		doctrine_clerical_marriage_allowed
 		doctrine_christian_liturgical_rite_gallican_rite
 	}
+	
+	cultures = { roman }
 }
 african_rite = {
 	name = african_rite
@@ -274,15 +281,12 @@ african_rite = {
 		fallback_tenet = tenet_communal_identity
 	}
 
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_acts_of_apostles
-		fallback_tenet = tenet_mendicant_preachers
-	}
-
 	tenets = {
 		tenet_unrelenting_faith
+		tenet_communal_identity
 	}
+
+	cultures = { romano_african romano_punic mauritanian sardinian }
 
 	doctrines = {
 		doctrine_monasticism_encouraged
@@ -307,9 +311,11 @@ maronite_rite = {
 	}
 
 	tenets = {
-		tenet_dyophysitism
+		tenet_communal_identity
 		tenet_cthonic_redoubts
 	}
+
+	cultures = { syriac romano_aramean }
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
@@ -384,7 +390,7 @@ byzantine_rite = {
 	tenet_selection_pair = {
 		requires_dlc_flag = by_god_alone
 		tenet = tenet_divine_liturgy
-		fallback_tenet = tenet_communal_identity
+		fallback_tenet = tenet_communion
 	}
 
 	doctrines = {
@@ -392,6 +398,8 @@ byzantine_rite = {
 		doctrine_clerical_marriage_disallowed
 		doctrine_christian_liturgical_rite_greek
 	}
+	
+	cultures = { greek pontic helleno_thracian }
 }
 #Future Rites
 beneventan_rite = { # The Lombard rite of southern Italy, suppressed in favor of the Roman rite from 1058 onwards

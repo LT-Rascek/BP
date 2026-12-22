@@ -273,7 +273,7 @@ tenet_alexandrian_catechism = {
 	}
 }
 
-##### Changed from Vanilla: Extended Jewish name trigger effects, add Gothic Flavor
+##### Changed from Vanilla: Complete Overhaul of Tenet to tie into cultural effects
 
 # Communal Identity / Chosen People / Populus Dei / Laòs Theoũ
 tenet_communal_identity = {
@@ -372,39 +372,46 @@ tenet_communal_identity = {
 		}
 	}
 
-	##### Changed from Vanilla vvvvv
 	can_pick = {
 		custom_description = {
 			text = incompatible_tenet_ethnic_religion_trigger
 			NOT = { tenet:tenet_ethnic_religion = { is_in_list = selected_doctrines } }
 		}
 	}
-	##### Changed from Vanilla ^^^^^
+	can_pick_as_personal_tenet = {
+		custom_description = {
+			text = incompatible_tenet_ethnic_religion_trigger
+			NOT = { has_personal_tenet = tenet_ethnic_religion }
+		}
+	}
 
 	parameters = {
+		sanctify_artifacts_communal
+		tenet_communal_identity_conversion_resistance
+		tenet_communal_identity_promote_culture_resistance
 		same_culture_conversion_bonus_active
 		same_faith_promote_culture_bonus_active
 		other_culture_conversion_penalty_active
-		sanctify_artifacts_communal
+		can_bring_related_cultures_to_rite
 	}
 
 	# These opinion keys are how others regard you, not vice versa
 	character_modifier = {
 		name = "tenet_communal_identity_opinion"
-		same_culture_opinion = 10
-		same_faith_different_rite_opinion = -20
-		same_faith_different_rite_county_opinion_add = -10
+		same_rite_opinion_add = 5
+		same_rite_county_opinion_add = 5
 	}
 
-	county_modifier = {
-		development_growth_factor = 0.1
-	}
+	county_modifier = {}
 
 	personal_tenet_parameters = {
 		tenet_communal_identity_free_council_sway
 		tenet_communal_identity_sway_piety
-		tenet_communal_identity_language_devotion
-		tenet_communal_identity_language_reward
+	}
+
+	personal_tenet_modifier = {
+		levy_reinforcement_rate_same_faith = 0.25
+		domain_tax_same_faith_mult = 0.05
 	}
 
 	traits = {
