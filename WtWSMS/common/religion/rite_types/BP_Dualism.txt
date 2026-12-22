@@ -19,12 +19,14 @@ manichean = {
 		doctrine_monasticism_accepted #Hearers and elect and all that
 	}
 	
-	cultures = { chaldean assyrian sogdian }
+	cultures = { chaldean assyrian }
 }
 mingism = {
 	name = mingism
 	desc = mingism_desc
 	faith = manichaean_faith
+
+	create = no
 
 	color = { 236 213 129 }
 	icon = mingism
@@ -63,6 +65,30 @@ western_manichean = {
 		doctrine_monasticism_accepted #Hearers and elect and all that
 	}
 }
+denawarism = {
+	name = denawarism
+	desc = denawarism_desc
+	faith = manichaean_faith
+
+	color = sogdian
+	icon = manichean
+
+	tenets = {
+		tenet_communal_identity
+		tenet_mendicant_preachers
+		tenet_adaptive
+	}
+	
+	doctrines = {
+		doctrine_ritual_vegetarianism_clerics
+		doctrine_pluralism_pluralistic
+		doctrine_sacraments_central
+		doctrine_monasticism_accepted #Hearers and elect and all that
+	}
+	
+	cultures = { sogdian chach fereganan }
+}
+
 #Valentianism
 valentinianism = {
 	name = valentinianism
