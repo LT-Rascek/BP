@@ -3,17 +3,60 @@
 # scope:old_faith is the faith they used to have
 # scope:old_rite is the rite they used to have
 on_rite_created = {
-	on_actions = { BP_ethnic_religion_add_new_culture }
+	on_actions = {
+		BP_add_cultures_to_empty_rite
+		BP_inherit_rite_cultures
+	}
 }
 
-BP_ethnic_religion_add_new_culture = {
-	trigger = { root.rite = { rite_has_tenet = tenet_ethnic_religion } }
+BP_add_cultures_to_empty_rite = {
+	trigger = {
+		root.rite = { rite_has_parameter = add_hor_culture_as_rite_culture_if_no_rite_cultures }
+		root.rite = { any_rite_culture = { count <= 0 } }
+		trigger_if = {
+			limit = { exists = scope:added_tenets }
+			any_in_list = {
+				list = scope:added_tenets
+				count > 0
+			}
+		}
+	}
 	effect = {
 		if = {
 			limit = { NOT = { any_rite_culture = { this = root.culture } } }
 			root.rite = { add_rite_culture = root.culture }
 		}
 	}
+}
+
+BP_inherit_rite_cultures = {
+	trigger = {
+		scope:old_rite = { any_rite_culture = { count > 0 } }
+		scope:old_rite.faith = root.faith
+	}
+	effect = {
+		scope:old_rite = {
+			every_rite_culture = {
+				limit = {
+					save_temporary_scope_as = the_culture
+					NOT = { root.rite = { any_rite_culture = { this = scope:the_culture } } }
+				}
+				root.rite = { add_rite_culture = prev }
+			}
+		}
+	}
+}
+
+# Code on-action: rite has been changed
+# root is the rite being changed
+# scope:changed_tenets_or_doctrines is set when tenets or doctrines changed (not set on aesthetic-only changes)
+# scope:consume_rite_edit_token is set only when the player edited the rite via the interface (not by scripted effects)
+# scope:added_tenets / scope:removed_tenets are lists of the tenets this change added to / removed from the rite (iterate with every_in_list = { list = added_tenets ... })
+# scope:added_doctrines / scope:removed_doctrines are lists of the doctrines this change added to / removed from the rite
+# scope:changed_tenet_status is a list of tenets which had their status changed (without being made core or removed from core)
+# Use these lists to inform adherents of exactly what changed in their rite
+on_rite_updated = {
+	on_actions = { BP_add_cultures_to_empty_rite }
 }
 
 # Code on-action: character converts faith. Only fired when using the convert window, or the script effect that uses the same logic
@@ -168,6 +211,36 @@ adopting_apollinarism_tenet_effect = {
 		if = {
 			limit = { has_character_flag = has_refunded_perks }
 			remove_character_flag = has_refunded_perks
+		}
+	}
+}
+
+# Happens when a culture is created through hybridization or divergence
+# Root = The new culture
+# scope:founder = The founder of the new culture
+on_culture_created = {
+	on_actions = {
+		bp_add_in_new_rite_cultures
+	}
+}
+
+#Divergent and hybrid of same heritage as parent get added to rite
+bp_add_in_new_rite_cultures = {
+	effect = {
+		every_parent_culture = {
+			limit = { has_same_culture_heritage = root }
+			save_scope_as = the_parent_culture
+			
+			every_religion_global = {
+				every_faith = {
+					every_faith_rite = {
+						if = {
+							limit = { any_rite_culture = { this = scope:the_parent_culture } }
+							add_rite_culture = root
+						}
+					}
+				}
+			}
 		}
 	}
 }
