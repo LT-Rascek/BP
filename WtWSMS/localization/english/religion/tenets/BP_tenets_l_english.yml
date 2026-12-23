@@ -116,9 +116,9 @@
  doctrine_parameter_tenet_ecstatic_prophecy_conversion_resistance_active: "Conversion Resistance: #P +[EmptyScope.ScriptValue('conversion_resistance_ecstatic_prophecy_value')]% #!"
  doctrine_parameter_tenet_ethnic_religion_conversion_blocked: "Cannot convert [counties|E] not of the rite's cultures"
  doctrine_parameter_tenet_ethnic_religion_conversion_demand_restrictions: "Can only demand conversion of [characters|E] of the rite's cultures"
- doctrine_parameter_tenet_ethnic_religion_conversion_resistence: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_ethnic_religion_conversion_resistence_value')|0%]#! in rite cultures' counties"
+ doctrine_parameter_tenet_ethnic_religion_conversion_resistence: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_ethnic_religion_conversion_resistence_value')|0%]#! in counties of [bp_rite_cultures|E]"
  doctrine_parameter_tenet_ethnic_religion_culture_promotion_change: "Promoting your [culture|E] in a [county|E] converts the county to your [rite|E]"
- doctrine_parameter_tenet_ethnic_religion_culture_resistence: "#V $task_promote_culture$#! Resistance: #P +[EmptyScope.ScriptValue('tenet_ethnic_religion_culture_resistence_base_value')|0%]#! in rite cultures' counties"
+ doctrine_parameter_tenet_ethnic_religion_culture_resistence: "#V $task_promote_culture$#! Resistance: #P +[EmptyScope.ScriptValue('tenet_ethnic_religion_culture_resistence_base_value')|0%]#! in counties of [bp_rite_cultures|E]"
  doctrine_parameter_tenet_mystery_religion_lifestyle_mystic_pilgrimage: "Characters gain the [GetTrait('lifestyle_mystic').GetName( GetNullCharacter )] trait upon arriving at a [pilgrimage|E], or gain experience for it"
  doctrine_parameter_tenet_mystery_religion_resistance: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_mystery_religion_resistance_value')|0%]#!"
  doctrine_parameter_tenet_redeeming_struggle_resistance: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_redeeming_struggle_resistance_value')|0%]#!
