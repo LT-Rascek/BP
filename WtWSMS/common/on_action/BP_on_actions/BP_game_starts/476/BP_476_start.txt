@@ -36,8 +36,9 @@ bp_game_start_after_lobby_476 = {
 		#Tributaries and Confederations
 		BP_setup_tributaries_476
 		BP_setup_confederations_476
-		# Culture stuff
+		# Culture/Religion stuff
 		BP_starting_culture_acceptance_476
+		bp_set_religion_related_effects_476
 		#Development Effects
 		BP_development_effects_476
 	}
@@ -1196,6 +1197,27 @@ BP_starting_culture_acceptance_476 = {
 			set_cultural_acceptance = {
 				target = culture:caucasian_albanian
 				value = 16
+			}
+		}
+	}
+}
+
+bp_set_religion_related_effects_476 = {
+	effect = {
+		#TO REMOVE
+		every_county = {
+			limit = {
+				this.kingdom = title:k_ireland
+				this.faith = faith:christian_faith
+			}
+			set_variable = {
+				name = false_convert
+				value = rite:celtic_pagan
+				days = 10950
+			}
+			add_county_modifier = {
+				modifier = false_convert_modifier
+				years = 30
 			}
 		}
 	}

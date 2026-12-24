@@ -282,12 +282,12 @@ court_chaplain_conversion_contextual_bonuses = {
 				rite_has_parameter = tenet_inculturation_increased_conversion_speed_rite_counties
 			}
 			exists = scope:county
-			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
 			scope:county.rite = { rite_has_parameter = unreformed }
 		}
 		add = {
 			value = scope:councillor.conversion_inculturation_conversion_bonus
-			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
+			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_BONUS_GENERAL
 		}
 	}
 	if = {
@@ -296,12 +296,12 @@ court_chaplain_conversion_contextual_bonuses = {
 				has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
 			}
 			exists = scope:county
-			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
 			scope:county.rite = { rite_has_parameter = unreformed }
 		}
 		add = {
 			value = scope:councillor.conversion_inculturation_conversion_bonus
-			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
+			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_BONUS_PERSONAL
 		}
 	}
 	##### Changed from Vanilla ^^^^^

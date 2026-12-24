@@ -36,8 +36,13 @@ bp_check_low_fervor_reconversions = {
 					limit = {
 						rite_has_parameter = tenet_inculturation_counties_may_sometimes_reconvert
 					}
-					chance_of_no_event = pam_heresy_pulse_no_event_value
-					1 = bp_false_conversion.0010
+					random_events = {
+						# Sharp curve via chance_of_no_event weight:
+						# with event weight 1 the per-month probability is roughly 1/(no_event + 1) - approximately 1/3/8/30 % across the fervor band
+						# modified by Christian Situation phase.
+						chance_of_no_event = pam_heresy_pulse_no_event_value
+						1 = bp_false_conversion.0010
+					}
 				}
 			}
 		}

@@ -31,6 +31,7 @@ bp_false_conversion.0002 = {
 scripted_effect rite_counties_reconvert_effect = {
 	custom_description = {
 		text = some_counites_have_reconverted_to_the_old_ways
+		subject = this.rite
 		every_rite_county = {
 			limit = {
 				this.var:false_convert ?= { rite_has_parameter = unreformed }
@@ -104,7 +105,12 @@ scripted_effect rite_counties_reconvert_effect = {
 			}
 		}
 	}
-	this.faith = { change_fervor = 10 }
+	this.faith = {
+		change_fervor = {
+			value = bp_false_conversion_event_fervor_gain
+			desc = inculturation_reversion_event
+		}
+	}
 }
 
 #Setup the Reconversion
@@ -124,7 +130,7 @@ bp_false_conversion.0010 = {
 		#Trigger event on some sort of delay
 		trigger_event = {
 			id = bp_false_conversion.0011
-			days = { 1 365 }
+			#days = { 1 365 }
 		}
 	}
 }
