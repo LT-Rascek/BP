@@ -82,11 +82,19 @@ tenet_ethnic_religion = {
 			text = incompatible_tenet_communal_identity_trigger
 			NOT = { tenet:tenet_communal_identity = { is_in_list = selected_doctrines } }
 		}
+		custom_description = {
+			text = incompatible_tenet_inculturation_trigger
+			NOT = { tenet:tenet_inculturation = { is_in_list = selected_doctrines } }
+		}
 	}
 	can_pick_as_personal_tenet = {
 		custom_description = {
 			text = incompatible_tenet_communal_identity_trigger
 			NOT = { has_personal_tenet = tenet_communal_identity }
+		}
+		custom_description = {
+			text = incompatible_tenet_inculturation_trigger
+			NOT = { has_personal_tenet = tenet_inculturation }
 		}
 	}
 
@@ -229,11 +237,29 @@ tenet_inculturation = {
 	}
 
 	can_pick = {
-		#TODO: Not unreformed
 		unique_syncretism_trigger = yes
 		custom_description = {
 			text = doctrine_pluralism_fundamentalist_trigger
 			NOT = { doctrine:doctrine_pluralism_fundamentalist = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = incompatible_tenet_communal_identity_trigger
+			NOT = { tenet:tenet_communal_identity = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = incompatible_tenet_ethnic_religion_trigger
+			NOT = { tenet:tenet_ethnic_religion = { is_in_list = selected_doctrines } }
+		}
+	}
+
+	can_pick_as_personal_tenet = {
+		custom_description = {
+			text = incompatible_tenet_communal_identity_trigger
+			NOT = { has_personal_tenet = tenet_communal_identity }
+		}
+		custom_description = {
+			text = incompatible_tenet_ethnic_religion_trigger
+			NOT = { has_personal_tenet = tenet_ethnic_religion }
 		}
 	}
 
@@ -241,7 +267,7 @@ tenet_inculturation = {
 
 	character_modifier = {
 		monthly_piety_gain_mult = -0.1
-		same_faith_different_rite_opinion = -5
+		same_faith_different_rite_opinion = -10
 		same_rite_opinion = 5
 	}
 
@@ -249,7 +275,6 @@ tenet_inculturation = {
 		tenet_inculturation_decreased_conversion_speed_rite_counties
 		tenet_inculturation_counties_may_sometimes_reconvert
 		tenet_inculturation_reduced_populist_revolt_unreformed
-		add_hor_culture_as_rite_culture_if_no_rite_cultures #Empty Loc
 	}
 
 	personal_tenet_parameters = {

@@ -457,7 +457,7 @@ court_chaplain_conversion_contextual_bonuses = {
 			scope:county.rite = { rite_has_parameter = unreformed }
 		}
 		subtract = {
-			value = scope:councillor.conversion_inculturation_conversion_bonus
+			value = scope:councillor.conversion_inculturation_conversion_malus
 			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_MALUS_GENERAL
 		}
 	}
@@ -575,6 +575,11 @@ court_chaplain_conversion_contextual_bonuses = {
 			title:b_jerusalem = {
 				is_holy_site_of = scope:councillor.faith
 			}
+			##### Changed from Vanilla vvvvv
+			title:b_jerusalem = {
+				is_holy_site_of = scope:county.faith
+			}
+			##### Changed from Vanilla ^^^^^
 		}
 		add = {
 			value = scope:councillor.conversion_holy_site_jerusalem

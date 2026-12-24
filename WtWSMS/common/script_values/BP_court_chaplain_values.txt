@@ -175,7 +175,7 @@ conversion_despoliation_legacy_value = {
 }
 
 #Inculturation Values
-conversion_inculturation_conversion_malus_value = 0.25
+conversion_inculturation_conversion_malus_value = 0.50
 conversion_inculturation_conversion_malus = {
 	value = 0
 	if = {
@@ -187,11 +187,11 @@ conversion_inculturation_conversion_malus = {
 			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
 			scope:county.rite = { rite_has_parameter = unreformed }
 		}
-		subtract = court_chaplain_conversion_base_total
+		add = court_chaplain_conversion_base_total
 		multiply = conversion_inculturation_conversion_malus_value
 	}
 }
-conversion_inculturation_conversion_bonus_personal_value = 0.50
+conversion_inculturation_conversion_bonus_personal_value = 0.75
 conversion_inculturation_conversion_bonus_personal = {
 	value = 0
 	if = {

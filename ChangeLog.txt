@@ -1,6 +1,12 @@
 2026-MM-DD v0.4.0
 -----------
 
+Mechanics:
+- Rite Cultures:
+   - Attached Cultures to Rites in the game, which interacts with both the "Communal Identity" and "Ethnic Religion" Tenets
+   - Instead of interacting with the liege's culture, these tenets now interact with the Rite Cultures associated with the Rite
+   - This allows for certain large umbrella rites (such as Gothic Christianity) to have a broader notion of shared identity
+
 Major Tweaks:
 - Certain Tenets require writing to be able to be chosen (e.g., Scholasticism)
 - Removed Minorities in preparation for Vanilla 1.21 Changes (Silk & Silver)
@@ -360,6 +366,23 @@ WtWSMS Tenets:
       - Glory Hound Opinion: +5
       - Hosting a Feast earns Piety
       - Unlocks "Commission Epic" Decision for Independent Rulers
+- Inculturation:
+   - Requires: Judaism, Christianity, Buddhism
+   - Virtue: Humble
+   - Sin: Arrogant
+   - General:
+      - Conversion Speed in Rite Counties with unreformed rites: -50%
+      - Counties may sometimes reconvert back to unreformed faiths at low fervor
+      - Reduced risk of populist revolts in Rite Culture Counties with Unreformed rites
+      - Same Rite Opinion: +5
+      - Different Rite, Same Faith Opinion: -10
+      - Monthly Piety: -10%
+   - Personal:
+      - Conversion Speed in Rite Counties with unreformed rites: +75%
+      - Reduced risk of populist revolts in Rite Culture Counties with Unreformed rites
+      - Reduces odds that counties will reconvert to unreformed faiths at low fervor
+      - Increased Conversion Acceptance for Rite Culture Vassals and Courtiers
+      - Allows for the "Ask for Conversion" interaction with neighboring Rite Culture rulers with Unreformed Rites
 - Mystery Religion:
    - Requires Theocracy, and not having "Sanctioned False Conversions" Tenet
    - Virtue: Wise Man/Wise Woman
@@ -546,6 +569,8 @@ Holy Sites:
       - (Scaled) County: Hostile Raid Time +2.5%
       - Faith Characters: +1 Learning per Stress Level
       - (Scaled) Faith Characters: -2.5% Legitimacy Loss
+   - Jerusalem:
+      - The 20% Conversion Bonus is only applicable if Jerusalem is a Holy Site of the county's faith
    - Kassel (i.e., Donar's Oak)
       - County Holder: +5% Prestige rewards from events, -10% piety loss from events
       - (Scaled) County: +5% Hostile Raid Time
@@ -621,6 +646,11 @@ Decisions:
    - "Raise Agonisitci"
    - "Select Hindu Philosophy"
    - "Commission Icon"
+
+Interactions:
+- Added "Ask for Conversion" interaction
+   - Available with "Inculturation" Personal Tenet
+   - Similar to "Demand Conversion" interaction with vassals, but applies to neighboring rulers of Rite Culture and Unreformed Faith
 
 Laws:
 - Tweaked Non-Roman Minority Rule Laws:

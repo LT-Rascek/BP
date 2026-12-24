@@ -377,11 +377,19 @@ tenet_communal_identity = {
 			text = incompatible_tenet_ethnic_religion_trigger
 			NOT = { tenet:tenet_ethnic_religion = { is_in_list = selected_doctrines } }
 		}
+		custom_description = {
+			text = incompatible_tenet_inculturation_trigger
+			NOT = { tenet:tenet_inculturation = { is_in_list = selected_doctrines } }
+		}
 	}
 	can_pick_as_personal_tenet = {
 		custom_description = {
 			text = incompatible_tenet_ethnic_religion_trigger
 			NOT = { has_personal_tenet = tenet_ethnic_religion }
+		}
+		custom_description = {
+			text = incompatible_tenet_inculturation_trigger
+			NOT = { has_personal_tenet = tenet_inculturation }
 		}
 	}
 
