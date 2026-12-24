@@ -1,0 +1,610 @@
+﻿namespace = bp_religious_interaction
+#####################
+# Demand Conversion	#
+# 					#
+# 					#
+#####################
+
+#Accepts conversion
+bp_religious_interaction.2002 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = religious_interaction.2002.desc
+	sender = scope:recipient
+
+	immediate = {
+		if = {
+			limit = {
+				has_government = landless_adventurer_government
+			}
+			show_as_tooltip = { demand_conversion_interaction_effect = yes }
+		}
+		else = {
+			show_as_tooltip = { demand_conversion_vassal_ruler_interaction_effect = yes }
+		}
+		if = {
+			limit = {
+				has_title = title:e_minister_of_rites
+			}
+			change_influence = {
+				value = minor_influence_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+			add_piety = {
+				value = minor_piety_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+		}
+		notify_puppeteer_of_outcome_effect = {
+			TYPE = event_toast_effect_good
+			TITLE = religious_interaction.2002.toast_puppeteer
+		}
+	}
+	
+	option = {
+		name = religious_interaction.2002.a
+		if = {
+			limit = {
+				has_government = landless_adventurer_government
+				scope:recipient.highest_held_title_tier >= tier_barony
+			}
+			faith = {
+				change_fervor = {
+					value = {
+						add = trivial_fervor_value
+						multiply = scope:recipient.highest_held_title_tier
+					}
+					desc = imperial_capital_sacked_fervor_gain
+				}
+			}
+			add_prestige = {
+				value = 200
+				multiply = scope:recipient.highest_held_title_tier
+				if = {
+					limit = {
+						scope:recipient.highest_held_title_tier >= tier_kingdom
+					}
+					multiply = 2
+				}
+			}
+		}
+	}
+}
+
+
+#Refuses conversion
+bp_religious_interaction.2003 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = {
+		desc = religious_interaction.2003.desc
+		triggered_desc = {
+			trigger = { exists = scope:hooking_out_of_conversion }
+			desc = religious_interaction.2003.hooking_out
+		}
+	}
+	sender = {
+		character = scope:recipient
+		animation = dismissal
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_government = landless_adventurer_government
+			}
+			scope:recipient = {
+				#Negative opinions
+				add_opinion = {
+					modifier = unwanted_religious_conversion_opinion
+					target = scope:puppet_or_actor
+				}
+				if = {
+					limit = {
+						top_liege != this
+						liege ?= {
+							faith != scope:puppet_or_actor.faith
+						}
+					}
+					liege = {
+						add_opinion = {
+							modifier = religious_rebel_opinion
+							target = scope:puppet_or_actor
+						}
+					}
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				if = {
+					limit = {
+						exists = scope:recipient.capital_county
+						scope:recipient.capital_county.faith = scope:recipient.faith
+					}
+					save_scope_value_as = {
+						name = convert_capital
+						value = yes
+					}
+				}
+			}
+			scope:recipient = {
+				add_opinion = {
+					modifier = compelled_me_to_convert_opinion
+					target = root
+					opinion = -10
+				}
+			}
+			if = {
+				limit = {
+					refusing_conversion_is_crime_trigger = {
+						CHARACTER = scope:recipient
+					}
+					scope:recipient = {
+						has_strong_usable_hook = root
+					}
+				}
+				save_scope_value_as = {
+					name = hooking_out_of_conversion
+					value = yes
+				}
+			}
+		}
+		# If appropriate, give 'em piety.
+		scope:recipient = { give_piety_for_clinging_to_state_faith_effect = yes }
+		notify_puppeteer_of_outcome_effect = {
+			TYPE = event_toast_effect_bad
+			TITLE = religious_interaction.2003.toast_puppeteer
+		}
+	}
+	
+	#It's not illegal
+	option = {
+		name = religious_interaction.2003.a
+		trigger = {
+			NOT = { exists = scope:hooking_out_of_conversion }
+			NOT = {
+				refusing_conversion_is_crime_trigger = {
+					CHARACTER = scope:recipient
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_landless_adventurer = no
+			}
+			hidden_effect = {
+				add_opinion = {
+					target = scope:recipient
+					modifier = resisted_conversion_opinion
+					years = 15
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_vengefulness = 1
+				ai_zeal = -0.5
+			}
+		}
+	}
+
+	#Use a Hook to force it through
+	option = {
+		name = religious_interaction.2003.d
+		trigger = {
+			NOT = { exists = scope:hooking_out_of_conversion }
+			NOT = { has_government = landless_adventurer_government }
+			has_usable_hook = scope:recipient
+		}
+		use_hook = scope:recipient
+
+		demand_conversion_interaction_effect = yes
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+#They ask for Gold
+bp_religious_interaction.2011 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = religious_interaction.2011.desc
+	sender = scope:recipient
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:recipient.capital_county
+					scope:recipient.capital_county.faith = scope:recipient.faith
+				}
+				save_scope_value_as = {
+					name = convert_capital
+					value = yes
+				}
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				modifier = compelled_me_to_convert_opinion
+				target = root
+				opinion = -10
+			}
+		}
+		notify_puppeteer_of_outcome_effect = {
+			TYPE = event_toast_effect_bad
+			TITLE = religious_interaction.2011.toast_puppeteer
+		}
+	}
+
+	#Accept
+	option = {
+		name = religious_interaction.2011.a
+
+		pay_treasury_or_gold = {
+			target = scope:recipient
+			value = demand_conversion_bribe_size
+		}
+		
+		demand_conversion_interaction_effect = yes
+
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+
+		if = {
+			limit = {
+				has_title = title:e_minister_of_rites
+			}
+			change_influence = {
+				value = minor_influence_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+			add_piety = {
+				value = minor_piety_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_greed = -1
+				ai_zeal = 0.5
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = greedy
+					short_term_gold <= major_gold_value
+					short_term_treasury <= major_treasury_value
+					has_variable = conqueror
+					ai_should_focus_on_building_in_their_capital = yes
+				}
+			}
+		}
+	}
+
+	#Refuse
+	option = {
+		name = religious_interaction.2011.b
+		if = {
+			# show player opinion change if it gives imprisonment reason
+			limit = {
+				refusing_conversion_is_crime_trigger = {
+					CHARACTER = scope:recipient
+				}
+			}
+			if = {
+				limit = {
+					has_title = title:e_minister_of_rites
+					top_liege.faith != scope:recipient.faith
+				}
+				top_liege = {
+					add_opinion = {
+						target = scope:recipient
+						modifier = illegal_resisted_conversion_opinion
+						years = 15
+					}
+				}
+			}
+			add_opinion = {
+				target = scope:recipient
+				modifier = illegal_resisted_conversion_opinion
+				years = 15
+			}
+		}
+		else = {
+			hidden_effect = {
+				add_opinion = {
+					target = scope:recipient
+					modifier = resisted_conversion_opinion
+					years = 15
+				}
+			}
+		}
+		scope:recipient = { give_piety_for_clinging_to_state_faith_effect = yes }
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 100
+				OR = {
+					treasury < demand_conversion_bribe_size
+					gold < demand_conversion_bribe_size
+				}
+			}
+		}
+	}
+
+	#Use a Hook to force it through
+	option = {
+		name = religious_interaction.2011.c
+		trigger = {
+			has_usable_hook = scope:recipient
+		}
+		use_hook = scope:recipient
+		
+		demand_conversion_interaction_effect = yes
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+#They ask for a Favor
+bp_religious_interaction.2012 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = religious_interaction.2012.desc
+	sender = scope:recipient
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:recipient.capital_county
+					scope:recipient.capital_county.faith = scope:recipient.faith
+				}
+				save_scope_value_as = {
+					name = convert_capital
+					value = yes
+				}
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				modifier = compelled_me_to_convert_opinion
+				target = root
+				opinion = -10
+			}
+		}
+		notify_puppeteer_of_outcome_effect = {
+			TYPE = event_toast_effect_bad
+			TITLE = religious_interaction.2012.toast_puppeteer
+		}
+	}
+
+	#Accept
+	option = {
+		name = religious_interaction.2012.a
+		scope:recipient = {
+			if = { # Check that they don't already have a hook on root
+				limit = {
+					NOT = {
+						has_hook_of_type = {
+							target = root
+							type = favor_hook
+						}
+					}
+				}
+				add_hook = {
+					target = root
+					type = favor_hook
+				}
+			}
+		}
+		demand_conversion_interaction_effect = yes
+
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+
+		if = {
+			limit = {
+				has_title = title:e_minister_of_rites
+			}
+			change_influence = {
+				value = minor_influence_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+			add_piety = {
+				value = minor_piety_gain
+				multiply = scope:recipient.primary_title.tier
+			}
+		}
+
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	#Refuse
+	option = {
+		name = religious_interaction.2012.b
+		if = {
+			# show player opinion change if it gives imprisonment reason
+			limit = {
+				refusing_conversion_is_crime_trigger = {
+					CHARACTER = scope:recipient
+				}
+			}
+			if = {
+				limit = {
+					has_title = title:e_minister_of_rites
+					top_liege.faith != scope:recipient.faith
+				}
+				top_liege = {
+					add_opinion = {
+						target = scope:recipient
+						modifier = illegal_resisted_conversion_opinion
+						years = 15
+					}
+				}
+			}
+			add_opinion = {
+				target = scope:recipient
+				modifier = illegal_resisted_conversion_opinion
+				years = 15
+			}
+		}
+		else = {
+			hidden_effect = {
+				add_opinion = {
+					target = scope:recipient
+					modifier = resisted_conversion_opinion
+					years = 15
+				}
+			}
+		}
+		scope:recipient = { give_piety_for_clinging_to_state_faith_effect = yes }
+
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	#Use a Hook to force it through
+	option = {
+		name = religious_interaction.2012.c
+		trigger = {
+			has_usable_hook = scope:recipient
+		}
+		use_hook = scope:recipient
+		demand_conversion_interaction_effect = yes
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+# They ask to study faith, you decide how to proceed. 
+bp_religious_interaction.2015 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = religious_interaction.2015.desc
+	#scope:recipient is the vassal who refused the demand_conversion_vassal_ruler_interaction
+	sender = scope:recipient
+	
+	immediate = {
+		# Standard opinion penalty for demanding conversion
+		scope:recipient = {
+			add_opinion = {
+				modifier = demanded_my_conversion_opinion
+				target = root
+				opinion = -10
+			}
+		}
+		notify_puppeteer_of_outcome_effect = {
+			TYPE = event_toast_effect_bad
+			TITLE = religious_interaction.2015.toast_puppeteer
+		}
+	}
+	
+	# Accept - let them study first
+	option = {
+		name = religious_interaction.2015.a
+		scope:recipient = {
+			start_scheme = {
+				type = study_faith
+				target_character = scope:puppet_or_actor
+			}
+			set_variable = {
+				name = pending_conversion_to_liege
+				value = scope:puppet_or_actor
+				years = 10
+			}
+			# Notify recipient that actor agreed
+			trigger_event = {
+				id = bp_religious_interaction.2016
+				days = 1
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_zeal = 0.5
+				ai_boldness = -0.5
+			}
+		}
+	}
+	
+	# Refuse - demand immediate conversion or nothing
+	option = {
+		name = religious_interaction.2015.b
+		# This counts as a full refusal from actor's perspective
+		# Recipient keeps their faith, actor gets opinion penalty
+		add_opinion = {
+			target = scope:recipient
+			modifier = resisted_conversion_opinion
+			years = 15
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_zeal = 1
+				ai_boldness = -1
+			}
+		}
+	}
+	
+	# Use hook to force immediate conversion
+	option = {
+		name = religious_interaction.2015.c
+		trigger = {
+			has_usable_hook = scope:recipient
+		}
+		use_hook = scope:recipient
+		demand_conversion_interaction_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# Notify recipient the actor (person wishing to study faith) that the recipient (person who originally demanded they convert) has agreed to let them study faith scheme
+bp_religious_interaction.2016 = {
+	type = letter_event
+	opening = {
+		desc = religious_interaction.1.opening
+	}
+	desc = religious_interaction.2016.desc
+	sender = scope:actor
+	
+	option = {
+		name = religious_interaction.2016.a
+		custom_tooltip = religious_interaction.2016.a.tt
+	}
+}

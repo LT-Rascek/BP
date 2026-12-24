@@ -1,0 +1,227 @@
+﻿# Default conversion effect; allows the recipient to demure whether to keep a secret faith or not
+ask_conversion_interaction_effect = {
+	if = {
+		limit = { NOT = { exists = scope:puppet_or_actor } }
+		scope:actor = { save_scope_as = puppet_or_actor }
+	}
+	scope:recipient.faith = {
+		save_scope_as = old_faith
+	}
+	if = { # Confession penalty
+		limit = {
+			scope:puppet_or_actor = { var:pam_confession_penalty_var ?= scope:recipient }
+		}
+		scope:puppet_or_actor = {
+			send_interface_toast = {
+				title = pam_decision_events.0001.a.conversion.toast
+				left_icon = scope:puppet_or_actor
+				right_icon = scope:recipient
+				remove_variable = pam_confession_penalty_var
+				remove_character_modifier = pam_confession_penalty_modifier
+			}
+		}
+		if = {
+			limit = {
+				scope:is_puppet_action ?= yes
+				scope:actor != scope:recipient
+			}
+			scope:actor = {
+				send_interface_toast = {
+					title = pam_decision_events.0001.a.conversion.toast_puppeteer
+					left_icon = scope:puppet_or_actor
+					right_icon = scope:recipient
+				}
+			}
+		}
+	}
+	# Reward conversion
+	scope:puppet_or_actor = { mandala_converter_piety_effect = yes }
+
+	# Grab additional converters, and present them in the tooltip.
+	grab_spouses_and_family_to_convert_effect = yes
+	show_as_tooltip = {
+		convert_family_to_faith_asking_fellow_ruler_effect = yes
+	}
+	every_in_list = {
+		list = spouses_and_family_to_convert
+		# Don't say that people can convert when you know they can't
+		if = {
+			limit = {
+				faith = scope:recipient.faith
+				NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = scope:puppet_or_actor } }
+				NOT = { exists = secret_faith }
+			}
+			custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+		}
+	}
+
+	# Fire event that handles actual conversion.
+	scope:recipient = {
+		trigger_event = false_conversion.1010
+	}
+}
+
+# Switch a character to the specified faith and keep their old faith as a secret (or not)
+# Assumes that spouses and family to convert have already been grabbed
+convert_family_to_faith_asking_fellow_ruler_effect = {
+	if = {
+		limit = { NOT = { exists = scope:puppet_or_actor } }
+		scope:actor = { save_scope_as = puppet_or_actor }
+	}
+	if = {
+		limit = { NOT = { exists = scope:old_faith } }
+		scope:recipient.faith = { save_scope_as = old_faith }
+	}
+	every_in_list = {
+		list = spouses_and_family_to_convert
+		if = {
+			limit = {
+				exists = scope:conversion_rite
+			}
+			convert_to_rite_with_consequences_ask_convert_effect = { RITE = scope:conversion_rite }
+		}
+		else = {
+			convert_to_rite_with_consequences_ask_convert_effect = { RITE = scope:puppet_or_actor.rite }
+		}
+	}
+
+	scope:recipient = {
+		bastard_to_wild_oat_conversion_interaction_effect = yes
+	}
+
+	# Struggle Catalysts.
+	if = {
+		limit = {
+			scope:recipient = { is_important_or_vip_struggle_character = yes }
+			scope:puppet_or_actor = {
+				any_character_struggle = {
+					involvement = involved
+					activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+						CATALYST = catalyst_demanding_important_conversion
+						CHAR = scope:recipient
+					}
+				}
+			}
+		}
+		scope:puppet_or_actor = {
+			every_character_struggle = {
+				involvement = involved
+				limit = {
+					activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+						CATALYST = catalyst_demanding_important_conversion
+						CHAR = scope:recipient
+					}
+				}
+				activate_struggle_catalyst = {
+					catalyst = catalyst_demanding_important_conversion
+					character = scope:puppet_or_actor
+				}
+			}
+		}
+	}
+}
+
+convert_to_rite_with_consequences_ask_convert_effect = {
+	clean_convert_modifier_effect = yes
+	if = {
+		limit = {
+			government_has_flag = government_is_mandala
+			$RITE$ = { rite_has_doctrine = doctrine_monotheist }
+		}
+		custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
+	}
+	if = {
+		limit = {
+			knows_rite_level = {
+				target = $RITE$
+				value < 0.25
+			}
+			NOT = { exists = scope:convert_at_war } # be a bit kinder to forced converts
+		}
+		set_piety_level = { value = 0 }
+		add_stress = massive_stress_gain
+		add_piety = {
+			value = piety
+			multiply = -1
+		}
+	}
+	else_if = {
+		limit = {
+			knows_rite_level = {
+				target = $RITE$
+				value < 0.50
+			}
+			NOT = { exists = scope:convert_at_war } # be a bit kinder to forced converts
+		}
+		add_piety_level = -4
+		add_stress = major_stress_gain
+		add_piety = {
+			value = piety
+			multiply = -0.75
+		}
+	}
+	else_if = {
+		limit = {
+			knows_rite_level = {
+				target = $RITE$
+				value < 0.75
+			}
+			NOT = { exists = scope:convert_at_war } # be a bit kinder to forced converts
+		}
+		add_piety_level = -3
+		add_stress = medium_stress_gain
+		add_piety = {
+			value = piety
+			multiply = -0.50
+		}
+	}
+	else_if = {
+		limit = {
+			knows_rite_level = {
+				target = $RITE$
+				value < 1.00
+			}
+			NOT = { exists = scope:convert_at_war } # be a bit kinder to forced converts
+		}
+		add_piety_level = -2
+		add_stress = medium_stress_gain
+		add_piety = {
+			value = piety
+			multiply = -0.25
+		}
+	}
+	else = {
+		add_piety_level = -1
+		add_stress = minor_stress_gain
+		add_piety = {
+			value = piety
+			multiply = -0.10
+		}
+	}
+
+	# Not set_character_rite_with_conversion: avoids cascade, and this may be a forced conversion
+	set_character_rite = $RITE$
+	add_character_flag = {
+		flag = recent_convert
+		years = 5
+	}
+	#PAM - If a recent_convert in an archdiocese has a baptistery
+	if = {
+		limit = {
+			has_character_flag = recent_convert
+		#Does the archbishopric they reside in have a baptistery? 
+			liege.capital_county.clerical_region_title.holder ?= { 
+				domicile ?= {
+					has_domicile_parameter = estate_baptistery
+				}
+				rite = root.rite
+			}
+			#Does their liege have a baptistery? 
+			liege.domicile ?= { has_domicile_parameter = estate_baptistery }
+		}
+		add_character_modifier = {
+			modifier = pam_recently_baptized_at_domicile_modifier 
+			years = 5
+		}
+	}
+}

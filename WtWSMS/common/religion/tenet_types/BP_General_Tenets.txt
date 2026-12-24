@@ -100,7 +100,7 @@ tenet_ethnic_religion = {
 		}
 	}
 
-	divergence_multiplier = 5.0
+	divergence_multiplier = 3.0
 
 	character_modifier = {
 		same_rite_county_opinion_add = 10
@@ -140,7 +140,32 @@ tenet_ethnic_religion = {
 	}
 }
 tenet_inculturation = {
-	icon = tenet_unreformed_syncretism
+	icon = {
+		trigger = { this.religion = religion:buddhism_religion }
+		
+		reference = "tenet_inculturation_buddhist"
+	}
+	icon = {
+		trigger = { this.religion = religion:judaism_religion }
+		
+		reference = "tenet_inculturation_jewish"
+	}
+	icon = {
+		trigger = { this.religion = religion:christianity_religion }
+		
+		reference = "tenet_inculturation_christian"
+	}
+	icon = {
+		trigger = {
+			NOR = {
+				this.religion = religion:buddhism_religion
+				this.religion = religion:christianity_religion
+				this.religion = religion:judaism_religion
+			}
+		}
+		
+		reference = "tenet_inculturation"
+	}
 
 	name = {
 		first_valid = {
@@ -212,7 +237,7 @@ tenet_inculturation = {
 		}
 	}
 
-	divergence_multiplier = 3.0
+	divergence_multiplier = 2.0
 
 	character_modifier = {
 		monthly_piety_gain_mult = -0.1
@@ -221,15 +246,16 @@ tenet_inculturation = {
 	}
 
 	parameters = {
-		tenet_inculturation_increased_conversion_speed_rite_counties #DONE
-		tenet_inculturation_counties_may_sometimes_reconvert #DONE
-		tenet_inculturation_reduced_populist_revolt_unreformed #DONE
+		tenet_inculturation_increased_conversion_speed_rite_counties
+		tenet_inculturation_counties_may_sometimes_reconvert
+		tenet_inculturation_reduced_populist_revolt_unreformed
+		add_hor_culture_as_rite_culture_if_no_rite_cultures #Empty Loc
 	}
 
 	personal_tenet_parameters = {
-		tenet_inculturation_reduced_populist_revolt_unreformed_personal #DONE
-		tenet_inculturation_increased_conversion_speed_rite_counties_personal #DONE
-		tenet_inculturation_reduced_odds_of_county_reconversion #DONE
+		tenet_inculturation_reduced_populist_revolt_unreformed_personal
+		tenet_inculturation_increased_conversion_speed_rite_counties_personal
+		tenet_inculturation_reduced_odds_of_county_reconversion
 		tenet_inculturation_increased_conversion_acceptance_rite_culture
 		tenet_inculturation_enable_converion_attempt_fellow_rulers
 	}

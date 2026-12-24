@@ -1,0 +1,417 @@
+﻿ask_conversion_fellow_ruler_interaction = {
+	category = interaction_category_religion
+	icon = religious
+	notification_text = LIEGE_DEMAND_CONVERSION
+
+	ai_maybe = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+	can_send_despite_rejection = yes
+	ai_accept_negotiation = yes
+	popup_on_receive = yes
+
+	cooldown = { years = 10 }
+
+	ai_targets = {
+		ai_recipients = neighboring_top_overlords_connected_by_land
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	desc = {
+		desc = ask_for_conversion_interaction_desc
+		desc = line_break
+		triggered_desc = {
+			trigger = {
+				NOT = { scope:recipient = { is_imprisoned_by = scope:puppet_or_actor } }
+			}
+			desc = might_ask_for_something_in_return_warning
+		}
+	}
+
+	on_decline_summary = stop_attacker_vassal_war_decline_summary
+
+	is_available = {
+		is_available_adult = yes
+	}
+
+	is_shown = {
+		#Actor has the tenet as does the rite
+		scope:actor.rite = { rite_has_tenet = tenet_inculturation }
+		scope:actor = {
+			has_personal_tenet_flag = tenet_inculturation_enable_converion_attempt_fellow_rulers
+		}
+		#You must be culturally tied to the faith
+		scope:actor.rite = { any_rite_culture = { this = scope:actor.culture } }
+		#You are at least a duchy
+		scope:puppet_or_actor.primary_title.tier >= tier_duchy
+		#They are your rank or lower, but at least duchy
+		scope:recipient.primary_title.tier >= tier_duchy
+		scope:recipient.primary_title.tier <= scope:puppet_or_actor.primary_title.tier
+		#Faiths mismatch
+		scope:puppet_or_actor ?= { NOT = { faith = scope:recipient.faith } }
+		#Recipient status
+		scope:recipient = {
+			is_ai = yes #Humans convert the hard way
+			is_landed = yes #Don't bother with adventurers
+			#Is a ruler of some sort of independence
+			OR = {
+				is_independent_ruler = yes
+				is_tributary_of = scope:puppet_or_actor
+			}
+			#Unreformed religion
+			this.rite = { rite_has_parameter = unreformed }
+			#Tribal government
+			government_has_flag = government_is_tribal
+			NOT = { government_has_flag = government_is_high_tribal }
+		}
+	}
+
+	cooldown_against_recipient = { years = 25 }
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			NOR = {
+				has_strong_hook = scope:puppet_or_actor
+				has_trait = devoted
+				has_trait = order_member
+				is_imprisoned_by = scope:puppet_or_actor
+				is_at_war_with = scope:puppet_or_actor
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:puppet_or_actor.domicile ?= {
+					domicile_uses_culture_and_faith = yes
+				}
+				scope:recipient = {
+					is_ruler = yes
+					government_has_flag = government_is_in_steppe
+				}
+			}
+			custom_tooltip = {
+				text = nomads_must_inspire_tt
+				always = no
+			}
+		}
+		#Must be more prestigious than the other guy to bother
+		scope:actor = { this.prestige_level > scope:recipient.prestige_level }
+		#Neighbors only
+		scope:actor = { any_neighboring_realm_owner = { this = scope:recipient } }
+		#Must match heritage groups
+		custom_description = {
+			text = must_share_heritage_group_with_your_culture
+			subject = scope:actor
+			object = scope:recipient
+			scope:actor.rite = {
+				any_rite_culture = {
+					has_same_heritage_group_as_trigger = { TARGET = scope:recipient.culture }
+				}
+			}
+		}
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:puppet_or_actor
+			object = scope:recipient
+			scope:hook = yes
+			scope:puppet_or_actor = { has_strong_hook = scope:recipient }
+			NOT = { scope:recipient = { has_character_flag = ai_will_not_convert } }
+		}
+	}
+
+	on_send = {}
+
+	cost = {
+		prestige = {
+			value = 1000
+			multiply = {
+				value = 0
+				add = scope:recipient.primary_title.tier
+				subtract = 2
+			}
+		}
+	}
+
+	on_accept = {
+		scope:puppet_or_actor = {
+			trigger_event = bp_religious_interaction.2002
+		}
+		ask_conversion_interaction_effect = yes
+
+		# If character is converting to the state faith, we add influence
+		state_faith_conversion_add_piety_effect = yes
+
+		scope:puppet_or_actor = {
+			if = {
+				limit = {
+					any_character_struggle = {
+						involvement = involved
+						has_struggle_phase_parameter = piety_from_converting_involved_rulers
+						is_secondary_character_involvement_involved_trigger = {
+							CHAR = scope:recipient
+						}
+					}
+				}
+				add_piety = medium_piety_gain
+			}
+		}
+
+		conversion_tenet_acts_of_the_apostles_effect = yes
+
+		# If you have the Mendicant Preaching personal tenet we give you SP
+		conversion_tenet_mendicant_preachers_effect = yes
+	}
+
+	on_decline = {
+		scope:recipient = {
+			hidden_effect = {
+				random_list = {
+					80 = { # Conditional acceptance
+						modifier = {
+							factor = 0 # Heresiarchs never agree to convert
+							scope:recipient = {
+								has_trait = heresiarch
+							}
+						}
+						modifier = {
+							factor = 0 #Zealous will always refuse
+							scope:recipient = {
+								has_trait = zealous
+							}
+						}
+						ai_value_modifier = {
+							ai_greed = 0.5
+						}
+						random_list = {
+							10 = { #They ask for gold
+								modifier = {
+									add = 50 # More likely to ask for gold if they're poor
+									scope:recipient.short_term_gold < medium_gold_value
+								}
+								modifier = {
+									add = { # Much more likely to ask for gold involved in one of their own wars (they want to win).
+										value = 50
+										if = {
+											# Especially true if they're in debt!
+											limit = { gold < 0 }
+											add = 150
+										}
+									}
+									is_at_war = yes
+									any_character_war = {
+										is_war_leader = scope:recipient
+									}
+								}
+								scope:puppet_or_actor = {
+									trigger_event = {
+										id = bp_religious_interaction.2011
+									}
+								}
+							}
+							50 = { #They ask for a favor
+								trigger = {
+									exists = scope:recipient.capital_county
+									NOT = { has_hook = scope:puppet_or_actor }
+								}
+								# Direct feudal vassals appreciate favors more (they can improve their contract).
+								modifier = {
+									add = {
+										value = 50
+										# This goes double for your Powerful Vassals. A better contract is likely to be much more important than a short-term payout.
+										if = {
+											limit = { is_powerful_vassal_of = scope:puppet_or_actor }
+											add = 100
+										}
+									}
+									this.liege = scope:puppet_or_actor
+									government_has_flag = government_is_feudal
+								}
+								scope:puppet_or_actor = {
+									trigger_event = {
+										id = bp_religious_interaction.2012
+									}
+								}
+							}
+							40 = { # They ask to study the faith first
+								trigger = {
+									# Must not already know the faith well
+									knows_rite_level = {
+										target = scope:puppet_or_actor.rite
+										value < 0.9
+									}
+									can_start_scheme = {
+										type = study_faith
+										target_character = scope:puppet_or_actor
+									}
+								}
+								# Higher weight if they would suffer severe penalties
+								modifier = {
+									add = 300
+									knows_rite_level = {
+										target = scope:puppet_or_actor.rite
+										value < 0.7
+									}
+								}
+								# Scholarly/theologian types prefer this
+								modifier = {
+									add = 10
+									has_trait = erudite
+								}
+								modifier = {
+									add = 10
+									has_trait = theologian
+								}
+								modifier = {
+									add = 10
+									OR = {
+										has_trait = education_learning_3
+										has_trait = education_learning_4
+										has_trait = education_learning_5
+									}
+								}
+								modifier = {
+									add = 10
+									learning >= 12
+								}
+								scope:puppet_or_actor = {
+									trigger_event = {
+										id = bp_religious_interaction.2015
+									}
+								}
+							}
+						}
+
+					}
+					20 = { # Full refuse
+						modifier = {
+							add = 20
+							scope:recipient.demand_conversion_likelihood_calculation < 40
+						}
+						modifier = {
+							add = 20
+							scope:recipient.demand_conversion_likelihood_calculation < 20
+						}
+						modifier = {
+							add = 50
+							scope:recipient.demand_conversion_likelihood_calculation < 0
+						}
+						scope:puppet_or_actor = {
+							trigger_event = {
+								id = bp_religious_interaction.2003
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = demand_conversion_vassal_ruler_does_not_convert
+			show_as_tooltip = {
+				#Negative opinions
+				add_opinion = {
+					modifier = demanded_my_conversion_opinion
+					target = scope:puppet_or_actor
+					opinion = -10
+				}
+				# If appropriate, give 'em piety.
+				give_piety_for_clinging_to_state_faith_effect = yes
+			}
+		}
+
+		# If we're a clan this interaction affects unity
+		refuse_faith_conversion_add_clan_unity_effect = yes
+	}
+
+	send_options_exclusive = no
+
+	# Use hook
+	send_option = {
+		is_valid = {
+			scope:puppet_or_actor = {
+				has_usable_hook = scope:recipient
+			}
+			NOT = {
+				scope:recipient = { is_imprisoned_by = scope:puppet_or_actor }
+			}
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	should_use_extra_icon = {
+		scope:puppet_or_actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	ai_will_do = {
+		base = 50
+
+		modifier = { # Make sure the AI uses hooks for this as it's % based
+			scope:hook = yes
+			add = 1
+		}
+
+		modifier = {
+			factor = 0
+			scope:recipient.demand_conversion_likelihood_calculation < 10
+			NOT = {
+				scope:puppet_or_actor = {
+					refusing_conversion_is_crime_trigger = {
+						CHARACTER = scope:recipient
+					}
+				}
+			}
+		}
+
+		modifier = {
+			factor = 0
+			scope:recipient.demand_conversion_likelihood_calculation < 70
+			scope:puppet_or_actor = {
+				gold < demand_conversion_bribe_size
+			}
+		}
+
+		modifier = {
+			factor = 0
+			scope:recipient.demand_conversion_likelihood_calculation < 90
+			scope:puppet_or_actor = {
+				culture = {
+					has_cultural_parameter = less_likely_to_force_conversion
+				}
+			}
+		}
+
+		#EDGE CASE: Unreformed Syncretism
+		modifier = { #Unreformed Syncretism nerfs willingeness to do so.
+			factor = 0.25
+			scope:puppet_or_actor.rite = { rite_has_tenet = tenet_unreformed_syncretism }
+		}
+	}
+
+	ai_accept = {
+		base = 0
+
+		religion_demand_conversion_default_modifier = yes
+		religion_demand_conversion_christian_situation_modifier = yes
+
+		modifier = {
+			desc = SAME_CULTURE_REASON
+			add = 25
+			scope:recipient = { has_same_culture_as = scope:puppet_or_actor }
+		}
+
+		modifier = {
+			desc = might_ask_for_something_in_return_warning_line_break
+			add = 0
+		}
+	}
+}

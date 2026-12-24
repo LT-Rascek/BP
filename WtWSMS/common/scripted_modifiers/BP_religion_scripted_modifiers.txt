@@ -1,0 +1,50 @@
+﻿tenet_inculturation_rite_culture_modifier = {
+	modifier = {
+		add = 20
+		$ACTOR$ = {
+			has_personal_tenet_flag = tenet_inculturation_increased_conversion_acceptance_rite_culture
+			rite = { any_rite_culture = { this = $ACTOR$.culture } }
+		}
+		$RECIPIENT$ = {
+			is_vassal_of = $ACTOR$
+			$ACTOR$.rite = { any_rite_culture = { this = $RECIPIENT$.culture } }
+		}
+		desc = INCULTURATION_ACCEPTANCE_VASSAL_REASON
+	}
+	modifier = {
+		add = 40
+		$ACTOR$ = {
+			has_personal_tenet_flag = tenet_inculturation_increased_conversion_acceptance_rite_culture
+			rite = { any_rite_culture = { this = $ACTOR$.culture } }
+		}
+		$RECIPIENT$ = {
+			is_courtier_of = $ACTOR$
+			$ACTOR$.rite = { any_rite_culture = { this = $RECIPIENT$.culture } }
+		}
+		desc = INCULTURATION_ACCEPTANCE_VASSAL_REASON
+	}
+	modifier = {
+		add = 20
+		$ACTOR$ = {
+			has_personal_tenet_flag = tenet_inculturation_increased_conversion_acceptance_rite_culture
+			rite = { any_rite_culture = { this = $ACTOR$.culture } }
+		}
+		$RECIPIENT$ = {
+			is_close_or_extended_family_of = $ACTOR$
+			$ACTOR$.rite = { any_rite_culture = { this = $RECIPIENT$.culture } }
+		}
+		desc = INCULTURATION_ACCEPTANCE_FAMILY_REASON
+	}
+	modifier = {
+		add = 20
+		$ACTOR$ = {
+			has_personal_tenet_flag = tenet_inculturation_increased_conversion_acceptance_rite_culture
+			rite = { any_rite_culture = { this = $ACTOR$.culture } }
+		}
+		$RECIPIENT$ = {
+			is_close_family_of = $ACTOR$
+			$ACTOR$.rite = { any_rite_culture = { this = $RECIPIENT$.culture } }
+		}
+		desc = INCULTURATION_ACCEPTANCE_CLOSE_FAMILY_REASON
+	}
+}
