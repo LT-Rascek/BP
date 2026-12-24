@@ -1,0 +1,179 @@
+﻿namespace = bp_false_conversion
+
+bp_false_conversion.0002 = {
+	hidden = yes
+	scope = landed_title
+
+	trigger = {
+		NOR = {
+			has_variable = false_convert
+			has_variable = forbid_crypto_reconversion
+		}
+		scope:old_rite = { rite_has_parameter = unreformed }
+		root.rite = { rite_has_parameter = tenet_inculturation_counties_may_sometimes_reconvert }
+	}
+
+	#This case it is shorter than false conversion sanction, but more vulnerable to reconversion at low fervor
+	immediate = {
+		set_variable = {
+			name = false_convert
+			value = scope:old_rite
+			days = 10950
+		}
+		add_county_modifier = {
+			modifier = false_convert_modifier
+			years = 30
+		}
+	}
+}
+
+#0010 - 0019: Counties start converting back to the old ways at low fervor
+scripted_effect rite_counties_reconvert_effect = {
+	custom_description = {
+		text = some_counites_have_reconverted_to_the_old_ways
+		every_rite_county = {
+			limit = {
+				this.var:false_convert ?= { rite_has_parameter = unreformed }
+				has_county_modifier = false_convert_modifier
+			}
+			#Either convert _back_, or reset the clock
+			random_list = {
+				40 = {
+					set_county_rite = this.var:false_convert
+					remove_variable = false_convert
+					remove_county_modifier = false_convert_modifier
+					#Weight
+					modifier = {
+						this.holder = {
+							has_personal_tenet_flag = tenet_inculturation_reduced_odds_of_county_reconversion
+						}
+						this = this.holder.capital_county
+						add = -40
+					}
+					modifier = {
+						this.holder = {
+							has_personal_tenet_flag = tenet_inculturation_reduced_odds_of_county_reconversion
+						}
+						NOT = { this = this.holder.capital_county }
+						add = -20
+					}
+				}
+				40 = {
+					this.var:false_convert = { save_temporary_scope_as = the_old_rite }
+					remove_variable = false_convert
+					remove_county_modifier = false_convert_modifier
+					set_variable = {
+						name = false_convert
+						value = scope:the_old_rite
+						days = 10950
+					}
+					add_county_modifier = {
+						modifier = false_convert_modifier
+						years = 30
+					}
+					#Weight
+					modifier = {
+						this.holder = {
+							has_personal_tenet_flag = tenet_inculturation_reduced_odds_of_county_reconversion
+						}
+						this = this.holder.capital_county
+						add = -40
+					}
+					modifier = {
+						this.holder = {
+							has_personal_tenet_flag = tenet_inculturation_reduced_odds_of_county_reconversion
+						}
+						NOT = { this = this.holder.capital_county }
+						add = -20
+					}
+				}
+				20 = {
+					#Do Nothing
+					
+					#Weight
+					modifier = {
+						NOR = {
+							this.holder = {
+								has_personal_tenet_flag = tenet_inculturation_reduced_odds_of_county_reconversion
+							}
+							this = this.holder.capital_county
+						}
+						add = -20
+					}
+				}
+			}
+		}
+	}
+	this.faith = { change_fervor = 10 }
+}
+
+#Setup the Reconversion
+bp_false_conversion.0010 = {
+	hidden = yes
+	scope = rite
+
+	trigger = {
+		#Any Applicable county exists
+		any_rite_county = {
+			has_county_modifier = false_convert_modifier
+			this.var:false_convert ?= { rite_has_parameter = unreformed }
+		}
+	}
+
+	immediate = {
+		#Trigger event on some sort of delay
+		trigger_event = {
+			id = bp_false_conversion.0011
+			days = { 1 365 }
+		}
+	}
+}
+
+#The actual reconversion and the informational event
+bp_false_conversion.0011 = {
+	hidden = yes
+	scope = rite
+
+	trigger = {}
+
+	immediate = {
+		save_scope_as = the_rite
+		rite_counties_reconvert_effect = yes
+		#Inform players who control those counties and nearby humans of the faith
+		every_player = {
+			limit = { this.rite = scope:the_rite }
+			trigger_event = { id = bp_false_conversion.0012 delayed = yes }
+		}
+	}
+}
+
+bp_false_conversion.0012 = {
+	type = character_event
+	title = bp_false_conversion.0012.t
+	desc = bp_false_conversion.0012.desc
+	theme = learning_theology_focus
+	content_source = dlc_WtWSMS
+	
+	
+	immediate = {
+		show_as_tooltip = {
+			rite_counties_reconvert_effect = yes
+		}
+	}
+	
+	right_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	
+	option = {
+		trigger = { root.faith = scope:the_rite.faith }
+		name = bp_false_conversion.0012.oh_no
+	}
+	
+	option = {
+		trigger = { NOT = { root.faith = scope:the_rite.faith } }
+		fallback = yes
+		name = bp_false_conversion.0012.ok
+	}
+}

@@ -139,3 +139,111 @@ tenet_ethnic_religion = {
 		}
 	}
 }
+tenet_inculturation = {
+	icon = tenet_unreformed_syncretism
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_latin_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_inculturation_latin_name
+			}
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					pam_greek_as_liturgical_language_trigger = yes
+				}
+				desc = tenet_inculturation_greek_name
+			}		
+			triggered_desc = {
+				trigger = {
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					pam_greek_as_liturgical_language_trigger = no
+					pam_latin_as_liturgical_language_trigger = no
+				}
+				desc = tenet_inculturation_christian_name
+			}
+			desc = tenet_inculturation_name
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { religion = religion:christianity_religion }
+				desc = tenet_inculturation_christian_desc
+			}
+			desc = tenet_inculturation_desc
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					rite_religion_tag = christianity_religion
+					rite_religion_tag = islam_religion
+					rite_religion_tag = buddhism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else = {
+			value = faith_tenet_cost_mid
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = tenet_inculturation }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	can_pick = {
+		#TODO: Not unreformed
+		unique_syncretism_trigger = yes
+		custom_description = {
+			text = doctrine_pluralism_fundamentalist_trigger
+			NOT = { doctrine:doctrine_pluralism_fundamentalist = { is_in_list = selected_doctrines } }
+		}
+	}
+
+	divergence_multiplier = 3.0
+
+	character_modifier = {
+		monthly_piety_gain_mult = -0.1
+		same_faith_different_rite_opinion = -5
+		same_rite_opinion = 5
+	}
+
+	parameters = {
+		tenet_inculturation_increased_conversion_speed_rite_counties #DONE
+		tenet_inculturation_counties_may_sometimes_reconvert #DONE
+		tenet_inculturation_reduced_populist_revolt_unreformed #DONE
+	}
+
+	personal_tenet_parameters = {
+		tenet_inculturation_reduced_populist_revolt_unreformed_personal #DONE
+		tenet_inculturation_increased_conversion_speed_rite_counties_personal #DONE
+		tenet_inculturation_reduced_odds_of_county_reconversion
+		tenet_inculturation_increased_conversion_acceptance_rite_culture
+		tenet_inculturation_enable_converion_attempt_fellow_rulers
+	}
+
+	personal_tenet_modifier = {
+		same_faith_different_rite_opinion = -5
+	}
+
+	traits = {
+		virtues = {
+			humble = { weight = 15 scale = 1 }
+		}
+		sins = {
+			arrogant = { weight = 20 scale = 1 }
+		}
+	}
+}

@@ -173,3 +173,37 @@ conversion_despoliation_legacy_value = {
 		multiply = BP_despoilation_legacy_4_conversion_value
 	}
 }
+
+#Inculturation Values
+conversion_inculturation_conversion_bonus_value = 0.25
+conversion_inculturation_conversion_bonus = {
+	value = 0
+	if = {
+		limit = {
+			scope:councillor.liege.rite = {
+				rite_has_parameter = tenet_inculturation_increased_conversion_speed_rite_counties
+			}
+			exists = scope:county
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.rite = { rite_has_parameter = unreformed }
+		}
+		add = court_chaplain_conversion_base_total
+		multiply = conversion_inculturation_conversion_bonus_value
+	}
+}
+conversion_inculturation_conversion_bonus_personal_value = 0.25
+conversion_inculturation_conversion_bonus_personal = {
+	value = 0
+	if = {
+		limit = {
+			scope:councillor_liege = {
+				has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
+			}
+			exists = scope:county
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.rite = { rite_has_parameter = unreformed }
+		}
+		add = court_chaplain_conversion_base_total
+		multiply = conversion_inculturation_conversion_bonus_personal_value
+	}
+}

@@ -1,4 +1,5 @@
 ﻿##### Changed from Vanilla: Blocked Romance cultures from revolting against Roman Government
+##### Changed from Vanilla: Certain WtWSMS tenets reduce odds
 populist_faction = {
 	casus_belli = populist_war
 
@@ -551,6 +552,35 @@ populist_faction = {
 				has_cultural_parameter = peasant_and_populist_factions_less_common
 			}
 		}
+
+		##### Changed from Vanilla vvvvv
+		modifier = { #Inculturation
+			desc = "FACTION_REASON_INCULTURATION"
+			add = -25
+			scope:faction.faction_target.rite = {
+				rite_has_parameter = tenet_inculturation_reduced_populist_revolt_unreformed
+			}
+			scope:faction.faction_target.rite = {
+				any_rite_culture = {
+					this = root.culture
+				}
+			}
+			root.rite = { rite_has_parameter = unreformed }
+		}
+		modifier = { #Inculturation (Personal)
+			desc = "FACTION_REASON_INCULTURATION"
+			add = -25
+			scope:faction.faction_target = {
+				has_personal_tenet_flag = tenet_inculturation_reduced_populist_revolt_unreformed_personal
+			}
+			scope:faction.faction_target.rite = {
+				any_rite_culture = {
+					this = root.culture
+				}
+			}
+			root.rite = { rite_has_parameter = unreformed }
+		}
+		##### Changed from Vanilla ^^^^^
 
 		# Defiant Ambushers
 		modifier = {

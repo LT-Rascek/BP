@@ -275,6 +275,37 @@ court_chaplain_conversion_contextual_bonuses = {
 			desc = COURT_CHAPLAIN_CONVERSION_EASIER_TO_CONVERT_FAITH_IN_MOUNTAINS_BONUS_MODIFIER
 		}
 	}
+	##### Changed from Vanilla vvvvv
+	if = {
+		limit = {
+			scope:councillor_liege.rite = {
+				rite_has_parameter = tenet_inculturation_increased_conversion_speed_rite_counties
+			}
+			exists = scope:county
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.rite = { rite_has_parameter = unreformed }
+		}
+		add = {
+			value = scope:councillor.conversion_inculturation_conversion_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor_liege = {
+				has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
+			}
+			exists = scope:county
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.rite = { rite_has_parameter = unreformed }
+		}
+		add = {
+			value = scope:councillor.conversion_inculturation_conversion_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
+		}
+	}
+	##### Changed from Vanilla ^^^^^
+	
 	## Maluses
 	### Chthonic Redoubts
 	if = {
@@ -335,7 +366,7 @@ court_chaplain_conversion_contextual_bonuses = {
 	### Rigorism
 	if = {
 		limit = {
-			scope:councillor.liege.rite = { rite_has_parameter = tenet_rigorism_conversion_speed }
+			scope:councillor_liege.rite = { rite_has_parameter = tenet_rigorism_conversion_speed }
 			exists = scope:county
 			NOT = { scope:county.rite = { rite_has_parameter = tenet_rigorism_conversion_speed } }
 		}

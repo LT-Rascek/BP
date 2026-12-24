@@ -1,0 +1,45 @@
+﻿# County changes rite. Not called when county converts to different faith
+# Root is the county title
+# scope:old_rite is the rite it used to have
+on_county_rite_change = {
+	events = {
+		bp_false_conversion.0002
+	}
+}
+
+
+yearly_global_pulse = {
+	on_actions = { bp_check_low_fervor_reconversions }
+}
+
+bp_check_low_fervor_reconversions = {
+	effect = {
+		every_religion_global = {
+			limit = {
+				any_county = {
+					is_landless_type_title = no
+					this.religion = prev
+				}
+			}
+			every_faith = {
+				limit = {
+					fervor <= 40
+					any_faith_rite = {
+						rite_has_parameter = tenet_inculturation_counties_may_sometimes_reconvert
+					}
+					any_county = {
+						is_landless_type_title = no
+						this.religion = prev
+					}
+				}
+				every_faith_rite = {
+					limit = {
+						rite_has_parameter = tenet_inculturation_counties_may_sometimes_reconvert
+					}
+					chance_of_no_event = pam_heresy_pulse_no_event_value
+					1 = bp_false_conversion.0010
+				}
+			}
+		}
+	}
+}
