@@ -278,29 +278,20 @@ court_chaplain_conversion_contextual_bonuses = {
 	##### Changed from Vanilla vvvvv
 	if = {
 		limit = {
-			scope:councillor_liege.rite = {
-				rite_has_parameter = tenet_inculturation_increased_conversion_speed_rite_counties
+			OR = {
+				scope:councillor_liege = {
+					has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
+				}
+				scope:councillor = {
+					has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
+				}
 			}
 			exists = scope:county
 			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
 			scope:county.rite = { rite_has_parameter = unreformed }
 		}
 		add = {
-			value = scope:councillor.conversion_inculturation_conversion_bonus
-			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_BONUS_GENERAL
-		}
-	}
-	if = {
-		limit = {
-			scope:councillor_liege = {
-				has_personal_tenet_flag = tenet_inculturation_increased_conversion_speed_rite_counties_personal
-			}
-			exists = scope:county
-			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
-			scope:county.rite = { rite_has_parameter = unreformed }
-		}
-		add = {
-			value = scope:councillor.conversion_inculturation_conversion_bonus
+			value = scope:councillor.conversion_inculturation_conversion_bonus_personal
 			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_BONUS_PERSONAL
 		}
 	}
@@ -454,6 +445,20 @@ court_chaplain_conversion_contextual_bonuses = {
 		add = {
 			value = scope:councillor.conversion_communal_identity_other_culture_resistance
 			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_RESISTANCE
+		}
+	}
+	if = {
+		limit = {
+			scope:councillor_liege.rite = {
+				rite_has_parameter = tenet_inculturation_decreased_conversion_speed_rite_counties
+			}
+			exists = scope:county
+			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.rite = { rite_has_parameter = unreformed }
+		}
+		subtract = {
+			value = scope:councillor.conversion_inculturation_conversion_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_INCULTURATION_MALUS_GENERAL
 		}
 	}
 	##### Changed from Vanilla ^^^^^
