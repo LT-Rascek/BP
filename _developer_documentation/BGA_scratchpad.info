@@ -1,21 +1,47 @@
 ﻿=======================
 Testing:
 -----------------------
-- Nestorianism not being a legalize faith?
-- Tweak conversion so Maronites et al don't get smooshed so readily
+- Duplicate Celtic Pagan Rite
 
-- Rite culture game concept
-- Whenever communal identity gets picked, if rite has no rite cultures, the HOR culture gets added
+[02:22:40][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: vassal_contract_set_obligation_level effect [ character has no such contract ]
+  Script location: file: common/casus_belli_types/BP_event_war.txt line: 209 (odoacer_takeover_war:on_victory)
+
+- Cleanup Tenet localization files (merge in Christian Tenets and the like)
+
+Rite Cultures:
+- Culture head of Migratory Cultures should attach Rite Culture when converting
+- Change the religious traditions event instead to new decision?
+- Romanization decision effect should inherit rite cultures
+
+Conversion Behavior:
+- No State Faith Malus for Basilicus trying to convert things?
+- Set a 25-year maximum for promote/convert tasks
+- Tweak conversion so Maronites et al don't get smooshed so readily
+- Update Roman Council tasks with new communal identity weights
+- Not next to County Conversion resistance except in your capital (making slightly different from culture)
+- Ecstatic Prophecy conversion resistance value is inverted (and the localization is borked)
+
+New Faiths:
+- Romano-British Church
+- Ethnic Religion Rabbinism variant for the Holy Land Jews
+
+Rite Fixes:
+- Gallicans no longer need to be Pluralist
+- Nestorianism not being a legalized faith?
+- Clerical Marriage Fixes to Christian Rites
+
+- Saint Patrick, Ajax, and Servinus of Noricum should be a Herald
+- Remove Polygamous Tradtion from Irish Culture
+- Pluralist Monotheist Loc cleanup
+- Automutilization Decision reference need in locs for tenet doctrine params
+
 - Communal Identity Bind Culture Decision
 	- Must be Head of Culture
 	- Must be prestigious and pious
 	- Most of the culture follows the rite
 
-- Monotheism and Unreformed Syncretism interactions
-
-- No State Faith Malus for Basilicus trying to convert things?
-- Set a 25-year maximum for promote/convert tasks
-- Update Roman Council tasks with new communal identity weights
+-----------------------
 
 General Review:
 - Odoacer (just him) is _slow_ in the religion view, but only for certain faiths
@@ -32,6 +58,9 @@ Bugs:
 - Invalid main rite '%s' for faith '%s'
 	- This is related to Nestorianism, but God only knows why this is firing.
 - White peace rewards attackers' allies
+
+Decisions/Cycles:
+- Conversion cycle leading up to Inculturated Rite formation
 
 CBs:
 - Add in Sub-Roman Transition check for claim wars???
