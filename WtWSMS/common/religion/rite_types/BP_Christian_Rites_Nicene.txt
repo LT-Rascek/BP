@@ -55,7 +55,6 @@ gallican_rite = {
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
-		doctrine_pluralism_pluralistic
 		doctrine_christian_liturgical_rite_gallican_rite
 	}
 }
@@ -83,9 +82,6 @@ mozarabic_church = {
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
-		doctrine_homosexuality_accepted
-		doctrine_deviancy_shunned # More used to Andalusian-Muwalladi norms than some Catholic ones.
-		doctrine_clerical_function_alms_and_pacification
 		doctrine_christian_liturgical_rite_moazarbic_rite
 	}
 }
@@ -121,7 +117,6 @@ insular_celtic = {
 		doctrine_kinslaying_any_dynasty_member_crime #A dramatic crime under medieval Irish law.
 		doctrine_clerical_function_alms_and_pacification
 		doctrine_clerical_succession_spiritual_fixed_appointment
-		doctrine_clerical_marriage_allowed
 		doctrine_funeral_bewailment # Keening
 		doctrine_monasticism_encouraged
 		doctrine_christian_liturgical_rite_celtic_rite
@@ -233,7 +228,6 @@ ambrosian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tr
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
-		doctrine_clerical_marriage_allowed
 		doctrine_christian_liturgical_rite_gallican_rite
 	}
 	
@@ -260,7 +254,6 @@ aquileian_rite = { # The rite of the Archdiocese of Milan, in the Augustinian tr
 
 	doctrines = {
 		special_doctrine_is_western_christian_faith
-		doctrine_clerical_marriage_allowed
 		doctrine_christian_liturgical_rite_gallican_rite
 	}
 	
@@ -282,7 +275,7 @@ african_rite = {
 	}
 
 	tenets = {
-		tenet_unrelenting_faith
+		tenet_legalism
 		tenet_communal_identity
 	}
 
@@ -400,6 +393,33 @@ byzantine_rite = {
 	}
 	
 	cultures = { greek pontic helleno_thracian helleno_libyan helleno_coptic }
+}
+british_rite = { #Romano-British Church; _might_ have survived the Anglo-Saxons but got absorbed into the Anglo-Saxon Church
+	name = british_rite
+	desc = british_rite_desc
+	faith = christian_faith
+
+	color = romano_british
+	icon = mfi_celtic_cross
+
+	tenets = {
+		tenet_adaptive #Possibly accommodating (See Pelagianism)
+		tenet_mendicant_preachers #Was likely the original church that proselytized to Hibernia
+	}
+	tenet_selection_pair = {
+		requires_dlc_flag = by_god_alone
+		tenet = tenet_original_sin
+		fallback_tenet = tenet_vows_of_poverty #Likely very poor Church
+	}
+
+	cultures = { romano_british }
+
+	doctrines = {
+		special_doctrine_is_western_christian_faith
+		doctrine_pluralism_pluralistic #Likely had to coexist heavily with Pagans
+		doctrine_clerical_function_alms_and_pacification
+		doctrine_christian_liturgical_rite_gallican_rite
+	}
 }
 #Future Rites
 beneventan_rite = { # The Lombard rite of southern Italy, suppressed in favor of the Roman rite from 1058 onwards
