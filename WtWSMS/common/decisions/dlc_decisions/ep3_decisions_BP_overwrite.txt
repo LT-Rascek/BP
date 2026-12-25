@@ -711,6 +711,17 @@ adopt_state_faith = {
 			}
 			factor = 0
 		}
+		##### Changed from Vanilla vvvvv
+		modifier = { #Don't convert if the state rite does not have our culture but we're in the same faith
+			NOT = {
+				root.top_liege.primary_title.state_rite = {
+					any_rite_culture = { this = root.culture }
+				}
+			}
+			root.faith = root.top_liege.primary_title.state_rite.faith
+			factor = 0
+		}
+		##### Changed from Vanilla ^^^^^
 	}
 }
 

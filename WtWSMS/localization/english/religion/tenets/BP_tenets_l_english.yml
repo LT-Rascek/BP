@@ -113,8 +113,8 @@
  doctrine_parameter_marriage_acceptance_bonus: "$culture_parameter_marriage_acceptance_bonus$"
  doctrine_parameter_monks_are_called_philosophers: ""
  doctrine_parameter_possessed_gain_personal_tenet_slot_add: "[GetTrait('possessed_1').GetName( GetNullCharacter )] [personal_tenets|E]: #P +1#!"
- doctrine_parameter_raise_circumcellions_decision: "Enables #V $raise_circumcellions_decision$#! [decision|E] (with [GetTenetType('tenet_redeeming_struggle').GetBaseName] as a [rite|E] [tenet|E]"
- doctrine_parameter_reaffirm_faith_decision: "Enables the #V $reaffirm_faith_decision$#! [decision|E]"
+ doctrine_parameter_raise_circumcellions_decision: "Enables [GetDecisionWithKey('raise_circumcellions_decision').GetName] [decision|E] (with [GetTenetType('tenet_redeeming_struggle').GetBaseName] as a [rite|E] [tenet|E]"
+ doctrine_parameter_reaffirm_faith_decision: "Enables the [GetDecisionWithKey('reaffirm_faith_decision').GetName] [decision|E]"
  doctrine_parameter_same_rite_agent_acceptance_very_strong: "Adherents are #EMP much#! more willing to become Agents in the [schemes|E] of other characters"
  doctrine_parameter_show_automutiliation_decision: "" #Hidden Param
  doctrine_parameter_tenet_alexandrian_catechism_conversion_resistance: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_alexandrian_school_resistance_value')|0%]#!"
@@ -138,10 +138,10 @@
  doctrine_parameter_tenet_redeeming_struggle_resistance: "Conversion Resistance: #P +[EmptyScope.ScriptValue('tenet_redeeming_struggle_resistance_value')|0%]#!
  doctrine_parameter_tenet_rigorism_conversion_speed: "Conversion Speed: #N -[EmptyScope.ScriptValue('conversion_rigorism_conversion_speed_value')]%#!\n\t\t$EFFECT_LIST_BULLET$#italic Applies only to [faiths|E] without #V $tenet_rigorism_name$#!#!"
  doctrine_parameter_unlock_prophet_perk_effect: "Unlocks all tenets and doctrines for creating new rites"
- doctrine_parameter_unlocks_automutiliation_decision: "Unlocks the #V $automutiliation_decision$#! [decision|E], if not [GetTrait('cynical').GetName( GetNullCharacter )]"
+ doctrine_parameter_unlocks_automutiliation_decision: "Unlocks the [GetDecisionWithKey('automutiliation_decision').GetName] [decision|E], if not [GetTrait('cynical').GetName( GetNullCharacter )]"
  doctrine_parameter_unlocks_epic_commission_for_independent_rulers: "$struggle_parameter_unlocks_epic_commission_for_independent_rulers$"
  doctrine_parameter_unlocks_prisoner_castration_if_callous_sadistic_arbitrary: "Unlocks the option to castrate prisoners, if you are [GetTrait('callous').GetName( GetNullCharacter )], [GetTrait('sadistic').GetName( GetNullCharacter )], or [GetTrait('arbitrary').GetName( GetNullCharacter )]"
- doctrine_parameter_zealous_character_automutilation: "[GetTrait('zealous').GetName( GetNullCharacter )] characters can use the #V $automutiliation_decision$#! [decision|E]"
+ doctrine_parameter_zealous_character_automutilation: "[GetTrait('zealous').GetName( GetNullCharacter )] characters can use the [GetDecisionWithKey('automutiliation_decision').GetName] [decision|E]"
  doctrine_parameter_zealous_trait_more_common: "$culture_parameter_zealous_trait_more_common$"
  #Notifications
  tenet_credobaptism_toast: "From your [GetTenetType('tenet_credobaptism').GetName( GetPlayer.GetRite )]: you have been born again!"

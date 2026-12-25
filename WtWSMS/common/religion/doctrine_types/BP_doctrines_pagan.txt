@@ -21,11 +21,11 @@ special_doctrine_is_hellenic_faith = {
 	name = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { this.main_rite ?= { rite_has_parameter = liturgical_language_latin } }
+				trigger = { this ?= { has_doctrine_parameter = liturgical_language_latin } }
 				desc = special_doctrine_is_hellenic_faith_name_roman
 			}
 			triggered_desc = {
-				trigger = { this.main_rite ?= { rite_has_parameter = liturgical_language_greek } }
+				trigger = { this ?= { has_doctrine_parameter = liturgical_language_greek } }
 				desc = special_doctrine_is_hellenic_faith_name_hellenic
 			}
 			desc = special_doctrine_is_hellenic_faith_name
@@ -35,11 +35,11 @@ special_doctrine_is_hellenic_faith = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { this.main_rite ?= { rite_has_parameter = liturgical_language_latin } }
+				trigger = { this ?= { has_doctrine_parameter = liturgical_language_latin } }
 				desc = special_doctrine_is_hellenic_faith_desc_roman
 			}
 			triggered_desc = {
-				trigger = { this.main_rite ?= { rite_has_parameter = liturgical_language_greek } }
+				trigger = { this ?= { has_doctrine_parameter = liturgical_language_greek } }
 				desc = special_doctrine_is_hellenic_faith_desc_hellenic
 			}
 			desc = special_doctrine_is_hellenic_faith_desc

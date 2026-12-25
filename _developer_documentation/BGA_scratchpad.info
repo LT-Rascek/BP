@@ -12,6 +12,7 @@ Testing:
 
 Rite Cultures:
 - Culture head of Migratory Cultures should attach Rite Culture when converting
+	- Review the marital traditions event in light of rite culture mechanics
 - Change the religious traditions event instead to new decision?
 - Romanization decision effect should inherit rite cultures
 
@@ -24,14 +25,8 @@ Conversion Behavior:
 - Ecstatic Prophecy conversion resistance value is inverted (and the localization is borked)
 
 Rite Fixes:
-
-- Boost fervor gain a bit with new doctrine
-- 2000th anniversary of the Gothic Kingdom needs independence check
-- Adopt State Rite decision should not be valid for same faith characters
-- Saint Patrick, Ajax, and Servinus of Noricum should be a Herald
-- Remove Polygamous Tradition from Irish Culture
-- Pluralist Monotheist Loc cleanup
-- Automutilization Decision reference need in locs for tenet doctrine params
+- Boost fervor gain a bit with the blank new doctrine, or just mute it a bit from heretical rites
+- Pluralist Monotheist Loc cleanup [DONE?]
 
 -----------------------
 
@@ -48,7 +43,7 @@ To Test:
 Bugs:
 - The relaunch migration timer stays with the character (maybe an issue?)
 - Invalid main rite '%s' for faith '%s'
-	- This is related to Nestorianism, but God only knows why this is firing.
+	- This is related to Nestorianism and Celtic Paganism, but God only knows why this is firing.
 - White peace rewards attackers' allies
 
 Decisions/Cycles:
