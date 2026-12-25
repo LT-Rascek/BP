@@ -654,6 +654,24 @@ set_unreformed_pagan_tenet_status = {
 				make_tenet_known_if_unknown_effect = { TENET = tenet_sun_worship }
 			}
 		}
+		#Cultureless, unreformed pagans get the starting cultures
+		every_religion_global = {
+			every_faith = {
+				every_faith_rite = {
+					limit = {
+						rite_has_parameter = unreformed
+						any_rite_culture = { count <= 0 }
+					}
+					save_temporary_scope_as = the_rite
+					every_rite_county = { this.culture = { add_to_temporary_list = list_of_cultures } }
+					every_in_list = {
+						list = list_of_cultures
+						scope:the_rite = { add_rite_culture = prev }
+						remove_from_list = list_of_cultures
+					}
+				}
+			}
+		}
 	}
 }
 

@@ -24,6 +24,8 @@
 		doctrine_christian_liturgical_rite_alexandrian_rite
 	}
 
+	cultures = { copt }
+
 	# Utilizes the 'East Christian' Saints, shared by Coptics and Armenians
 	localization = {
 		#HealthGod
@@ -115,7 +117,8 @@ ethiopian_rite = {
 	icon = christianity_ansata_cross_05
 
 	tenets = {
-		tenet_miaphysitism_wtwsms
+		tenet_inculturation
+		tenet_jewish_syncretism
 	}
 	# The Meron and its consecration by the Abuna are a distinctively Ethiopian tradition.
 	tenet_selection_pair = {
@@ -123,11 +126,8 @@ ethiopian_rite = {
 		tenet = tenet_holy_myron
 		fallback_tenet = tenet_ritual_celebrations
 	}
-	tenet_selection_pair = {
-		requires_dlc_flag = by_god_alone
-		tenet = tenet_anachoresis
-		fallback_tenet = tenet_asceticism
-	}
+
+	cultures = { ethiopian }
 
 	doctrines = {
 		special_doctrine_ecumenical_miaphysite
@@ -229,7 +229,7 @@ albanian_apostolic = {
 	color = { 0.8 0.6 0.5 }
 
 	tenets = {
-		tenet_dyophysitism
+		tenet_inculturation
 		tenet_mendicant_preachers
 	}
 	tenet_selection_pair = {
@@ -246,6 +246,8 @@ albanian_apostolic = {
 		doctrine_monasticism_encouraged
 		doctrine_christian_liturgical_rite_armenian_rite
 	}
+
+	cultures = { caucasian_albanian }
 
 	# Utilizes the 'East Christian' Saints, shared by Coptics and Armenians
 	localization = {
@@ -321,6 +323,8 @@ georgian_rite = {
 		doctrine_pluralism_pluralistic
 		doctrine_christian_liturgical_rite_greek
 	}
+
+	cultures = { georgian }
 
 	# Utilizes the 'East Christian' Saints, shared by Coptics and Armenians
 	localization = {
@@ -400,4 +404,6 @@ byzantine_miaphysite_rite = {
 		doctrine_clerical_marriage_disallowed
 		doctrine_christian_liturgical_rite_greek
 	}
+	
+	cultures = { greek }
 }

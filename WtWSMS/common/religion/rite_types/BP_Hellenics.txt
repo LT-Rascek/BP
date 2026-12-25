@@ -15,6 +15,8 @@ hellenic_pagan = {
 	doctrines = {
 		doctrine_hellenic_pagan_liturgical_language_greek
 	}
+	cultures = { greek spartan tsakonian pontic bosporan helleno_thracian massalian
+				helleno_libyan helleno_coptic macedonian }
 }
 roman_pagan = {
 	name = roman_pagan
@@ -35,6 +37,10 @@ roman_pagan = {
 		doctrine_temporal_head
 		doctrine_hellenic_pagan_liturgical_language_latin
 	}
+	
+	cultures = { roman corsican sardinian romano_raetian romano_noric romano_gallic
+				romano_african romano_british romano_thracian romano_illyrian
+				romano_pannonian romano_hispanic romano_dacian romano_aramean romano_punic }
 	
 	localization = {
 		ReligiousHeadName = hellenic_pagan_religious_head_title
@@ -61,6 +67,10 @@ sol_invictus = {
 		doctrine_hellenic_pagan_liturgical_language_latin
 	}
 	
+	cultures = { roman corsican sardinian romano_raetian romano_noric romano_gallic
+				romano_african romano_british romano_thracian romano_illyrian
+				romano_pannonian romano_hispanic romano_dacian romano_aramean romano_punic }
+	
 	localization = {
 		HighGodName = sol_invictus_high_god_name
 		HighGodNamePossessive = sol_invictus_high_god_name_possessive
@@ -86,6 +96,8 @@ romano_celtic_pagan = {
 	doctrines = {
 		doctrine_hellenic_pagan_liturgical_language_latin
 	}
+	
+	cultures = { gallic }
 	
 	localization = {
 		# High God
@@ -265,6 +277,8 @@ helleno_syrian_pagan = {
 		tenet_adaptive
 		tenet_esotericism
 	}
+
+	cultures = { aramean }
 
 	localization = {
 		HighGodName = syrian_pagan_high_god_name
@@ -451,6 +465,8 @@ pythagoreanism = {
 	doctrines = {
 		doctrine_hellenic_pagan_liturgical_language_greek
 	}
+	
+	cultures = { greek }
 }
 platonism = {
 	faith = hellenic_pagan
@@ -473,6 +489,8 @@ platonism = {
 	doctrines = {
 		doctrine_hellenic_pagan_liturgical_language_greek
 	}
+	
+	cultures = { greek }
 }
 stoicism = {
 	faith = hellenic_pagan
@@ -494,6 +512,8 @@ stoicism = {
 	doctrines = {
 		doctrine_hellenic_pagan_liturgical_language_greek
 	}
+	
+	cultures = { greek roman }
 }
 ##### Mystery Religions
 mithraic_pagan = {
@@ -523,6 +543,10 @@ mithraic_pagan = {
 		
 		doctrine_hellenic_pagan_liturgical_language_latin
 	}
+	
+	cultures = { roman romano_noric romano_gallic
+				romano_african romano_british romano_thracian romano_illyrian
+				romano_pannonian romano_hispanic romano_dacian romano_aramean romano_punic }
 	
 	localization = {
 		#High God Name
@@ -574,6 +598,8 @@ cybelian = {
 		tenet_exaltation_of_pain
 	}
 
+	cultures = { phrygian greek roman romano_african }
+
 	doctrines = {
 		#Mystery religion
 		doctrine_clerical_succession_spiritual_appointment
@@ -616,6 +642,8 @@ orphism = {
 		doctrine_hellenic_pagan_liturgical_language_greek
 	}
 	
+	cultures = { greek }
+	
 	#Emphasize Dionysus over Zeus
 	localization = {
 		HighGodName = orphism_high_god_name
@@ -641,6 +669,8 @@ bosporan_faith = {
 		tenet_ritual_celebrations
 		tenet_aniconism
 	}
+
+	cultures = { greek pontic bosporan }
 
 	doctrines = {
 		#Main Group
