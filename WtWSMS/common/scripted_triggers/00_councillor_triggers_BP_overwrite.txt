@@ -255,6 +255,14 @@ task_conversion_valid_county_trigger = {
 					}
 				}
 			}
+			##### Changed from Vanilla vvvvv
+			
+			#Same Faith righteous will not convert if the county is of a rite culture already
+			trigger_if = {
+				limit = { scope:councillor_liege.faith = scope:county.faith }
+				NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+			}
+			##### Changed from Vanilla ^^^^^
 		}
 		# Converting Astray faiths only happens during certain circumstances
 		trigger_if = {

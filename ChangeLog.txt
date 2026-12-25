@@ -653,6 +653,13 @@ Interactions:
    - Available with "Inculturation" Personal Tenet
    - Similar to "Demand Conversion" interaction with vassals, but applies to neighboring rulers of Rite Culture and Unreformed Faith
 
+Council Tasks:
+- Reduced malus from trying to Promote Culture in counties not adjacent to another of the culture
+- Added non-adjacent maluses for converting counties:
+   - If not adjacent to the same faith, conversion speed is reduced by 67%
+   - Else if not adjacent to the same rite, conversion speed is reduced by 33%
+   - This never applies to the character's capital county
+
 Laws:
 - Tweaked Non-Roman Minority Rule Laws:
    - Being a non-Roman Ruler of a Sub-Roman realm has an implicit 25% reduction in conversion speed
@@ -679,6 +686,9 @@ Interface:
 - "Revoke Federate" interaction moved to Vassal Category
 
 Tweaks:
+- Trying to convert counties away from the faith of a state rite reduces conversion speed by 33%
+- AI will not convert same faith counties unless the county culture is not a rite culture
+- Promote Culture and Convert County tasks now take at most 25 years to complete, regardless of circumstances
 - If an AI is of the faith of a state rite and the state rite does not have the AI's culture as a rite culture, it will not use the "Adopt State Rite" decision
 - Alternate History Rules:
    - Added "Patristic World" as a game rule, wherein the tenets and doctrines of heresies and pagan faiths are taken from Patristic sources without nuance.

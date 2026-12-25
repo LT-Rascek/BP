@@ -182,12 +182,12 @@ court_chaplain_conversion_contextual_bonuses = {
 	##### Changed from Vanilla vvvvv
 	if = {
 		limit = {
-			scope:councillor.liege.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
+			scope:councillor_liege.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
 			exists = scope:county
-			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+			NOT = { scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } } }
 		}
-		add = {
-			value = scope:councillor.conversion_communal_identity_resistance
+		subtract = {
+			value = scope:councillor.conversion_communal_identity_penalty
 			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_PENALTY_MODIFIER
 		}
 	}
@@ -222,21 +222,21 @@ court_chaplain_conversion_contextual_bonuses = {
 	##### Changed from Vanilla vvvvv
 	
 	### Communal Identity
-	if = {
-		limit = {
-			exists = scope:county
-			scope:councillor_liege.rite = {
-				rite_has_parameter = same_culture_conversion_bonus_active
-			}
-			##### Changed from Vanilla vvvvv
-			scope:councillor_liege.rite = { any_rite_culture = { this = scope:councillor_liege.culture } }
-			##### Changed from Vanilla ^^^^^
-		}
-		add = {
-			value = scope:councillor.conversion_communal_identity_bonus
-			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
-		}
-	}
+	#if = {
+	#	limit = {
+	#		exists = scope:county
+	#		scope:councillor_liege.rite = {
+	#			rite_has_parameter = same_culture_conversion_bonus_active
+	#		}
+	#		##### Changed from Vanilla vvvvv
+	#		scope:councillor_liege.rite = { any_rite_culture = { this = scope:councillor_liege.culture } }
+	#		##### Changed from Vanilla ^^^^^
+	#	}
+	#	add = {
+	#		value = scope:councillor.conversion_communal_identity_bonus
+	#		desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
+	#	}
+	#}
 	##### Changed from Vanilla ^^^^^
 	
 	### GHW sans HoF buffs
@@ -395,7 +395,7 @@ court_chaplain_conversion_contextual_bonuses = {
 			exists = scope:county
 			scope:county.rite = { rite_has_parameter = tenet_ecstatic_prophecy_conversion_resistance_active }
 		}
-		add = {
+		subtract = {
 			value = scope:councillor.conversion_resistance_ecstatic_prophecy
 			desc = COURT_CHAPLAIN_CONVERSION_TENET_ECSTATIC_PROPHECY_MALUS
 		}
@@ -442,7 +442,7 @@ court_chaplain_conversion_contextual_bonuses = {
 			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
 			NOT = { scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } } }
 		}
-		add = {
+		subtract = {
 			value = scope:councillor.conversion_communal_identity_other_culture_resistance
 			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_RESISTANCE
 		}
@@ -723,6 +723,31 @@ court_chaplain_conversion_contextual_bonuses = {
 		}
 	}
 	##### Changed from Vanilla: Culture Effects ^^^^^
+
+	##### Changed from Vanilla vvvvv
+	if = {
+		limit = {
+			exists = scope:county
+			NOT = { scope:county = { any_neighboring_county = { this.rite.faith = scope:councillor_liege.rite.faith } } }
+			NOT = { scope:county = scope:councillor_liege.capital_county }
+		}
+		subtract = {
+			value = conversion_culture_resistant_to_culture_change_without_adjacent_faith
+			desc = COURT_CHAPLAIN_HARDER_TO_CULTURE_CONVERT_WITHOUT_ADJACENT_FAITH
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			NOT = { scope:county = { any_neighboring_county = { this.rite = scope:councillor_liege.rite } } }
+			NOT = { scope:county = scope:councillor_liege.capital_county }
+		}
+		subtract = {
+			value = conversion_culture_resistant_to_culture_change_without_adjacent_rite
+			desc = COURT_CHAPLAIN_HARDER_TO_CULTURE_CONVERT_WITHOUT_ADJACENT_RITE
+		}
+	}
+	##### Changed from Vanilla ^^^^^
 
 	# Struggle Bonuses/Penalties
 	## Boost conversion in some phases.
@@ -1091,6 +1116,19 @@ court_chaplain_conversion_factors = {
 			desc = ep3_convert_county_to_state_faith
 		}
 	}
+	##### Changed from Vanilla vvvvv
+	if = {
+		limit = {
+			scope:councillor.top_liege.primary_title.state_rite ?= {
+				this.faith != scope:county.rite.faith
+			}
+		}
+		multiply = {
+			value = converting_against_state_value
+			desc = CONVERT_COUNTY_FROM_STATE_FAITH
+		}
+	}
+	##### Changed from Vanilla ^^^^^
 
 	# The Christian Church situation bonus
 	if = {
@@ -1212,14 +1250,14 @@ conversion_communal_identity_bonus = {
 	}
 }
 ##### Changed from Vanilla: Tied into Rite Cultures
-conversion_communal_identity_resistance = {
+conversion_communal_identity_penalty = {
 	value = 0
 	if = {
 		limit = {
 			scope:councillor.rite = { rite_has_parameter = other_culture_conversion_penalty_active }
-			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+			NOT = { scope:councillor.liege.rite = { any_rite_culture = { this = scope:county.culture } } }
 		}
-		subtract = court_chaplain_conversion_base_total
+		add = court_chaplain_conversion_base_total
 		multiply = 0.5
 	}
 }
@@ -1232,7 +1270,7 @@ conversion_communal_identity_other_culture_resistance = {
 			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
 			NOT = { scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } } }
 		}
-		subtract = court_chaplain_conversion_base_total
+		add = court_chaplain_conversion_base_total
 		multiply = 0.5
 	}
 }

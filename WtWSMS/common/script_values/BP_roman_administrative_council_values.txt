@@ -391,19 +391,22 @@ legal_bureau_director_promote_culture_contextual_bonuses = {
 			desc = LEGAL_BUREAU_DIRECTOR_PROMOTE_CULTURE_DIVERGENT_VS_PARENTS_BONUS_MODIFIER
 		}
 	}
+	##### Changed from Vanilla vvvvv
 	if = {
 		limit = {
 			exists = scope:county
 			scope:councillor_liege.rite = {
 				rite_has_parameter = same_faith_promote_culture_bonus_active
 			}
-			scope:county.rite = scope:councillor_liege.rite
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			scope:county.faith = scope:councillor_liege.faith
 		}
 		add = {
 			value = scope:councillor.legal_bureau_director_promote_culture_communal_identity_bonus
 			desc = LEGAL_BUREAU_DIRECTOR_PROMOTE_CULTURE_COMMUNAL_IDENTITY_BONUS_MODIFIER
 		}
 	}
+	##### Changed from Vanilla ^^^^^
 	if = {
 		limit = {
 			exists = scope:county
@@ -535,6 +538,29 @@ legal_bureau_director_promote_culture_contextual_bonuses = {
 		add = {
 			value = conversion_culture_easier_to_promote_value
 			desc = TRADITION_EASIER_TO_CULTURE_CONVERT_MODIFIER
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = { rite_has_parameter = tenet_ethnic_religion_culture_resistence }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+		}
+		add = {
+			value = tenet_ethnic_religion_culture_resistence_value
+			desc = TENET_ETHNIC_RELIGION_PROMOTE_CULTURE_RESISTENCE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.rite = { rite_has_parameter = tenet_communal_identity_promote_culture_resistance }
+			scope:county.rite = { any_rite_culture = { this = scope:county.culture } }
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:councillor_liege.culture } } }
+		}
+		add = {
+			value = tenet_communal_identity_resistence_value
+			desc = TENET_COMMUNAL_IDENTITY_PROMOTE_CULTURE_RESISTENCE
 		}
 	}
 	##### Changed from Vanilla: Culture Effects ^^^^^

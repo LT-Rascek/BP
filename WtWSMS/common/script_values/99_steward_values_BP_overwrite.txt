@@ -337,7 +337,7 @@ steward_promote_culture_contextual_bonuses = {
 			exists = scope:county
 			NOT = { scope:county = { any_neighboring_county = { this.culture = scope:councillor_liege.culture } } }
 		}
-		add = {
+		subtract = {
 			value = conversion_culture_resistant_to_culture_change_without_adjacent
 			desc = TRADITION_HARDER_TO_CULTURE_CONVERT_WITHOUT_ADJACENT
 		}
@@ -492,12 +492,6 @@ steward_promote_culture_contextual_bonuses = {
 			desc = COURT_CHAPLAIN_CONVERSION_LOCAL_COUNTY_MODIFIERS
 		}
 	}
-}
-
-conversion_culture_resistant_to_culture_change_without_adjacent = {
-	value = 0
-	subtract = steward_promote_culture_base
-	multiply = 1.00
 }
 
 # Fully modified to support new innovations

@@ -1,4 +1,15 @@
-﻿conversion_holy_site_second_vannes = {
+﻿conversion_culture_resistant_to_culture_change_without_adjacent_rite = {
+	value = 0
+	add = court_chaplain_conversion_base_total
+	multiply = 0.67
+}
+conversion_culture_resistant_to_culture_change_without_adjacent_faith = {
+	value = 0
+	add = court_chaplain_conversion_base_total
+	multiply = 0.33
+}
+
+converting_against_state_value = 0.67conversion_holy_site_second_vannes = {
 	value = 0
 	if = {
 		limit = {
@@ -95,7 +106,7 @@ conversion_rigorism_conversion_speed = {
 	}
 }
 #Ecstatic Prophecy
-conversion_resistance_ecstatic_prophecy_value = 30#%; need percent value for localization
+conversion_resistance_ecstatic_prophecy_value = 0.3
 conversion_resistance_ecstatic_prophecy = {
 	value = 0
 	if = {
@@ -105,7 +116,6 @@ conversion_resistance_ecstatic_prophecy = {
 		}
 		add = court_chaplain_conversion_base_total
 		multiply = conversion_resistance_ecstatic_prophecy_value
-		divide = 100
 	}
 }
 
@@ -212,3 +222,5 @@ conversion_inculturation_conversion_bonus_personal = {
 		multiply = conversion_inculturation_conversion_bonus_personal_value
 	}
 }
+
+converting_against_state_value = 0.67
