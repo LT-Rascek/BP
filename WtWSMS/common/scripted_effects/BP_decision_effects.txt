@@ -890,3 +890,89 @@ romanize_faith_effect = {
 		}
 	}
 }
+
+#bind_culture_to_rite
+bind_culture_to_rite_effect = {
+	custom_tooltip = {
+		text = your_culture_becomes_a_rite_culture
+		scope:binder = {
+			this.rite = { add_rite_culture = scope:binder.culture }
+		}
+	}
+	scope:binder.faith = {
+		change_fervor = {
+			value = 5
+			desc = new_culture_bound_to_rite
+		}
+	}
+	hidden_effect = {
+		every_player = {
+			limit = { is_ai = no }
+			
+			#Same Culture and Faith - Good
+			if = {
+				limit = {
+					this.culture = scope:binder.culture
+					this.faith = scope:binder.faith
+				}
+				send_interface_toast = {
+					type = msg_culture_bound_to_rite_good
+					title = new_culture_bound_to_rite_t
+					desc = new_culture_bound_to_rite_desc
+					left_icon = scope:binder
+					show_as_tooltip = {
+						scope:binder.faith = {
+							change_fervor = {
+								value = 5
+								desc = new_culture_bound_to_rite
+							}
+						}
+					}
+				}
+			}
+			#Same Culture, different Faith - Bad
+			else_if = {
+				limit = {
+					this.culture = scope:binder.culture
+					this.faith != scope:binder.faith
+				}
+				send_interface_toast = {
+					type = msg_culture_bound_to_rite_neutral
+					title = new_culture_bound_to_rite_t
+					desc = new_culture_bound_to_rite_desc
+					left_icon = scope:binder
+					show_as_tooltip = {
+						scope:binder.faith = {
+							change_fervor = {
+								value = 5
+								desc = new_culture_bound_to_rite
+							}
+						}
+					}
+				}
+			}
+			#Different Culture, Same Faith - Good
+			else_if = {
+				limit = {
+					this.culture != scope:binder.culture
+					this.faith = scope:binder.faith
+				}
+				send_interface_toast = {
+					type = msg_culture_bound_to_rite_good
+					title = new_culture_bound_to_rite_t
+					desc = new_culture_bound_to_rite_desc
+					left_icon = scope:binder
+					show_as_tooltip = {
+						scope:binder.faith = {
+							change_fervor = {
+								value = 5
+								desc = new_culture_bound_to_rite
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+

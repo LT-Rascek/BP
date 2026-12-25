@@ -233,3 +233,98 @@ romanize_realm_faith = {
 		}
 	}
 }
+
+#Bind Faith to Rite
+bind_culture_to_rite = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = BP_religious_decisions_major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	desc = bind_culture_to_rite_desc
+	selection_tooltip = bind_culture_to_rite_tooltip
+	
+	is_shown = {
+		root.rite = { rite_has_parameter = show_can_bring_related_cultures_to_rite }
+		NOT = { root.rite = { any_rite_culture = { this = root.culture } } }
+	}
+	
+	is_valid = {
+		custom_tooltip = {
+			text = you_are_the_culture_head
+			root = root.culture.culture_head
+		}
+		root = { has_personal_tenet_flag = can_bring_related_cultures_to_rite }
+		custom_description = {
+			text = your_faith_already_has_rite_culture
+			subject = root
+			NOT = { root.faith = { any_faith_rite = { any_rite_culture = { this = root.culture } } } }
+		}
+		custom_description = {
+			text = same_heritage_group_rite_culture
+			subject = root
+			root.rite = {
+				any_rite_culture = {
+					has_same_heritage_group_as_trigger = { TARGET = root.culture }
+				}
+			}
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		piety >= 0
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	cost = {
+		#NB: can't make these dynamically based on number of counties of rite because
+		#that can't be determined until the `effect` step.
+		piety = {
+			value = 500 #Base Value
+			#Increase cost based on culture size, weighted by faith/rite
+			root.culture = {
+				every_culture_county = {
+					if = {
+						limit = { this.rite = root.rite }
+						add = 10
+					}
+					else_if = {
+						limit = { this.faith = root.faith }
+						add = 20
+					}
+					else = { add = 50 }
+				}
+			}
+		}
+	}
+	
+	effect = {
+		root = { save_scope_as = binder }
+		bind_culture_to_rite_effect = yes
+	}
+	
+	ai_potential = {
+		is_at_war = no
+	}
+	
+		ai_will_do = {
+		base = 50
+		
+		#Won't do if cynical
+		modifier = {
+			factor = 0
+			has_trait = cynical
+		}
+	}
+}
