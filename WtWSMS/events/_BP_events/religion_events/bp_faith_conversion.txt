@@ -1,13 +1,18 @@
 ﻿namespace = bp_faith_conversion
 
 bp_faith_conversion.0001 = { #Culture head converts from an unreformed to reformed faith, martial practices haven't changed
-	#Only fire if the root is the culture head, controls 51% of counties, 51% of counties follow the
+	#Only fire if the root is the culture head, controls >50% of counties, 50% of counties follow the
 	#old faith, and there's doctrinal disagreements about marriage
 	trigger = {
 		root = root.culture.culture_head
 		trigger_if = {
 			limit = { root.culture = { any_culture_county = { count > 0 } } }
-			root.culture = { any_culture_county = { percent >= 0.50 this.holder = root } }
+			root.culture = {
+				any_culture_county = {
+					percent >= 0.50
+					this.holder.top_liege = root
+				}
+			}
 			root.culture = { any_culture_county = { percent >= 0.50 this.faith = scope:old_faith } }
 		}
 		scope:old_faith = { has_doctrine_parameter = unreformed }

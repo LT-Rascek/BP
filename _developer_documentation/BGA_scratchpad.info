@@ -8,16 +8,12 @@ Testing:
   Script location: file: common/casus_belli_types/BP_event_war.txt line: 209 (odoacer_takeover_war:on_victory)
 
 - Cleanup Tenet localization files (merge in Christian Tenets and the like)
-- holy_site_kusinagara_name
 
 Rite Cultures:
 - Culture head of Migratory Cultures should attach Rite Culture when converting
 	- Review the marital traditions event in light of rite culture mechanics
 - Change the religious traditions event instead to new decision?
 - Romanization decision effect should inherit rite cultures
-
-Conversion Behavior:
-- Federates are targetable for conversion again [DONE?]
 
 -----------------------
 
@@ -90,6 +86,7 @@ GUI:
 - Add some special type of flag (possibly a straight GUI tenet lookup) to highlight different types of Tenets (Eucharistic, Soteriology, Christology) for easy user identification
 
 Religion:
+- Revamp marital practices event to be based on `on_county_faith_change` check instead of culture head
 - Sanhedrin for Rabbinism?
 - Romanization of rite should also add one holy site to the Greco-Roman faith (random eminent, then random other)
 	- Also make at least some (namely highly eminent artifacts) applicable as well

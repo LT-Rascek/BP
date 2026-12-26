@@ -221,23 +221,23 @@ court_chaplain_conversion_contextual_bonuses = {
 	}
 	##### Changed from Vanilla vvvvv
 	
-	### Communal Identity
-	#if = {
-	#	limit = {
-	#		exists = scope:county
-	#		scope:councillor_liege.rite = {
-	#			rite_has_parameter = same_culture_conversion_bonus_active
-	#		}
-	#		##### Changed from Vanilla vvvvv
-	#		scope:councillor_liege.rite = { any_rite_culture = { this = scope:councillor_liege.culture } }
-	#		##### Changed from Vanilla ^^^^^
-	#	}
-	#	add = {
-	#		value = scope:councillor.conversion_communal_identity_bonus
-	#		desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
-	#	}
-	#}
-	##### Changed from Vanilla ^^^^^
+	## Communal Identity
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.rite = {
+				rite_has_parameter = same_culture_conversion_bonus_active
+			}
+			##### Changed from Vanilla vvvvv
+			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
+			##### Changed from Vanilla ^^^^^
+		}
+		add = {
+			value = scope:councillor.conversion_communal_identity_bonus
+			desc = COURT_CHAPLAIN_CONVERSION_COMMUNAL_IDENTITY_BONUS_MODIFIER
+		}
+	}
+	#### Changed from Vanilla ^^^^^
 	
 	### GHW sans HoF buffs
 	if = {
@@ -1119,9 +1119,8 @@ court_chaplain_conversion_factors = {
 	##### Changed from Vanilla vvvvv
 	if = {
 		limit = {
-			scope:councillor.top_liege.primary_title.state_rite ?= {
-				this.faith != scope:county.rite.faith
-			}
+			exists = scope:councillor.top_liege.primary_title.state_rite
+			scope:councillor_liege.faith != scope:councillor.top_liege.primary_title.state_rite.faith
 		}
 		multiply = {
 			value = converting_against_state_value
@@ -1242,7 +1241,7 @@ conversion_communal_identity_bonus = {
 				rite_has_parameter = same_culture_conversion_bonus_active
 			}
 			##### Changed from Vanilla vvvvv
-			scope:councillor_liege.rite = { any_rite_culture = { this = scope:councillor_liege.culture } }
+			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
 			##### Changed from Vanilla ^^^^^
 		}
 		add = court_chaplain_conversion_base_total

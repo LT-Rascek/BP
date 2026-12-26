@@ -4,12 +4,11 @@
 # scope:old_rite is the rite they used to have
 on_rite_created = {
 	on_actions = {
-		BP_attach_cultures_to_rites
-		BP_inherit_rite_cultures
+		BP_attach_cultures_to_new_rites
 	}
 }
 
-BP_attach_cultures_to_rites = {
+BP_attach_cultures_to_new_rites = {
 	trigger = {
 		root.rite = { any_rite_culture = { count <= 0 } }
 		trigger_if = {
@@ -24,24 +23,6 @@ BP_attach_cultures_to_rites = {
 		if = {
 			limit = { NOT = { any_rite_culture = { this = root.culture } } }
 			root.rite = { add_rite_culture = root.culture }
-		}
-	}
-}
-
-BP_inherit_rite_cultures = {
-	trigger = {
-		scope:old_rite = { any_rite_culture = { count > 0 } }
-		scope:old_rite.faith = root.faith
-	}
-	effect = {
-		scope:old_rite = {
-			every_rite_culture = {
-				limit = {
-					save_temporary_scope_as = the_culture
-					NOT = { root.rite = { any_rite_culture = { this = scope:the_culture } } }
-				}
-				root.rite = { add_rite_culture = prev }
-			}
 		}
 	}
 }
