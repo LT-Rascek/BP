@@ -405,3 +405,29 @@ byzantine_miaphysite_rite = {
 	
 	cultures = { greek }
 }
+arabic_miaphysite_rite = {
+	#Not Really a separate _rite_, but game mechanics don't make Ghassanids Antiochene directly
+	#in a clean way.
+	name = arabic_miaphysite_rite
+	desc = arabic_miaphysite_rite_desc
+	faith = miaphysitism
+
+	color = khalan
+
+	tenets = {
+		tenet_miaphysitism_wtwsms
+		tenet_inculturation #Borderland faith
+		tenet_communal_identity
+	}
+
+	doctrines = {
+		doctrine_no_head
+		doctrine_pluralism_fundamentalist
+		special_doctrine_ecumenical_miaphysite
+		special_doctrine_is_eastern_christian_faith
+		doctrine_christian_liturgical_rite_west_syriac_rite
+		doctrine_monasticism_encouraged
+	}
+	
+	cultures = { khalan }
+}

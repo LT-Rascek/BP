@@ -477,17 +477,22 @@ doctrine_canonical = {
 	divergence = 0
 
 	can_pick = {
-		custom_description = {
-			text = has_formalized_rituals_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_formalized_rituals }
-		}
-		custom_description = {
-			text = has_writing_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_writing }
-		}
-		custom_description = {
-			text = has_state_religion_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_state_religion }
+		OR = {
+			has_doctrine = doctrine_canonical
+			AND = {
+				custom_description = {
+					text = has_formalized_rituals_innovation_trigger
+					scope:actor.culture = { has_innovation = innovation_formalized_rituals }
+				}
+				custom_description = {
+					text = has_writing_innovation_trigger
+					scope:actor.culture = { has_innovation = innovation_writing }
+				}
+				custom_description = {
+					text = has_state_religion_innovation_trigger
+					scope:actor.culture = { has_innovation = innovation_state_religion }
+				}
+			}
 		}
 	}
 
@@ -511,13 +516,18 @@ doctrine_scriptural = {
 	divergence = 75
 
 	can_pick = {
-		custom_description = {
-			text = has_formalized_rituals_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_formalized_rituals }
-		}
-		custom_description = {
-			text = has_writing_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_writing }
+		OR = {
+			has_doctrine = doctrine_scriptural
+			AND = {
+				custom_description = {
+					text = has_formalized_rituals_innovation_trigger
+					scope:actor.culture = { has_innovation = innovation_formalized_rituals }
+				}
+				custom_description = {
+					text = has_writing_innovation_trigger
+					scope:actor.culture = { has_innovation = innovation_writing }
+				}
+			}
 		}
 	}
 
@@ -541,9 +551,12 @@ doctrine_mythic_literary = {
 	divergence = 150
 
 	can_pick = {
-		custom_description = {
-			text = has_formalized_rituals_innovation_trigger
-			scope:actor.culture = { has_innovation = innovation_formalized_rituals }
+		OR = {
+			has_doctrine = doctrine_mythic_literary
+			custom_description = {
+				text = has_formalized_rituals_innovation_trigger
+				scope:actor.culture = { has_innovation = innovation_formalized_rituals }
+			}
 		}
 	}
 
@@ -581,6 +594,7 @@ doctrine_oral_storytelling = {
 				doctrine:unreformed_faith_doctrine = { is_in_list = selected_doctrines }
 				doctrine:west_african_unreformed_faith_doctrine = { is_in_list = selected_doctrines }
 				doctrine:doctrine_oral_storytelling = { is_in_list = selected_doctrines }
+				has_doctrine = doctrine_oral_storytelling
 			}
 		}
 	}

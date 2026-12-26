@@ -450,11 +450,8 @@ court_chaplain_conversion_contextual_bonuses = {
 	if = {
 		limit = {
 			scope:councillor_liege.rite = {
-				rite_has_parameter = tenet_inculturation_decreased_conversion_speed_rite_counties
+				rite_has_parameter = tenet_inculturation_decreased_conversion_speed
 			}
-			exists = scope:county
-			scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
-			scope:county.rite = { rite_has_parameter = unreformed }
 		}
 		subtract = {
 			value = scope:councillor.conversion_inculturation_conversion_malus
@@ -1107,9 +1104,6 @@ court_chaplain_conversion_factors = {
 				this != scope:county.rite
 				this = scope:councillor.top_liege.rite
 			}
-			##### Changed from Vanilla vvvvv
-			scope:councillor_liege.culture = { has_innovation = innovation_state_religion }
-			##### Changed from Vanilla ^^^^^
 		}
 		multiply = {
 			value = ep3_state_faith_conversion_mult_value

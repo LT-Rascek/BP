@@ -3,18 +3,6 @@ Testing:
 -----------------------
 - Duplicate Celtic Pagan Rite, Nestorian Rite
 
-[02:22:40][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
-  Error: vassal_contract_set_obligation_level effect [ character has no such contract ]
-  Script location: file: common/casus_belli_types/BP_event_war.txt line: 209 (odoacer_takeover_war:on_victory)
-
-- Cleanup Tenet localization files (merge in Christian Tenets and the like)
-
-Rite Cultures:
-- Culture head of Migratory Cultures should attach Rite Culture when converting
-	- Review the marital traditions event in light of rite culture mechanics
-- Change the religious traditions event instead to new decision?
-- Romanization decision effect should inherit rite cultures
-
 -----------------------
 
 General Review:
@@ -55,6 +43,7 @@ Governments:
 - Update government `possible_grant_vassal_governments` to tamp down on tribalistic madness
 
 Mechanics:
+- Consolidate Realms game rule
 - Roman Religion vs. Non-Roman Rule
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 

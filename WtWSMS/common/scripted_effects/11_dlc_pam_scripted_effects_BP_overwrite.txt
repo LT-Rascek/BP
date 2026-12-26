@@ -15,3 +15,24 @@
 		}
 	}
 }
+
+the_christian_church_recalculate_participant_groups_effect = {
+	if = {
+		limit = {
+			situation:the_christian_church ?= { ##### Changed from Vanilla
+				has_variable = tcc_main_power_faith
+				var:tcc_main_power_faith = {
+					exists = religious_head
+				}
+			}
+		}
+		situation:the_christian_church.var:tcc_main_power_faith.religious_head = {
+			recalculate_participant_group = situation:the_christian_church
+		}
+	}
+	else = {
+		random_player = {
+			recalculate_participant_group = situation:the_christian_church
+		}
+	}
+}
