@@ -4,7 +4,7 @@
 	name = "Ardaburius"	# PLRE vol. 2 Ardabur 3
 	# Consul of 427
 	dynasty = 1042532
-	rite = "arian"
+	rite = gothic_rite
 	culture = "alan"
 	380.1.1 = { birth = yes }
 	398.1.1 = { add_spouse = 365186_wife }
@@ -24,14 +24,15 @@
 	name = "Aspar" # PLRE vol. 2 Ardabur Aspar
 	# Father of Ardaburius, also consul of 434
 	dynasty = 1042532
-	rite = "arian"
-	culture = "roman"
+	rite = gothic_rite
+	culture = alan
 	father = 365816
 	mother = 365186_wife
 	405.1.1 = {
 		birth = yes
 		employer = 70519
 	}
+	411.1.1 = { culture = roman }
 	422.1.1 = { add_spouse = 1210028_sister }
 	471.7.1 = {
 		death = {

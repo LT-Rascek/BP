@@ -19,6 +19,7 @@ bp_game_start_religion = {
 		convert_christian_chars_to_rites
 		set_doctrines_by_date
 		generate_bishops_for_extant_dioceses
+		ensure_bishops_are_under_lieges
 		send_bishops_to_employers_by_date
 		set_unreformed_pagan_tenet_status
 	}
@@ -137,12 +138,16 @@ update_rite_doctrines_and_tenets = {
 		#bimoism_religion
 		rite:bimoism ?= { set_rite_enabled = no }
 		#bon_religion
-		rite:bon ?= { set_rite_enabled = no }
+		rite:bon ?= {
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+			set_rite_enabled = no
+		}
 		rite:old_bon = {
 			basic_unreformed_paganism_change_effect = yes
 			remove_rite_tenet = tenet_esotericism
 			add_rite_tenet = tenet_bhakti
 			change_rite_doctrine = doctrine_oral_storytelling
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
 			set_main_rite = yes
 		}
 		#buddhism_religion
@@ -275,13 +280,29 @@ update_rite_doctrines_and_tenets = {
 		rite:kamuyism_pagan ?= { set_rite_enabled = no }
 		#kushitism_religion
 		#magyar_religion
+		rite:magyar_pagan = {
+			basic_unreformed_paganism_change_effect = yes
+			remove_rite_tenet = tenet_astrology
+			add_rite_tenet = tenet_ethnic_religion
+		}
 		#moism_religion
 		rite:kamuyism_pagan ?= { set_rite_enabled = no }
 		#muism_religion
 		rite:moism ?= { set_rite_enabled = no }
 		#mundhum_religion
-		rite:kiratism = { basic_unreformed_paganism_change_effect = yes }
-		rite:yumaism = { basic_unreformed_paganism_change_effect = yes }
+		rite:kiratism = {
+			basic_unreformed_paganism_change_effect = yes
+			remove_rite_tenet = tenet_eastern_syncretism
+			add_rite_tenet = tenet_ethnic_religion
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+		}
+		rite:yumaism = {
+			basic_unreformed_paganism_change_effect = yes
+			remove_rite_tenet = tenet_eastern_syncretism
+			add_rite_tenet = tenet_ethnic_religion
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+			set_parent_faith = rite:kiratism.faith
+		}
 		#north_african_religion
 		rite:north_african_acham_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#paganism_religion
@@ -290,8 +311,14 @@ update_rite_doctrines_and_tenets = {
 			set_rite_enabled = no
 		}
 		#qiangic_religion
-		rite:rrmeaism = { basic_unreformed_paganism_change_effect = yes }
-		rite:melieism = { basic_unreformed_paganism_change_effect = yes }
+		rite:rrmeaism = {
+			basic_unreformed_paganism_change_effect = yes
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+		}
+		rite:melieism = {
+			basic_unreformed_paganism_change_effect = yes
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+		}
 		#satsana_phi_religion
 		rite:satsana_phi ?= { set_rite_enabled = no }
 		#shamanism_religion
@@ -303,6 +330,10 @@ update_rite_doctrines_and_tenets = {
 		rite:siberian_pagan = { basic_unreformed_paganism_change_effect = yes }
 		#slavic_religion
 		#tani_religion
+		rite:donyipoloism = {
+			basic_unreformed_paganism_change_effect = yes
+			change_rite_doctrine = special_doctrine_is_eastern_pagan_faith
+		}
 		#taoism_religion
 		rite:quanzhen ?= { set_rite_enabled = no }
 		rite:shangqing ?= { set_rite_enabled = no }
@@ -560,6 +591,97 @@ generate_bishops_for_extant_dioceses = {
 				RITE = rite:mozarabic_church
 			}
 		}
+	}
+}
+
+ensure_bishops_are_under_lieges = {
+	effect = {
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = set_bishop_lieges
+			add_claim_on_loss = no
+		}
+		if = {
+			limit = { current_year = 476 }
+			#ERE
+			
+			##Pentarchs
+			title:d_et_constantinople.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_antioch.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_jerusalem.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_alexandria.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			##Other Titles
+			title:d_et_thessalonika.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_corinth.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_crete.holder = {
+				change_liege = {
+					liege = title:h_eastern_roman_empire.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			#Persia
+			title:d_et_nisbis.holder = {
+				change_liege = {
+					liege = title:h_persia.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_erbil.holder = {
+				change_liege = {
+					liege = title:h_persia.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_beth_garami.holder = {
+				change_liege = {
+					liege = title:h_persia.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_beth_huzaye.holder = {
+				change_liege = {
+					liege = title:h_persia.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+			title:d_et_meshan.holder = {
+				change_liege = {
+					liege = title:h_persia.holder
+					change = scope:set_bishop_lieges
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:set_bishop_lieges
 	}
 }
 
