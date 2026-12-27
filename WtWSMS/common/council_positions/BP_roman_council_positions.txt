@@ -76,11 +76,10 @@ councillor_chancellor_roman = {
 	}
 
 	valid_character = {
-		#exists = root.liege_or_court_owner
-		#bp_can_be_roman_minister_trigger = { COURT_OWNER = root.liege_or_court_owner }
-		#tgp_is_ceremonial_liege_trigger = no
-		#NOT = { has_council_position = councillor_marshal_roman }
-		always = yes
+		exists = root.liege_or_court_owner
+		bp_can_be_roman_minister_trigger = { COURT_OWNER = root.liege_or_court_owner }
+		tgp_is_ceremonial_liege_trigger = no
+		NOT = { has_council_position = councillor_marshal_roman }
 	}
 
 	on_get_position = {

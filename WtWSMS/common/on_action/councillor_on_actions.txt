@@ -121,11 +121,22 @@ organize_the_levies_marshal_task_side_effects = {
 
 train_commanders_monthly_on_action = {
 	trigger = {
+		##### Changed from Vanilla vvvvv
 		OR = {
-			scope:councillor = cp:councillor_marshal
-			scope:councillor = cp:minister_grand_marshal
-			scope:councillor = cp:councillor_marshal_roman ##### Changed from Vanilla
+			trigger_if = {
+				limit = { exists = cp:councillor_marshal }
+				scope:councillor = cp:councillor_marshal
+			}
+			trigger_if = {
+				limit = { exists = cp:minister_grand_marshal }
+				scope:councillor = cp:minister_grand_marshal
+			}
+			trigger_if = {
+				limit = { exists = cp:councillor_marshal_roman }
+				scope:councillor = cp:councillor_marshal_roman
+			}
 		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	on_actions = {
@@ -336,11 +347,18 @@ task_integrate_title_side_effects = {
 task_bestow_royal_favor_side_effects = {
 	trigger = {
 		NOT = { has_variable = had_chancellor_task_side_effect }
-
+		##### Changed from Vanilla vvvvv
 		OR = {
-			scope:councillor = cp:councillor_chancellor
-			scope:councillor = cp:minister_personnel
+			trigger_if = {
+				limit = { exists = cp:councillor_chancellor }
+				scope:councillor = cp:councillor_chancellor
+			}
+			trigger_if = {
+				limit = { exists = cp:minister_personnel }
+				scope:councillor = cp:minister_personnel
+			}
 		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	random_events = {
@@ -392,11 +410,22 @@ task_collect_taxes_side_effects = {
 task_develop_county_side_effects = {
 	trigger = {
 		NOT = { has_variable = had_steward_task_side_effect }
+		##### Changed from Vanilla vvvvv
 		OR = {
-			scope:councillor = cp:councillor_steward
-			scope:councillor = cp:minister_works
-			scope:councillor = cp:councillor_count_imperial_treasury ##### Changed from Vanilla
+			trigger_if = {
+				limit = { exists = cp:councillor_steward }
+				scope:councillor = cp:councillor_steward
+			}
+			trigger_if = {
+				limit = { exists = cp:minister_works }
+				scope:councillor = cp:minister_works
+			}
+			trigger_if = {
+				limit = { exists = cp:councillor_count_imperial_treasury }
+				scope:councillor = cp:councillor_count_imperial_treasury
+			}
 		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	random_events = {
@@ -506,11 +535,22 @@ task_convert_side_effects = {
 task_fabricate_claim_side_effects = {
 	trigger = {
 		NOT = { has_variable = had_court_chaplain_task_side_effect }
+		##### Changed from Vanilla vvvvv
 		OR = {
-			scope:councillor = cp:councillor_court_chaplain
-			scope:councillor = cp:minister_justice
-			scope:councillor = cp:councillor_clerical_bureau_director ##### Changed from Vanilla
+			trigger_if = {
+				limit = { exists = cp:councillor_court_chaplain }
+				scope:councillor = cp:councillor_court_chaplain
+			}
+			trigger_if = {
+				limit = { exists = cp:minister_justice }
+				scope:councillor = cp:minister_justice
+			}
+			trigger_if = {
+				limit = { exists = cp:councillor_clerical_bureau_director }
+				scope:councillor = cp:councillor_clerical_bureau_director
+			}
 		}
+		##### Changed from Vanilla ^^^^^
 	}
 
 	random_events = {

@@ -144,28 +144,46 @@ BP_grants_to_tribals_become_federate = {
 	}
 	effect = {
 		if = {
-			limit = { bp_can_become_federate_trigger = yes }
-			convert_to_roman_federate_government_effect = yes
-		}
-		#Single County Tribal grants
-		else_if = { #Tribal-only holdings
-			limit = { bp_can_become_tribal_trigger = yes }
-			change_government = tribal_government
-		}
-		else_if = {
 			limit = {
-				any_held_title = {
-					count = 1
-					is_landless_type_title = no
-					tier = tier_county
-					title_province = { has_holding_type = tribal_holding }
+				trigger_if = {
+					limit = {
+						OR = {
+							primary_title.tier = tier_barony
+							any_held_title = { count <= 1 }
+						}
+					}
+					OR = {
+						primary_title.title_province = { has_holding_type = castle_holding }
+						primary_title.title_province = { has_holding_type = tribal_holding }
+						primary_title.title_province = { has_holding_type = temple_citadel_holding }
+					}
 				}
+				trigger_else = { always = yes }
 			}
 			if = {
-				limit = { culture = { no_longer_in_tribal_era_trigger = no } }
+				limit = { bp_can_become_federate_trigger = yes }
+				convert_to_roman_federate_government_effect = yes
+			}
+			#Single County Tribal grants
+			else_if = { #Tribal-only holdings
+				limit = { bp_can_become_tribal_trigger = yes }
 				change_government = tribal_government
 			}
-			else = { change_government = high_tribal_government }
+			else_if = {
+				limit = {
+					any_held_title = {
+						count = 1
+						is_landless_type_title = no
+						tier = tier_county
+						title_province = { has_holding_type = tribal_holding }
+					}
+				}
+				if = {
+					limit = { culture = { no_longer_in_tribal_era_trigger = no } }
+					change_government = tribal_government
+				}
+				else = { change_government = high_tribal_government }
+			}
 		}
 	}
 }

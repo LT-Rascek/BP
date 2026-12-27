@@ -125,112 +125,119 @@ convert_title_troops_to_personal_troops_effect = {
 	custom_tooltip = {
 		text = title_troops_to_personal_troops
 		save_scope_as = the_char_with_troops
-		scope:the_char_with_troops.primary_title = {
-			every_title_maa_regiment = {
-				save_temporary_scope_as = maa_regiment
-				
-				if = {
-					limit = { scope:maa_regiment.maa_size = 1 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 1
+		if = {
+			limit = {
+				scope:the_char_with_troops.primary_title = {
+					any_title_maa_regiment = { count > 0 }
+				}
+			}
+			scope:the_char_with_troops.primary_title = {
+				every_title_maa_regiment = {
+					save_temporary_scope_as = maa_regiment
+					
+					if = {
+						limit = { scope:maa_regiment.maa_size = 1 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 1
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 2 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 2
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 2 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 2
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 3 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 3
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 3 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 3
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 4 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 4
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 4 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 4
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 5 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 5
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 5 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 5
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 6 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 6
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 6 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 6
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 7 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 7
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 7 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 7
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 8 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 8
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 8 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 8
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 9 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 9
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 9 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 9
+							}
 						}
 					}
-				}
-				else_if = {
-					limit = { scope:maa_regiment.maa_size = 10 }
-					scope:the_char_with_troops = {
-						create_maa_regiment = {
-							type_of = scope:maa_regiment
-							check_can_recruit = no
-							size = 10
+					else_if = {
+						limit = { scope:maa_regiment.maa_size = 10 }
+						scope:the_char_with_troops = {
+							create_maa_regiment = {
+								type_of = scope:maa_regiment
+								check_can_recruit = no
+								size = 10
+							}
 						}
 					}
+					
+					destroy_maa_regiment = yes
 				}
-				
-				destroy_maa_regiment = yes
 			}
 		}
 	}

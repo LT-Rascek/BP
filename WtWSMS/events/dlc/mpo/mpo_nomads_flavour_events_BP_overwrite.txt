@@ -2,6 +2,220 @@
 
 namespace = nomad_events
 
+namespace = nomad_events
+
+############################
+## Far From Home
+## 0140
+############################
+
+scripted_trigger nomad_events_0140_valid_merchant_BP_overwrite = {
+	is_available_ai_adult = yes
+	faith = {
+		NOR = {
+			this = root.faith
+			this = root.location.county.faith
+		}
+	}
+	NOT = { has_variable = had_nomad_events_0140_var }
+}
+
+nomad_events.0140 = {
+	##### Changed from Vanilla vvvvv
+	id_override_priority = 1
+	##### Changed from Vanilla ^^^^^
+	type = character_event
+	title = nomad_events.0140.t
+	desc = nomad_events.0140.desc
+	theme = nomads
+	override_background = { reference = mpo_campfire_steppe }
+	cooldown = { years = 10 }
+	
+	left_portrait = {
+		character = root
+		animation = horse_archer_idle
+		camera = camera_event_horse_left
+	}
+	right_portrait = {
+		character = scope:merchant
+		animation = shepherd_with_sheep
+	}
+	
+	trigger = {
+		has_mpo_dlc_trigger = yes
+		government_has_flag = government_is_nomadic
+		is_available_adult = yes
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			any_pool_character = {
+				province = root.location
+				nomad_events_0140_valid_merchant_BP_overwrite = yes
+			}
+			factor = 2
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				any_pool_character = {
+					province = root.location
+					nomad_events_0140_valid_merchant_BP_overwrite = yes
+				}
+			}
+			random_pool_character = {
+				province = root.location 
+				limit = { nomad_events_0140_valid_merchant_BP_overwrite = yes }
+				save_scope_as = merchant
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_global_variable = pam_great_schism_decision_taken
+					NOT = { has_global_variable = pam_great_schism_prevented }
+				}
+				faith:catholic ?= { save_scope_as = western_christian_faith } ##### Changed from Vanilla
+			}
+			else = {
+				faith:christian_faith ?= { save_scope_as = western_christian_faith } ##### Changed from Vanilla
+			}
+			random_list = {
+				#10 = {
+				#	modifier = {
+				#		location = { geographical_region = world_steppe_west }
+				#		add = 25
+				#	}
+				#	create_character = {
+				#		location = root.location
+				#		template = merchant_template
+				#		gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
+				#		faith = faith:sunni
+				#		culture = culture:bolghar
+				#		save_scope_as = merchant
+				#	}
+				#}
+				#10 = {
+				#	modifier = {
+				#		location = { geographical_region = world_steppe_east }
+				#		add = 25
+				#	}
+				#	create_character = {
+				#		location = root.location
+				#		template = merchant_template
+				#		gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
+				#		faith = faith:nestorian
+				#		culture = culture:kerait
+				#		save_scope_as = merchant
+				#	}
+				#}
+				#10 = {
+				#	modifier = {
+				#		location = { geographical_region = world_steppe_east }
+				#		add = 25
+				#	}
+				#	create_character = {
+				#		location = root.location
+				#		template = merchant_template
+				#		gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
+				#		faith = faith:vajrayana_faith
+				#		culture = culture:uyghur
+				#		save_scope_as = merchant
+				#	}
+				#}
+				#10 = {
+				#	modifier = {
+				#		location = { geographical_region = world_steppe_central }
+				#		add = 25
+				#	}
+				#	create_character = {
+				#		location = root.location
+				#		template = merchant_template
+				#		gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
+				#		faith = faith:sunni
+				#		rite = rite:hanafi
+				#		culture = culture:turkish
+				#		save_scope_as = merchant
+				#	}
+				#}
+				1 = { # Fallback, rare
+					create_character = {
+						location = root.location
+						template = merchant_template
+						gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
+						faith = scope:western_christian_faith
+						culture = culture:italian
+						save_scope_as = merchant
+					}
+				}
+			}
+		}
+		scope:merchant = {
+			set_variable = had_nomad_events_0140_var
+			faith = { save_scope_as = target_faith }
+		}
+	}
+	
+	option = { # Get Faith discount
+		name = nomad_events.0140.a
+		trigger = {
+			NOT = { faith = scope:merchant.faith }
+		}
+		custom_tooltip = nomad_events.0140.a.tt
+		set_variable = {
+			name = discounted_faith_to_convert_to_var
+			value = scope:target_faith
+		}
+		stress_and_fulfillment_impact = {
+			wrathful = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+			calm = major_stress_impact_gain
+		}
+		ai_chance = { # AI should never pick this
+			base = 0
+			modifier = {
+				has_trait = cynical
+				add = 50
+			}
+		}
+	}
+	
+	option = { # Invite them to stay
+		name = nomad_events.0140.b
+		add_piety = minor_piety_gain
+		add_courtier = scope:merchant
+		stress_and_fulfillment_impact = {
+			wrathful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				has_trait = wrathful 
+				factor = 0
+			}
+		}
+	}
+	
+	option = { # Tell them to go away
+		name = nomad_events.0140.c
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				has_trait = greedy 
+				factor = 0
+			}
+		}
+	}
+}
+
+
 scripted_trigger nomad_events_0250_valid_priest = {
 	is_available_ai_adult = yes
 	faith = {
