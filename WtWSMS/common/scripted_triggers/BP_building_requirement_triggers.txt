@@ -207,7 +207,7 @@ city_holding_level_02_trigger = {
 temple_holding_level_01_trigger = {
 	holding_level_01_general_trigger = {
 		CHAR = $CHAR$
-		EARLY_ERA_UNLOCK_INNOVATION = innovation_state_religion
+		EARLY_ERA_UNLOCK_INNOVATION = innovation_organized_religion
 		GENERAL_UNLOCK_INNOVATION = innovation_doctrine_and_dogma
 		NEXT_LEVEL_HOLDING_UNLOCK_PARAM = temple_next_level
 		TRIBAL_LEVEL_UNLOCK = tribals_can_into_temples
@@ -383,7 +383,7 @@ mine_building_level_01_trigger = {
 special_holy_building_trigger = {
 	OR = {
 		scope:holder.culture = { early_urbanization_trigger = yes }
-		scope:holder.culture = { has_innovation = innovation_state_religion }
+		scope:holder.culture = { has_innovation = innovation_organized_religion }
 	}
 }
 special_commerical_building_trigger = {

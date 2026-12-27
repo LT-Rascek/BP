@@ -85,7 +85,7 @@ create_hof_decision = {
 		is_landed = yes
 		can_create_head_of_faith_title_trigger = { FAITH = root.faith } # Includes Schism requirements
 		##### Changed from Vanilla vvvvv
-		culture = { has_innovation = innovation_state_religion }
+		culture = { has_innovation = innovation_organized_religion }
 		OR = {
 			rite = { rite_has_parameter = spiritual_head_of_faith }
 			rite = { rite_has_parameter = temporal_head_of_faith }

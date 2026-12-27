@@ -438,7 +438,7 @@ task_conversion_valid_county_trigger = {
 		}
 	}
 	trigger_if = {
-		limit = { NOT = { scope:councillor_liege.top_liege.culture = { has_innovation = innovation_state_religion } } }
+		limit = { NOT = { scope:councillor_liege.top_liege.culture = { has_innovation = innovation_organized_religion } } }
 		custom_description = {
 			text = must_be_direct_vassal_without_state_religion
 			subject = scope:councillor_liege

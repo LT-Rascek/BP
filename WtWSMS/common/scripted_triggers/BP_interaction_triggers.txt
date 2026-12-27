@@ -31,10 +31,10 @@ BP_demand_conversion_trigger = {
 			NOT = { scope:recipient.rite = { rite_has_parameter = unreformed } }
 		}
 		custom_description = {
-			text = actor_does_not_has_innovation_state_religion
+			text = actor_does_not_has_innovation_organized_religion
 			subject = scope:actor
 			object = scope:recipient
-			scope:actor.culture = { has_innovation = innovation_state_religion }
+			scope:actor.culture = { has_innovation = innovation_organized_religion }
 		}
 	}
 	trigger_if = { #Iranian_Dynastic Faith protection
@@ -94,7 +94,7 @@ BP_block_ai_from_random_federate_generation_trigger = {
 }
 
 BP_clerical_title_interaction_triggers = {
-	$CHAR$.culture = { has_innovation = innovation_state_religion }
+	$CHAR$.culture = { has_innovation = innovation_organized_religion }
 	custom_tooltip = {
 		text = your_rite_does_not_prevent_clerical_title_interactions
 		NOT = { $CHAR$.rite = { rite_has_parameter = prevent_clerical_title_interactions } }

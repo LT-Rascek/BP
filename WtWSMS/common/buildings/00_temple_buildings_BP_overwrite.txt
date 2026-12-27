@@ -2109,7 +2109,7 @@ scriptorium_01 = {
 	construction_time = standard_construction_time
 
 	can_construct_potential = {
-		culture = { has_innovation = innovation_state_religion }
+		culture = { has_innovation = innovation_organized_religion }
 		OR = {
 			has_building_or_higher = temple_01
 			has_building_or_higher = temple_citadel_01
@@ -2437,7 +2437,7 @@ monastic_schools_01 = {
 				}
 			}
 			culture = {
-				has_innovation = innovation_state_religion
+				has_innovation = innovation_organized_religion
 			}
 			building_requirement_castle_city_church_temple_citadel_tribe = { LEVEL = 02 }
 		}
@@ -2552,7 +2552,7 @@ monastic_schools_02 = {
 		}
 		trigger_else = {
 			culture = {
-				has_innovation = innovation_state_religion
+				has_innovation = innovation_organized_religion
 				has_cultural_parameter = next_level_monasteries
 			}
 			building_requirement_castle_city_church_temple_citadel_tribe = { LEVEL = 01 }
