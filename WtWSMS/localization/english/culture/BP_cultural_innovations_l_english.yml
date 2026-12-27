@@ -57,7 +57,8 @@
  can_create_de_jure_kingdoms_if_settled: "Can create [de_jure|E] [kingdoms|E] with [organized_government|E] government"
  unlocks_megaliths: "Unlocks the Megalith line of buildings"
  allows_confederation_to_kingdom: "Unlocks the [GetDecision('confederation_kingdom_decision').GetName] [decision|E]"
- unlocks_domicile_buildings: "[SelectLocalization( HasDlcFeature( 'landless_playable' ), 'Unlocks the first 3 levels of administrative main domicile buildings', 'BLANK' )]"
+ unlocks_domicile_buildings: "[AddLocalizationIf( HasDlcFeature( 'landless_playable' ), 'unlocks_domicile_buildings_text' )]"
+ unlocks_domicile_buildings_text: "Unlocks the first 3 levels of administrative main domicile buildings"
  #######################
  # Classical Antiquity #
  #######################
@@ -103,7 +104,9 @@
  innovation_state_religion_effect: "Enables [faith_reformation|E] and [faith_creation|E]"
  innovation_state_religion_can_demand_vassal_conversion: "Can [demand_conversion|E] of [vassals|E] in general"
  innovation_state_religion_allows_organized_conversion: "If the [top_liege|E]'s [culture|E] has this innovation, the [top_liege|E] and [vassals|E] may convert counties of [organized_government|E] [vassals|E] with different faiths"
- enables_creating_a_head_of_faith: "Enables the #V $create_hof_decision$#! [decision|E]"
+ enables_creating_a_head_of_faith: "Enables the [GetDecisionWithKey('create_hof_decision').GetName] [decision|E]"
+ enables_clerical_region_interactions: "[AddLocalizationIf(HasDlcFeature( 'by_god_alone' ),'enables_clerical_region_interactions_text')]"
+ enables_clerical_region_interactions_text: "Enables creation and modification of [clerical_titles|E]"
  #Cultural Innovations
  reduce_develop_county_penalty_special_urbanizations: "Counties now reach the maximum [existing_development|E] penalty at 50 [development|E]"
  innovation_roman_administration: "Roman Administration"

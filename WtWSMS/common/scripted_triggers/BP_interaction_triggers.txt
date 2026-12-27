@@ -92,3 +92,23 @@ BP_block_ai_from_random_federate_generation_trigger = {
 		scope:recipient = { bp_can_become_federate_grant_trigger = no }
 	}
 }
+
+BP_clerical_title_interaction_triggers = {
+	$CHAR$.culture = { has_innovation = innovation_state_religion }
+	custom_tooltip = {
+		text = your_rite_does_not_prevent_clerical_title_interactions
+		NOT = { $CHAR$.rite = { rite_has_parameter = prevent_clerical_title_interactions } }
+	}
+	trigger_if = {
+		limit = {
+			OR = {
+				$CHAR$ = { government_has_flag = government_is_roman_federate }
+				$CHAR$ = { government_has_flag = government_is_tribal }
+			}
+		}
+		custom_tooltip = {
+			text = realm_law_allows_for_clerical_title_interaction
+			$CHAR$ = { has_realm_law_flag = can_interact_with_clerical_regions }
+		}
+	}
+}
