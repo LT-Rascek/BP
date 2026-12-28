@@ -1,25 +1,5 @@
 ﻿##### General On Actions (referenced multiple times)
-BP_flip_federate_when_not_below_roman = {
-	trigger = {
-		BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
-		has_government = roman_federate_government
-		trigger_if = {
-			limit = { is_independent_ruler = no }
-			NOT = { this.top_liege = { government_has_flag = government_is_roman_administrative } }
-			NOT = { this.top_liege = { government_has_flag = government_is_subroman_administrative } }
-		}
-		#Else, always true
-	}
-	effect = {
-		#If you're a king-level federate, congrats you're now sub-roman ruling over the federates
-		if = {
-			limit = { primary_title.tier >= tier_kingdom }
-			change_government_subroman_administrative_effect = yes
-		}
-		#Otherwise, devolved the government
-		else = { bp_devolve_roman_federate_effect = yes }
-	}
-}
+
 #Whenever we have rank change as subroman governments
 # we might change from Sub-Roman Admin to Dynastic and vice-versa
 BP_convert_sub_roman_admin_to_dynastic = {
@@ -123,68 +103,9 @@ BP_roman_under_subroman_admin = {
 on_title_gain = {
 	events = {}
 	on_actions = {
-		BP_flip_federate_when_not_below_roman
-		BP_grants_to_tribals_become_federate
 		#Possibly during execution; the triggers do not overlap, so it *should* be safe
 		BP_convert_sub_roman_dynastic_to_admin
 		BP_convert_sub_roman_admin_to_dynastic
-	}
-}
-
-BP_grants_to_tribals_become_federate = {
-	#Tribals and Migratory cultures become federates
-	trigger = {
-		liege_or_court_owner.top_liege = { government_has_flag = is_a_roman_government }
-		is_independent_ruler = no
-		NOT = { has_government = roman_federate_government }
-		OR = {
-			scope:transfer_type = flag:granted
-			scope:transfer_type = flag:appointment
-		}
-	}
-	effect = {
-		if = {
-			limit = {
-				trigger_if = {
-					limit = {
-						OR = {
-							primary_title.tier = tier_barony
-							any_held_title = { count <= 1 }
-						}
-					}
-					OR = {
-						primary_title.title_province = { has_holding_type = castle_holding }
-						primary_title.title_province = { has_holding_type = tribal_holding }
-						primary_title.title_province = { has_holding_type = temple_citadel_holding }
-					}
-				}
-				trigger_else = { always = yes }
-			}
-			if = {
-				limit = { bp_can_become_federate_trigger = yes }
-				convert_to_roman_federate_government_effect = yes
-			}
-			#Single County Tribal grants
-			else_if = { #Tribal-only holdings
-				limit = { bp_can_become_tribal_trigger = yes }
-				change_government = tribal_government
-			}
-			else_if = {
-				limit = {
-					any_held_title = {
-						count = 1
-						is_landless_type_title = no
-						tier = tier_county
-						title_province = { has_holding_type = tribal_holding }
-					}
-				}
-				if = {
-					limit = { culture = { no_longer_in_tribal_era_trigger = no } }
-					change_government = tribal_government
-				}
-				else = { change_government = high_tribal_government }
-			}
-		}
 	}
 }
 
@@ -195,7 +116,6 @@ BP_grants_to_tribals_become_federate = {
 on_vassal_change = {
 	on_actions = {
 		BP_independent_roman_government_checks
-		BP_flip_federate_when_not_below_roman
 		BP_subroman_dynastic_under_subroman_admin
 		BP_convert_sub_roman_admin_to_dynastic
 		BP_subroman_under_roman_admin
@@ -225,13 +145,6 @@ BP_independent_roman_government_checks = {
 				}
 				change_government_subroman_administrative_effect = yes
 			}
-		}
-		#Independent Federates go tribal/high tribal
-		if = {
-			limit = {
-				government_has_flag = government_becomes_tribal_high_tribal_if_independent_or_not_under_roman
-			}
-			trigger_event = { on_action = BP_flip_federate_when_not_below_roman }
 		}
 		#Independent SubRoman Admins swap their existing laws for liege laws
 		#NB: Aristocracy laws are independent of each other so not needed to manipulate
@@ -312,10 +225,6 @@ BP_roman_admin_govs_under_nonroman_government_checks = {
 				DESTROY_NON_PRIMARY_TITULARS = no
 			}
 		}
-		else_if = {
-			limit = { government_has_flag = government_is_roman_federate }
-			bp_devolve_roman_federate_effect = yes
-		}
 	}
 }
 
@@ -344,52 +253,5 @@ on_rank_down = { # Will not fire during history execution or for dying character
 	on_actions = {
 		BP_convert_sub_roman_admin_to_dynastic
 		BP_independent_roman_government_checks
-	}
-}
-
-# root - Character who changed government
-# scope:old_government - Character's old government type
-on_government_change = {
-	on_actions = {
-		BP_check_federate_vassals
-		BP_remove_federate_nf_titles #Do last
-	}
-}
-
-BP_check_federate_vassals = {
-	trigger = {
-		BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
-		OR = {
-			scope:old_government = government_type:subroman_administrative_government
-			scope:old_government = government_type:roman_administrative_government
-		}
-	}
-	effect = {
-		every_vassal_or_below = {
-			limit = { has_government = roman_federate_government }
-			trigger_event = { on_action = BP_flip_federate_when_not_below_roman }
-		}
-		every_vassal_or_below = {
-			limit = {
-				OR = {
-					has_government = subroman_administrative_government
-					has_government = roman_administrative_government
-				}
-			}
-			trigger_event = { on_action = BP_roman_admin_govs_under_nonroman_government_checks }
-		}
-	}
-}
-
-BP_remove_federate_nf_titles = {
-	trigger = {
-		government_has_flag = government_is_roman_federate
-		any_held_title = { is_noble_family_title = yes }
-	}
-	effect = {
-		every_held_title = {
-			limit = { is_noble_family_title = yes }
-			prev = { destroy_title = prev }
-		}
 	}
 }

@@ -51,3 +51,110 @@ BP_create_federate_commander = {
 		}
 	}
 }
+
+##### Federate Government Condition Handling #####
+
+# A vassal changes their liege
+# root = vassal changing their status
+# scope:old_liege = the previous liege of the vassal
+# It is also fired for rulers gaining independence, those can be identified by checking current liege
+on_vassal_change = {
+	on_actions = {
+		#BP_independent_federate_devolution
+		#BP_federate_not_under_roman_government
+	}
+}
+
+BP_independent_federate_devolution = {
+	trigger = {
+		BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
+		is_independent_ruler = yes
+		government_has_flag = government_is_roman_federate
+	}
+	effect = {
+		debug_log = "HERE1"
+		if = { #If you're a kingdom, you become sub-roman...
+			limit = { root.primary_title.tier >= tier_kingdom }
+			change_government_subroman_administrative_effect = yes
+			every_vassal = {
+				if = {
+					limit = {
+						#NOT of the liege's culture or dynasty
+						NOT = { culture = this.liege.culture }
+						NOT = { dynasty ?= liege.dynasty }
+						#Either tribal or migratory Tribe
+						OR = {
+							culture = { no_longer_in_tribal_era_trigger = no }
+							culture = { has_cultural_parameter = becomes_roman_federates_in_most_cases }
+						}
+					}
+					convert_to_roman_federate_government_effect = yes
+					every_vassal_or_below = {
+						limit = { government_has_flag = is_a_roman_government }
+						convert_to_roman_federate_government_effect = yes
+					}
+				}
+				else = {
+					every_vassal_or_below = {
+						limit = { government_has_flag = is_a_roman_government }
+						change_government_subroman_administrative_effect = yes
+					}
+				}
+			}
+		}
+		#Otherwise, devolve the government
+		else = {
+			bp_devolve_roman_federate_effect = yes
+			every_vassal_or_below = {
+				limit = { government_has_flag = government_is_roman_federate }
+				bp_devolve_roman_federate_effect = yes
+			}
+		}
+	}
+}
+BP_federate_not_under_roman_government = {
+	trigger = {
+		BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
+		root.top_liege != root #Not Independent
+		#Liege isn't Roman Government
+		NOT = { root.liege = { government_has_flag = is_a_roman_government } }
+		has_government = roman_federate_government
+	}
+	effect = {
+		debug_log = "HERE2"
+		bp_devolve_roman_federate_effect = yes
+		every_vassal_or_below = {
+			limit = { government_has_flag = government_is_roman_federate }
+			bp_devolve_roman_federate_effect = yes
+		}
+	}
+}
+
+# root - Character who changed government
+# scope:old_government - Character's old government type
+on_government_change = {
+	on_actions = {
+		#BP_federate_not_under_roman_government_gov_change
+	}
+}
+
+BP_federate_not_under_roman_government_gov_change = {
+	trigger = {
+		BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
+		root.top_liege = root #Independent Ruler check only
+		OR = {
+			scope:old_government = government_type:subroman_administrative_government
+			scope:old_government = government_type:roman_administrative_government
+		}
+		NOR = {
+			government_has_flag = government_is_subroman_administrative
+			government_has_flag = government_is_roman_administrative
+		}
+	}
+	effect = {
+		debug_log = "HERE3"
+		every_vassal = {
+			trigger_event = { on_action = BP_federate_not_under_roman_government }
+		}
+	}
+}
