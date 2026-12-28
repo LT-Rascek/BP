@@ -7,37 +7,23 @@ Mechanics:
 - Need to filter all Roman Council positions so that Clerics & Federates are not shown period.
 
 History:
+- Fixup roman province borders to match the underlying ecclesiastical regions
 - Large scale fixup of `religion = christian_faith`
-- Make Basilicus, post-capture a criminal
+- Make Basilicus, post-capture a criminal(?)
 - Theocrat in Soissons that should be changed
 
-- Illegal government issues
-
-- Make Romano-Dacians High Tribals in line with mod decisions [DONE?]
-- Some Coptic Rite Greeks [DONE?]
-
---------------------
-
-[01:41:18][E][jomini_script_system.cpp:304]: Script system error!
-  Error: Failed to fetch a valid rite 'hanafi'
-  Script location: file: events/dlc/mpo/mpo_nomads_flavour_events.txt line: 2937 (nomad_events.0140:immediate)
-    file: events/dlc/mpo/mpo_nomads_flavour_events.txt line: 2932 (nomad_events.0140:immediate)
+Federates:
+- Need decision to abandon federate status if holder culture becomes Greco-Roman
+	- Will also need to overhaul federate succession more precisely
+- Need option to grant land to federates like the ecclesiastical button
 
 -----------------------
 
-  Error: every_title_maa_regiment effect [ Scoped object is not valid. Type: null weak (Landed_title - 4294967295)! ]
-  Script location: file: common/scripted_effects/BP_roman_administrative_effects.txt line: 129 (convert_title_troops_to_personal_troops_effect)
-    file: common/scripted_effects/BP_government_effects.txt line: 179 (convert_to_subroman_government_effect)
-    file: common/casus_belli_types/BP_event_war.txt line: 547 (odoacer_takeover_war:on_victory)
-    file: common/character_interactions/00_war.txt line: 453 (end_war_attacker_victory_interaction:on_accept)
+- Illegal government issues [DONE?]
+- Make Romano-Dacians High Tribals in line with mod decisions [DONE?]
+- Some Coptic Rite Greeks [DONE?]
 
 =======================
-
-  Error: Wrong scope for trigger for compare trigger 'dynasty_prestige_level': character, expected dynasty
-  Script location: file: common/decisions/BP_decisions/BP_major_decisions_cultural.txt line: 237 (2000th_anniversery_of_gothic_kingdom_decision:treasury:multiply)
-
-  Error: Event target link 'compare_value' returned an unset scope
-  Script location: file: common/decisions/BP_decisions/BP_major_decisions_cultural.txt line: 237 (2000th_anniversery_of_gothic_kingdom_decision:treasury:multiply)
 
 -----------------------
 

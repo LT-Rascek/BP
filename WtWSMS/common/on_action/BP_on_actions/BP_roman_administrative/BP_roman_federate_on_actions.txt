@@ -60,8 +60,8 @@ BP_create_federate_commander = {
 # It is also fired for rulers gaining independence, those can be identified by checking current liege
 on_vassal_change = {
 	on_actions = {
-		#BP_independent_federate_devolution
-		#BP_federate_not_under_roman_government
+		BP_independent_federate_devolution
+		BP_federate_not_under_roman_government
 	}
 }
 
@@ -72,22 +72,12 @@ BP_independent_federate_devolution = {
 		government_has_flag = government_is_roman_federate
 	}
 	effect = {
-		debug_log = "HERE1"
 		if = { #If you're a kingdom, you become sub-roman...
 			limit = { root.primary_title.tier >= tier_kingdom }
 			change_government_subroman_administrative_effect = yes
 			every_vassal = {
 				if = {
-					limit = {
-						#NOT of the liege's culture or dynasty
-						NOT = { culture = this.liege.culture }
-						NOT = { dynasty ?= liege.dynasty }
-						#Either tribal or migratory Tribe
-						OR = {
-							culture = { no_longer_in_tribal_era_trigger = no }
-							culture = { has_cultural_parameter = becomes_roman_federates_in_most_cases }
-						}
-					}
+					limit = { bp_can_become_federate_trigger = yes }
 					convert_to_roman_federate_government_effect = yes
 					every_vassal_or_below = {
 						limit = { government_has_flag = is_a_roman_government }
@@ -121,7 +111,6 @@ BP_federate_not_under_roman_government = {
 		has_government = roman_federate_government
 	}
 	effect = {
-		debug_log = "HERE2"
 		bp_devolve_roman_federate_effect = yes
 		every_vassal_or_below = {
 			limit = { government_has_flag = government_is_roman_federate }
@@ -134,7 +123,7 @@ BP_federate_not_under_roman_government = {
 # scope:old_government - Character's old government type
 on_government_change = {
 	on_actions = {
-		#BP_federate_not_under_roman_government_gov_change
+		BP_federate_not_under_roman_government_gov_change
 	}
 }
 
@@ -152,7 +141,6 @@ BP_federate_not_under_roman_government_gov_change = {
 		}
 	}
 	effect = {
-		debug_log = "HERE3"
 		every_vassal = {
 			trigger_event = { on_action = BP_federate_not_under_roman_government }
 		}
