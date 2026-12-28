@@ -148,6 +148,7 @@ roman_administrative_government = {
 	required_county_holdings = { castle_holding city_holding church_holding }
 
 	vassal_contract_group = roman_administrative_vassal
+	possible_grant_vassal_governments = { roman_federate_government }
 
 	can_get_government = {
 		#The LAAMP Construct Holding decision
@@ -355,6 +356,7 @@ subroman_administrative_government = {
 	required_county_holdings = { castle_holding city_holding church_holding }
 
 	compatible_government_type_succession = { subroman_administrative_government }
+	possible_grant_vassal_governments = { roman_federate_government }
 
 	vassal_contract_group = roman_administrative_vassal
 

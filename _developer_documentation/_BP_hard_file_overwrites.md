@@ -1,5 +1,4 @@
-﻿=================================================================
-Files that MUST replace Vanilla files (and why):
+﻿# Files that MUST replace Vanilla files (and why):
 =================================================================
 common/achievements/fp1_achievements.txt : Removing achievement references
 common/achievements/standard_achievements.txt : Removing achievement references
@@ -38,7 +37,7 @@ common/tax_slots/obligations/00_clan_tax_collector.txt : Seems to be required (1
 common/tutorials/* : Removed
 common/tutorial_lesson_chains/* : Removed
 
-#Events:
+# Events:
 events/historical_artifacts_events.txt : easier to directly override
 events/dlc/fp1/fp1_scandinavian_adventurer_events.txt : Just faster to update the whole thing (trigger change)
 events/dlc/tgp/tgp_silk_road_events.txt : Just faster to update the whole thing (trigger change)
@@ -47,6 +46,7 @@ events/global_culture_events.txt : Remove all these events as we'll use differen
 events/mpo_misc.txt : Prevent sudden cropping up of ahistoricla cultures
 events/tutorial_events.txt : Removed tutorial events
 
+# GFX
 gfx/portraits/portraits_modifiers/01_beards.txt : Removed references to removed Vanilla faiths
 gfx/portraits/portraits_modifiers/01_clothes.txt : Removed references to removed Vanilla faiths
 gfx/portraits/portraits_modifiers/01_headgear.txt : Removed references to removed Vanilla faiths
@@ -54,23 +54,20 @@ gfx/portraits/portraits_modifiers/50_beards_scripted_characters.txt : Removed re
 gfx/portraits/portraits_modifiers/50_hairstyles_scripted_characters.txt : Removed references to Vanilla scripted chars
 gfx/portraits/portraits_modifiers/50_headgear_scripted_characters.txt : Removed references to Vanilla scripted chars
 
+# History
 history/characters/* : Obvious reason
 history/titles/* : Obvious reason
 history/provinces/* : Obvious reason
 history/struggles/tgp_dynastic_cycle_history.txt : Suppressing the whole Chinese mechanic
 
-localization/english/load_tips_l_english.yml (Overwriting vanilla load tips)
-
-=================================================================
-Files that replace Vanilla files but probably/possibly shouldn't:
+# Files that replace Vanilla files but probably/possibly shouldn't:
 =================================================================
 common/buildings/00_common_buildings.txt : Soft overwrite of common buildings not working (circa 1.5)
 common/decisions/80_major_decisions_middle_europe.txt : Throws errors if not (circa 1.6.1.2)
 common/religion/doctrines/00_core_tenets.txt : All tenets must be in the same file (circa 1.4.4)
 common/script_values/02_religion_values.txt : Needs a hard overwrite for some reason (circa 1.6.1.2)
 
-==============================================================================
-Files that still use 'change_government' instead of BP gov conversion effects:
+# Files that still use 'change_government' instead of BP gov conversion effects:
 ==============================================================================
 events/activities/hold_court_activity/hold_court_events_general.txt: Only has theocracy change gov't, so **should** be fine
 events/decisions_events/major_decisions_events.txt: major_decisions.0002 is orphaned now, so it shouldn't matter

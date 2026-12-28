@@ -1,12 +1,19 @@
 ﻿=======================
-Testing:
+General Code Cleanup:
 -----------------------
-- Duplicate Celtic Pagan Rite, Nestorian Rite
+Event Override Options:
+- Getting Marital Practices to fire before concubines are removed; see about reworking flow
+- Combining the faith conversion event that cleans up WtWSMS faith traits
+- Stele carving event is based on county culture, not ruler culture
+- coronation_events.1032 (Holy Order Creation not blocked by innovation)
+- marriage_effect.2001: add piety gain effects from CK2 for Bridal Chamber (tenet_wedding_ceremonies)
 
+- Spamming Enarei traits...
 - File Capitalizations in religion folder
 
 Mechanics:
-- government_is_settled flag attachment...
+- Block refounding of Hellenic Pagan Head except by game decision or state faith of Empire tier or higher independent Hellenic Pagan Ruler
+- Christian faiths should not have coronation anointment stuff at start
 - Make it easier to learn liturgical languages
 - Make sure Christian Rites are always available if you already have it as part of the rite
 - Make sure rulers won't convert their capitals if same faith...
