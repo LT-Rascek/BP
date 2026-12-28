@@ -307,6 +307,23 @@ change_government_roman_administrative_effect = {
 			any_held_title = { count < 1 is_noble_family_title = yes }
 		}
 		create_noble_family_effect = { GOVERNMENT_GIVER = this }
+		#Succession Law update
+		if = {
+			limit = { is_independent_ruler = yes }
+			add_law_if_not_has_it_skip_effects_effect = { LAW = roman_acclamation_succession_law }
+		}
+		else = {
+			add_law_if_not_has_it_skip_effects_effect = { LAW = roman_appointment_succession_law }
+		}
+		#So domiciles aren't out-of-realm after migration because location hasn't updated...
+		custom_tooltip = {
+			text = you_get_a_domicile_in_your_capital
+			if = {
+				limit = { is_landed = yes }
+				this.domicile = { move_domicile = prev.capital_county.title_province }
+			}
+			else = { this.domicile = { move_domicile = prev.top_liege.capital_county.title_province } }
+		}
 		hidden_effect = {
 			add_treasury = {
 				value = 100
@@ -320,6 +337,9 @@ change_government_roman_administrative_effect = {
 }
 change_government_subroman_dynastic_effect = {
 	change_government = subroman_dynastic_government
+}
+change_government_roman_dynastic_effect = {
+	change_government = roman_dynastic_government
 }
 
 #For saving references to Sub-Roman Laws for hand-off between $TARGET_TYPE$ and $SOURCE_TYPE$ Governments
