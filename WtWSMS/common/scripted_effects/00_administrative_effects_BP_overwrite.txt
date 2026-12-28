@@ -167,14 +167,8 @@ change_to_administrative_effect = {
 			change_government = meritocratic_government
 		}
 		##### Changed from Vanilla vvvvv
-		else_if = { # Roman Federate; must be before either other option for logic reasons
-			limit = {
-				OR = {
-					scope:governor_liege = { government_has_flag = government_is_roman_administrative }
-					scope:governor_liege = { government_has_flag = government_is_subroman_administrative }
-				}
-				bp_can_become_federate_trigger = yes
-			}
+		else_if = { # Roman Federate
+			limit = { scope:governor_liege = { government_has_flag = government_is_roman_federate } }
 			change_government_roman_federate_effect = yes
 		}
 		else_if = { # Roman Administrative

@@ -173,7 +173,7 @@ migration_situation_war.0100 = {
 			text = all_vassals_become_subroman_or_roman_federate
 			every_vassal_or_below = {
 				limit = { this.capital_barony.title_province = { has_holding_type = castle_holding } }
-				if = { #Your culture becomes Roman Admin
+				if = { #Your culture becomes SubRoman Admin
 					limit = { this.culture = ROOT.culture }
 					convert_to_subroman_government_effect = yes
 				}

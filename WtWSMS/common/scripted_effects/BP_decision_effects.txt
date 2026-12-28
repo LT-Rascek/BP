@@ -976,3 +976,90 @@ bind_culture_to_rite_effect = {
 	}
 }
 
+abandon_federate_status_effect = {
+	if = {
+		limit = { liege = { government_has_flag = government_is_subroman_administrative } }
+		scope:the_actor = {
+			abandon_federate_status_notification_effect = {
+				GOVERNMENT_CONVERSION = change_government_subroman_administrative_effect
+			}
+			
+			change_government_subroman_administrative_effect = yes
+			every_vassal_or_below = {
+				limit = { government_has_flag = government_is_roman_federate }
+				change_government_subroman_administrative_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { liege = { government_has_flag = government_is_roman_administrative } }
+		scope:the_actor = {
+			abandon_federate_status_notification_effect = {
+				GOVERNMENT_CONVERSION = change_government_roman_administrative_effect
+			}
+			
+			change_government_roman_administrative_effect = yes
+			every_vassal_or_below = {
+				limit = { government_has_flag = government_is_roman_federate }
+				change_government_roman_administrative_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { liege = { government_has_flag = government_is_subroman_dynastic } }
+		scope:the_actor = {
+			abandon_federate_status_notification_effect = {
+				GOVERNMENT_CONVERSION = change_government_subroman_dynastic_effect
+			}
+			
+			change_government_subroman_dynastic_effect = yes
+			every_vassal_or_below = {
+				limit = { government_has_flag = government_is_roman_federate }
+				change_government_subroman_dynastic_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { liege = { government_has_flag = government_is_roman_dynastic } }
+		scope:the_actor = {
+			abandon_federate_status_notification_effect = {
+				GOVERNMENT_CONVERSION = change_government_roman_dynastic_effect
+			}
+			
+			change_government_roman_dynastic_effect = yes
+			every_vassal_or_below = {
+				limit = { government_has_flag = government_is_roman_federate }
+				change_government_roman_dynastic_effect = yes
+			}
+		}
+	}
+}
+
+abandon_federate_status_notification_effect = {
+	hidden_effect = {
+		every_player = {
+			limit = {
+				is_ai = no
+				OR = {
+					any_liege_or_above = { this = prev }
+					any_vassal_or_below = { this = prev }
+				}
+			}
+			send_interface_toast = {
+				type = msg_abandon_federate_neutral
+				title = abandon_federate_t
+				desc = abandon_federate_desc
+				left_icon = scope:the_actor
+				show_as_tooltip = {
+					scope:the_actor = {
+						$GOVERNMENT_CONVERSION$ = yes
+						every_vassal_or_below = {
+							limit = { government_has_flag = government_is_roman_federate }
+							$GOVERNMENT_CONVERSION$ = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}

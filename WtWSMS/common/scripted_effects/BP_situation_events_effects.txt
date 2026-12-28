@@ -45,7 +45,7 @@
 	else = { every_heir = { add_pressed_claim = scope:the_empire } }
 }
 convert_tribal_government_to_subroman_effect = {
-	convert_to_subroman_government_ignore_tier_effect = yes
+	convert_to_subroman_government_effect = yes
 	ordered_vassal_or_below = {
 		order_by = primary_title.tier
 		max = 9999
@@ -61,7 +61,7 @@ convert_tribal_government_to_subroman_effect = {
 					NOT = { this.capital_county.title_province = { has_holding_type = tribal_holding } }
 					NOT = { government_has_flag = government_is_theocracy }
 				}
-				convert_to_subroman_government_ignore_tier_effect = yes
+				convert_to_subroman_government_effect = yes
 			}
 			else_if = {
 				limit = { bp_can_become_federate_trigger = yes }
@@ -73,7 +73,7 @@ convert_tribal_government_to_subroman_effect = {
 				this.primary_title.title_province = { has_holding_type = castle_holding }
 				this.primary_title.county.holder = { government_has_flag = government_is_subroman_administrative_or_dynastic }
 			}
-			convert_to_subroman_government_ignore_tier_effect = yes
+			convert_to_subroman_government_effect = yes
 		}
 	}
 }

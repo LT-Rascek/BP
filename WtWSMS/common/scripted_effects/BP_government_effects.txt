@@ -166,22 +166,8 @@ convert_to_subroman_government_effect = {
 	if = {
 		limit = {
 			BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
-			this.primary_title.tier > tier_duchy
+			this.top_liege.primary_title.tier > tier_kingdom
 		}
-		change_government_subroman_administrative_effect = yes
-		if = {
-			limit = { is_independent_ruler = yes }
-			convert_personal_troops_to_title_troops_effect = yes
-		}
-	}
-	else = {
-		change_government = subroman_dynastic_government
-		convert_title_troops_to_personal_troops_effect = yes
-	}
-}
-convert_to_subroman_government_ignore_tier_effect = {
-	if = {
-		limit = { BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes }
 		change_government_subroman_administrative_effect = yes
 		if = {
 			limit = { is_independent_ruler = yes }

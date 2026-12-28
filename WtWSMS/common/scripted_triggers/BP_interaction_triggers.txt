@@ -80,7 +80,7 @@ BP_demand_conversion_trigger = {
 	NOT = { scope:recipient = { government_has_flag = government_is_theocracy } }
 }
 
-BP_block_ai_from_random_federate_generation_trigger = {
+BP_roman_ai_can_grant_land_trigger = {
 	trigger_if = {
 		limit = {
 			scope:actor = { is_ai = yes }
@@ -89,7 +89,38 @@ BP_block_ai_from_random_federate_generation_trigger = {
 				scope:actor = { government_has_flag = government_is_subroman_administrative }
 			}
 		}
-		scope:recipient = { bp_can_become_federate_grant_trigger = no }
+		trigger_if = { #Family overrides everything else
+			limit = { scope:actor.dynasty ?= scope:recipient.liege_or_court_owner.dynasty }
+			always = yes
+		}
+		trigger_else = {
+			trigger_if = { #If we're not primitives, no primitives ever.
+				limit = { scope:actor.culture = { no_longer_in_tribal_era_trigger = yes } }
+				scope:recipient.culture = { no_longer_in_tribal_era_trigger = yes }
+			}
+			#If we're Roman, only Roman or locals, so long as locals aren't primitive
+			trigger_if = {
+				limit = { scope:actor.culture = { has_cultural_parameter = greco_roman_social_tradition } }
+				OR = {
+					scope:recipient.culture = { has_cultural_parameter = greco_roman_social_tradition }
+					AND = {
+						any_in_list = {
+							list = target_titles
+							this.title_capital_county.culture ?= scope:recipient.culture
+						}
+						scope:recipient.culture = { no_longer_in_tribal_era_trigger = yes }
+					}
+				}
+			}
+			#If they have non-Roman laws oppressing Romans and aren't Romans, don't pick Romans
+			trigger_if = {
+				limit = {
+					scope:actor = { has_realm_law_flag = roman_characters_can_be_minorities }
+					NOT = { scope:actor.culture = { has_cultural_parameter = greco_roman_social_tradition } }
+				}
+				NOT = { scope:recipient.culture = { has_cultural_parameter = greco_roman_social_tradition } }
+			}
+		}
 	}
 }
 

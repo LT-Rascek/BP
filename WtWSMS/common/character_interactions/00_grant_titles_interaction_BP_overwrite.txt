@@ -183,7 +183,7 @@ grant_titles_interaction = {
 			}
 		}
 		##### Changed from Vanilla vvvvv
-		BP_block_ai_from_random_federate_generation_trigger = yes
+		BP_roman_ai_can_grant_land_trigger = yes
 		##### Changed from Vanilla ^^^^^
 	}
 
@@ -1537,13 +1537,6 @@ grant_titles_interaction = {
 				}
 			}
 		}
-		if = {
-			limit = {
-				BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
-				scope:recipient = { bp_can_become_federate_grant_trigger = yes }
-			}
-			custom_tooltip = will_convert_to_a_federate
-		}
 		##### Changed from Vanilla ^^^^^
 	}
 }
@@ -1821,7 +1814,7 @@ grant_governorship_interaction = {
 			tgp_is_ceremonial_liege_trigger = no
 		}
 		##### Changed from Vanilla vvvvv
-		BP_block_ai_from_random_federate_generation_trigger = yes
+		BP_roman_ai_can_grant_land_trigger = yes
 		##### Changed from Vanilla ^^^^^
 	}
 
@@ -2679,14 +2672,5 @@ grant_governorship_interaction = {
 				claimant_rivalry_mercy_effect = yes
 			}
 		}
-		##### Changed from Vanilla vvvvv
-		if = {
-			limit = {
-				BP_has_dlc_necessary_for_roman_admin_governments_trigger = yes
-				scope:recipient = { bp_can_become_federate_grant_trigger = yes }
-			}
-			custom_tooltip = will_convert_to_a_federate
-		}
-		##### Changed from Vanilla ^^^^^
 	}
 }

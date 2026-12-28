@@ -57,6 +57,11 @@
  restore_eastern_roman_empire_desc: "If Hellas and Anatolia could be reclaimed by a powerful Roman successor state, the eastern part of the empire may rise again from its ashes."
  restore_eastern_roman_empire_tooltip: "Replaces your current title with the Eastern Roman Empire; the Western Emperor" #the d_orthodox Patriach will respond in turn
  restore_eastern_roman_empire_confirm: "Rome Cannot be extinguished!"
+ ## Abandon Federate Status
+ abandon_federate_status: "Abandon Federate Contract"
+ abandon_federate_status_desc: "As time has gone on, our ways have aligned with our liege's and the maintenance of the Federate Contract no longer makes sense. We should abandon it."
+ abandon_federate_status_tooltip: "Convert your government to match your liege's government"
+ abandon_federate_status_confirm: "#italic Sic Transit Viae Mundi#!"
  # Minor Decisions
  ## Support Greens
  support_chariot_team_decision: "Support a Chariot Team"
@@ -76,4 +81,9 @@
  support_whites_item_desc: "Support the Whites"
  support_whites_tooltip: "Become a Whites Supporter"
  add_whites_supporter: "You gain the [trait|E] [GetTrait('whites_supporter').GetName( CHARACTER.Self )]"
+ #Triggers
+ our_culture_is_no_longer_tribal: "Your [culture|E] has at least 1 [innovation|E] in the $culture_era_classical_antiquity$ [era|E]"
+ #Messages
+ abandon_federate_t: "Federate Abandons Contract"
+ abandon_federate_desc: "[the_actor.GetName] has elected to abandon the federate contract as it is no longer relevant"
  

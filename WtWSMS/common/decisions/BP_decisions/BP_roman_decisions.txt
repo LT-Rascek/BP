@@ -675,6 +675,81 @@ restore_eastern_roman_empire = {
 		}
 	}
 }
+abandon_federate_status = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	decision_group_type = roman
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 60
+		empire = 30
+		hegemony = 0
+	}
+	
+	desc = abandon_federate_status_desc
+	selection_tooltip = abandon_federate_status_tooltip
+	
+	is_shown = { government_has_flag = government_is_roman_federate }
+	
+	is_valid = {
+		custom_tooltip = {
+			text = our_culture_is_no_longer_tribal
+			subject = root
+			culture = { no_longer_in_tribal_era_trigger = yes }
+		}
+		trigger_if = { #Either a count not under a federate...
+			limit = { primary_title.tier < tier_duchy }
+			NOT = { liege = { government_has_flag = government_is_roman_federate } }
+		}
+		trigger_else = { #... or the holder, the current heir are Romans or top liege culture.
+			OR = {
+				AND = {
+					culture = root.top_liege.culture
+					primary_title.current_heir.culture = root.top_liege.culture
+				}
+				AND = {
+					culture = { has_cultural_parameter = greco_roman_social_tradition }
+					primary_title.current_heir.culture = { has_cultural_parameter = greco_roman_social_tradition }
+				}
+			}
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	cost = {
+		prestige = {
+			value = 0
+			if = {
+				limit = { is_ai = no }
+				add = { #Free for counties, cost 250 per tier
+					value = 250
+					multiply = {
+						value = primary_title.tier
+						subtract = 2
+					}
+				}
+			}
+		}
+	}
+	
+	effect = {
+		save_scope_as = the_actor
+		abandon_federate_status_effect = yes
+	}
+	
+	ai_potential = { always = yes }
+	
+	ai_will_do = { base = 100 }
+}
+
 ### Minor Decisions
 support_chariot_team_decision = {
 	picture = {
