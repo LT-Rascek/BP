@@ -324,18 +324,29 @@ is_grant_government_valid = {
 			}
 		}
 		trigger_if = {
-			limit = { scope:actor = { is_ai = no } }
-			any_in_list = {
-				list = target_titles
-				count = 1
-				tier = tier_duchy
-				OR = {
-					title_province ?= { has_holding_type = castle_holding }
-					title_province ?= { has_holding_type = tribal_holding }
-					title_province ?= { has_holding_type = temple_citadel_holding }
+			limit = { root = { is_ai = no } }
+			custom_tooltip = {
+				text = federate_must_give_a_county
+				any_in_list = {
+					list = target_titles
+					count = 1
+					tier = tier_duchy
+					save_temporary_scope_as = the_duchy
 				}
 			}
-			
+			custom_tooltip = {
+				text = all_federate_counties_must_be_in_one_duchy
+				any_in_list = {
+					list = target_titles
+					tier = tier_county
+					this.duchy = scope:the_duchy
+					OR = {
+						title_province ?= { has_holding_type = castle_holding }
+						title_province ?= { has_holding_type = tribal_holding }
+						title_province ?= { has_holding_type = temple_citadel_holding }
+					}
+				}
+			}
 			scope:recipient = { bp_can_become_federate_trigger = yes }
 			# cooldown if you can't use the holding
 			trigger_if = {

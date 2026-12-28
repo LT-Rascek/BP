@@ -20,7 +20,10 @@ has_ability_to_reform_rome_directly_trigger = {
 }
 
 no_longer_in_tribal_era_trigger = {
-	any_known_innovation = { innovation_era = culture_era_classical_antiquity }
+	custom_description = {
+		text = has_at_least_one_classical_antiquity_innovation
+		any_known_innovation = { innovation_era = culture_era_classical_antiquity }
+	}
 }
 
 the_culture_or_parent_is_with_heritage_trigger = {
