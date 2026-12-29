@@ -146,6 +146,8 @@ Note:
 - Dynamic liturgical language system to replace the various hard-coded systems
 
 ### Schemes
+- Scheme to study liturgical languages
+	- This differs from the current scheme because you can't target anyone for some
 - Add scheme for vassals to try and increase aristocratic control laws
 	- Might work better as meta-scheme conspiracy talked about in the coop
 

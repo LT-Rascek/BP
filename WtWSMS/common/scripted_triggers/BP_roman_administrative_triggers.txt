@@ -100,7 +100,7 @@ bp_can_become_federate_trigger = { #Root is char under consideration
 		#NOT of the liege's culture or dynasty
 		NOT = { culture = this.liege_or_court_owner.culture }
 		NOT = { dynasty ?= liege_or_court_owner.dynasty }
-		#Either tribal or migratory Tribe
+		#Either tribal or Migratory Tribe
 		OR = {
 			culture = { no_longer_in_tribal_era_trigger = no }
 			culture = { has_cultural_parameter = becomes_roman_federates_in_most_cases }

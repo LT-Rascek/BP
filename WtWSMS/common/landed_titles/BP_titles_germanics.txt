@@ -190,19 +190,6 @@ k_skiria = {
 	
 	can_create = { general_kingdom_title_creation_trigger = yes }
 }
-d_marcomanni = {
-	color = { 155 22 22 }
-	capital	= c_asturias_de_oviedo # Asturias de Oviedo
-	ignore_titularity_for_title_weighting = yes
-	ai_primary_priority = {
-		if = {
-			limit = { culture = culture:marcomanni }
-			add = @always_primary_score
-		}
-	}
-	
-	can_create = { general_kingdom_title_creation_trigger = yes }
-}
 d_lombards = {
 	color = { 153 102 153 }
 	capital = c_breslau

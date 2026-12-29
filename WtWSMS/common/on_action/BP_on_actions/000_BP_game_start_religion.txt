@@ -731,6 +731,21 @@ send_bishops_to_employers_by_date = {
 				}
 			}
 		}
+		#Troyes
+		if = {
+			limit = {
+				current_year >= 426
+				current_year < 478
+			}
+			character:1007011 = { set_employer = title:c_troyes.holder }
+			title:c_troyes.holder = { #Lupus of Troyes
+				assign_councillor_type = {
+					type = councillor_court_chaplain
+					target = character:1007011
+					remove_existing_councillor = yes
+				}
+			}
+		}
 	}
 }
 

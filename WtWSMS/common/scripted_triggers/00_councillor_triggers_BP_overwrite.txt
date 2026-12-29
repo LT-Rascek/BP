@@ -255,14 +255,6 @@ task_conversion_valid_county_trigger = {
 					}
 				}
 			}
-			##### Changed from Vanilla vvvvv
-			
-			#Same Faith righteous will not convert if the county is of a rite culture already
-			trigger_if = {
-				limit = { scope:councillor_liege.faith = scope:county.faith }
-				NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
-			}
-			##### Changed from Vanilla ^^^^^
 		}
 		# Converting Astray faiths only happens during certain circumstances
 		trigger_if = {
@@ -478,6 +470,31 @@ task_conversion_valid_county_trigger = {
 			}
 		}
 		scope:councillor_liege.rite = { any_rite_culture = { this = scope:county.culture } }
+	}
+	#WtWSMS AI related behavior control
+	trigger_if = {
+		limit = { scope:councillor_liege = { is_ai = yes } }
+		#AI will decline to remove any Jews from the holy land so long as rite cultures are there
+		trigger_if = {
+			limit = {
+				any_county_in_region = { region = custom_jewish_holy_land this = scope:county }
+				scope:county.religion = religion:judaism_religion
+			}
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+		}
+		#AI will decline to remove _Reformed_ Ethnic Religions so long as rite cultures are there
+		trigger_if = {
+			limit = {
+				scope:county.rite = { rite_has_parameter = tenet_ethnic_religion_conversion_resistence }
+				NOT = { scope:county.rite = { rite_has_parameter = unreformed } }
+			}
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+		}
+		#AI will decline to convert same faith if the county is of a rite culture already
+		trigger_if = {
+			limit = { scope:councillor_liege.faith = scope:county.faith }
+			NOT = { scope:county.rite = { any_rite_culture = { this = scope:county.culture } } }
+		}
 	}
 	##### Changed from Vanilla ^^^^^
 }
