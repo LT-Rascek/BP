@@ -1,0 +1,60 @@
+﻿##### Changed from Vanilla: Applies Enarei trait where applicable
+mendicant_mystic_character = {
+	age = { 30 80 }
+	dynasty = none
+	# Education
+	random_traits_list = {
+		count = 1
+		education_learning_1 = {
+			weight = { base = 20 }
+		}
+		education_learning_2 = {
+			weight = { base = 30 }
+		}
+		education_learning_3 = {
+			weight = { base = 30 }
+		}
+		education_learning_4 = {
+			weight = { base = 20 }
+		}
+	}
+	# Mystical Education
+	trait = lifestyle_mystic
+	trait = devoted
+	trait = zealous
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	gender_female_chance = {
+		if = {
+			limit = { root.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+			add = 0
+		}
+		else_if = {
+			limit = { root.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+			add = 100
+		}
+		else = {
+			add = 50
+		}
+	}
+	learning = max_template_high_skill
+	prowess = {
+		min_template_high_skill
+		max_template_high_skill
+	}
+	after_creation = {
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		##### Changed from Vanilla vvvvv
+		if = { #Enaree Diviners
+			limit = { this.rite = { rite_has_parameter = utilizes_enarei } }
+			add_trait = enarei
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+}

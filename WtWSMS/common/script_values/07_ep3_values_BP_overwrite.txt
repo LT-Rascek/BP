@@ -125,7 +125,58 @@ admin_title_troop_command_cost_value = {
 		}
 		subtract = {
 			value = define:NAdministrative|BASE_REASSIGN_COST
-			multiply = 1.50
+			multiply = {
+				value = 1.00
+				#Federates are temperamental
+				if = {
+					limit = { government_has_flag = government_is_roman_federate }
+					add = 0.25
+					#Alliances are an automatic boost, regardless of other relations
+					if = {
+						limit = { root.holder = { is_allied_to = scope:actor } }
+						add = 0.25
+					}
+					#Federates are cheap to call if they really like you
+					if = {
+						limit = {
+							OR = {
+								root.holder = { has_relation_best_friend = scope:actor }
+								root.holder = { has_relation_blood_brother = scope:actor }
+								root.holder = { has_relation_friend = scope:actor }
+								trigger_if = {
+									limit = {
+										NOR = {
+											root.holder = { has_relation_grudge = scope:actor }
+											root.holder = { has_relation_nemesis = scope:actor }
+											root.holder = { has_relation_rival = scope:actor }
+										}
+									}
+									root.holder = { has_relation_lover = scope:actor }
+								}
+							}
+						}
+						add = 0.25
+					}
+					#Federates are much more expensive to call if they hate You
+					else_if = {
+					limit = {
+							trigger_if = {
+								limit = {
+									NOT = { root.holder = { has_relation_lover = scope:actor } }
+								}
+								OR = {
+									root.holder = { has_relation_grudge = scope:actor }
+									root.holder = { has_relation_nemesis = scope:actor }
+									root.holder = { has_relation_rival = scope:actor }
+								}
+							}
+						}
+						add = -0.50
+					}
+					#TODO: Weight by opinion
+				}
+				else = { add = 0.50 }
+			}
 			desc = ROMAN_ADMIN_TROOP_COST_REDUCTION
 		}
 	}
@@ -225,6 +276,9 @@ admin_title_troop_command_cost_value = {
 		}
 		multiply = 100000
 	}
+	##### Changed from Vanilla vvvvv
+	min = 0 #TANSFAL
+	##### Changed from Vanilla ^^^^^
 }
 ##### Changed from Vanilla: Linked in Roman Federate contract effects
 
