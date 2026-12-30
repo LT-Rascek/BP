@@ -1240,6 +1240,11 @@ automutiliation_decision = {
 		}
 	}
 
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+	}
+
 	effect = {
 		add_piety_level = 1
 		change_spiritual_fulfillment = 20
@@ -1329,6 +1334,129 @@ automutiliation_decision = {
 		}
 	}
 }
+##### Enarei Decisions
+find_enarei = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/priests_grey.dds"
+	}
+	decision_group_type = religious
+
+	desc = find_enarei_desc
+	selection_tooltip = find_enarei_tooltip
+
+	cooldown = { years = 10 }
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	is_shown = {
+		rite = { rite_has_parameter = enables_find_enarei_decision }
+		is_landed_or_landless_administrative_or_theocratic = yes
+	}
+
+	is_valid = {
+		#If the rite has changed to not allow for men to be clerics, inform the player
+		trigger_if = {
+			limit = { rite = { rite_has_parameter = clergy_must_be_female } }
+			OR = {
+				rite = { rite_has_parameter = clergy_can_be_either_gender }
+				rite = { rite_has_parameter = clergy_must_be_male }
+			}
+		}
+		#If you employ one, they have to be terrible to be allowed to replace
+		trigger_if = {
+			limit = { employs_court_position = court_enaree_court_position }
+			custom_tooltip = {
+				text = your_enaree_is_terrible
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value < 25
+					}
+				}
+			}
+			any_courtier = {
+				has_court_position = court_enaree_court_position
+				aptitude = {
+					court_position = court_enaree_court_position
+					value > 25
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available = yes
+	}
+
+	cost = {
+		piety = 250
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = you_appoint_enaree_as_court_enaree_court_position
+			create_character = {
+				template = enaree_character
+				employer = root
+				save_scope_as = new_enaree
+			}
+			random_courtier = {
+				limit = { has_court_position = court_enaree_court_position }
+				save_scope_as = old_enaree
+			}
+			if = {
+				limit = { exists = scope:old_enaree }
+				replace_court_position = {
+					recipient = scope:new_enaree
+					holder = scope:old_enaree
+					court_position = court_enaree_court_position
+				}
+				#It's okay, I'm incompetent now...
+				scope:old_enaree ?= {
+					remove_opinion = {
+						target = root
+						modifier = revoked_court_position_opinion
+						single = yes
+					}
+				}
+			}
+			else = {
+				appoint_court_position = {
+					recipient = scope:new_enaree
+					court_position = court_enaree_court_position
+				}
+			}
+		}
+		hidden_effect = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = appointed_enaree_t
+				desc = appointed_enaree_desc
+				custom_tooltip = appointed_enaree_tt
+				left_icon = scope:new_enaree
+			}
+		}
+	}
+	
+	ai_potential = {
+		is_at_war = no
+		NOT = { has_trait = cynical }
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
 
 ### Hindu Decisions
 

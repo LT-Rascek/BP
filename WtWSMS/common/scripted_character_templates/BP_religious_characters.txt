@@ -1,0 +1,165 @@
+﻿enaree_character = { #Based on CK2 ENA.3001 effects
+	age = { 30 50 }
+	dynasty = none
+	diplomacy = { 6 10 }
+	martial = { 6 10 }
+	stewardship = { 6 10 }
+	intrigue = { 6 10 }
+	learning = { 6 10 }
+	# Education
+	random_traits_list = {
+		count = 1
+		education_learning_1 = {
+			weight = { base = 10 }
+		}
+		education_learning_2 = {
+			weight = { base = 35 }
+		}
+		education_learning_3 = {
+			weight = { base = 35 }
+		}
+		education_learning_4 = {
+			weight = { base = 20 }
+		}
+	}
+	# Mystical Education
+	trait = enarei
+	trait = lifestyle_mystic #Divination
+	trait = loyal #Loyal modifier replaces CK2 +100 opinion
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	gender_female_chance = 0
+	learning = decent_skill_rating
+	after_creation = {
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		#Small Chance of being extraordinarily skilled in some additional way
+		random_list = {
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = intellect_bad_1
+						has_trait = intellect_bad_2
+						has_trait = intellect_bad_3
+					}
+				}
+				add_diplomacy_skill = { 0 10 }
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = intellect_bad_1
+						has_trait = intellect_bad_2
+						has_trait = intellect_bad_3
+					}
+				}
+				add_martial_skill = { 0 10 }
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = intellect_bad_1
+						has_trait = intellect_bad_2
+						has_trait = intellect_bad_3
+					}
+				}
+				add_stewardship_skill = { 0 10 }
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = intellect_bad_1
+						has_trait = intellect_bad_2
+						has_trait = intellect_bad_3
+					}
+				}
+				add_intrigue_skill = { 0 10 }
+			}
+			1 = {
+				trigger = {
+					NOR = {
+						has_trait = intellect_bad_1
+						has_trait = intellect_bad_2
+						has_trait = intellect_bad_3
+					}
+				}
+				add_diplomacy_skill = { 0 10 }
+			}
+			95 = { } #NOOP
+		}
+		#Chance of specific traits valuable to Enarei, based on skeletons from Enarei burials
+		random = {
+			chance = 5
+			add_trait = weak
+			modifier = {
+				factor = 0
+				has_trait = weak
+			}
+		}
+		random = {
+			chance = 5
+			add_trait = impotent
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = impotent
+					has_trait = infertile
+				}
+			}
+		}
+		random = {
+			chance = 3 #Congenital
+			add_trait = infertile
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = impotent
+					has_trait = infertile
+				}
+			}
+		}
+		random = {
+			chance = 5
+			add_trait = physique_bad_1
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = physique_good_1
+					has_trait = physique_bad_1
+				}
+			}
+		}
+		random = {
+			chance = 3
+			add_trait = physique_good_1
+			modifier = {
+				factor = 0
+				OR = {
+					has_trait = physique_good_1
+					has_trait = physique_bad_1
+				}
+			}
+		}
+		random = {
+			chance = 5
+			add_trait = melodious_voice
+			modifier = {
+				factor = 0
+				NOR = {
+					has_trait = melodious_voice
+					has_trait = powerful_voice
+					has_trait = calm_voice
+				}
+			}
+		}
+		#Starting Resources
+		add_piety = 500
+		add_prestige = 500
+		add_gold = 25
+	}
+}

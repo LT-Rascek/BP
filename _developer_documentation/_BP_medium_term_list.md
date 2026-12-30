@@ -37,6 +37,9 @@ Note:
 	- 481 Bookmark as well?
 
 ### Buildings:
+- Recreate An-Nahrawan from parts of b_an_nahrawan (current Ctesiphon) and b_baquba provinces
+- Buildings
+	- Implement Sarvestan Palace (or not?)
 - Cathedrals:
 	- Add necessary cathedrals in history files (Lyon, Jerusalem, &c.)
 	- Update the triggers involved for cathedrals
@@ -236,6 +239,22 @@ Note:
 	- Minority decline mechanic
 	- Complete code cleanup
 	- Bounteous plunder event should have a chance at yielding a minority if the development is high enough
+
+=======================
+#Flavor:
+-----------------------
+This isn't flavorization; this is for things that could use more filling out or are short one-offs
+taken from CK2 WtWSMS
+
+Religion:
+- Egyptian Religion and Egyptian Syncretism(?):
+	- Attach doctrine parameter and Pet Cat cycle gets an additional piety modifier
+- Scythian Religion:
+	- Overhaul Enaree Trait Icon with image of Artimpasa
+	- Enaree castigating you for your sins events
+	- Djiorgwyba/Dzhiorguba festival activity
+		- Celebrates Uastyrdzhi, celebrated in November
+		- Taken probably from Saint George, so might be created when Christian syncretism is high
 
 # Appendix
 ==========

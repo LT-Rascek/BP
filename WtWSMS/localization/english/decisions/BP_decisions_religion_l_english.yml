@@ -1,10 +1,13 @@
 ﻿l_english:
  #Automutilation
  automutiliation_decision: "Automutiliation"
- automutiliation_decision_desc_alt: "I feel called to emulate the great consort Attis both in piety and in deed by disfiguring myself in his image."
  automutiliation_decision_confirm: "Confirm"
+ automutiliation_decision_desc_alt: "I feel called to emulate the great consort Attis both in piety and in deed by disfiguring myself in his image."
  automutiliation_decision_tooltip: "Devote yourself to Cybele by becoming a eunuch."
- TEXT_IS_A_RULER_AND_HAS_A_PLAYER_HEIR: "You have a [player_heir|E]."
+ find_enarei: "Search for an #italic Enaree#!"
+ find_enarei_confirm: "Search high and low for our new #italic Enaree#!"
+ find_enarei_desc: "Among the various [ROOT.Char.GetRite.GetNameNoTooltip] diviners, shamans and priests, a special hereditary caste of gifted diviners granted powers by the deity Artimpasa are said to be the highest class of diviners. This caste of male diviners don women's clothing, utilize feminine voice and grammar, and may or may not have represented some form of alternate gender identity."
+ find_enarei_tooltip: "Find a new Enaree diviner"
  raise_circumcellions_decision: "Raise #italic Agonistici#!"
  raise_circumcellions_decision_confirm: "Confirm"
  raise_circumcellions_decision_desc: "Roving bands of Donatists have for long been a problem for the rulers of Northern Africa who do not adhere to their doctrine. As a Donatist ruler, you may enlist these bands in your service at piety cost for the cause of the religion in the ongoing war."
@@ -14,13 +17,20 @@
  reaffirm_faith_decision_desc: "As I have adopted [GetTenetType('tenet_credobaptism').GetBaseName] as a personal belief, I have the opportunity to affirm my faith, strengthening my commitment to the divine."
  reaffirm_faith_decision_tooltip: "Reaffirm your faith, spending [piety|E] to increase @spiritual_fulfillment_icon![spiritual_fulfillment|E]"
  #Tooltips and effects
- reaffirm_faith_factors: "#weak Your [spiritual_fulfillment|E] is increased for every [virtue|E] you embody, and decreased even more for every [sin|E] you have.\nThe greater your [piety_level|E], the more the sins weigh on you and the less your virtues help you.\n[GetTrait('zealous').GetName( GetNullCharacter )] characters magnify both the weight of sins and virtues and increases the base [spiritual_fulfillment|E] provided, while [GetTrait('fickle').GetName( GetNullCharacter )] or [GetTrait('eccentric').GetName( GetNullCharacter )] characters add to the base [spiritual_fulfillment|E] of the #V $reaffirm_faith_decision$#!\nMinimum [spiritual_fulfillment|E] gain for this decision is @spiritual_fulfillment_icon!#P 5#!#!"
+ TEXT_IS_A_RULER_AND_HAS_A_PLAYER_HEIR: "You have a [player_heir|E]."
  at_least_on_county_is_your_rite: "At least one county in your [domain|E] is your [rite|E]"
- no_effect: "As there is no [county|E] in your realm that is your [rite|E], this decision cannot be taken"
  circumcellions_army_name: "Circumcellions"
- circumellions_raised_title: "Circumcellions Raised!"
  circumellions_raised_desc: "[circumellions_raiser.GetName] has raised Circumcellions in [circumellions_raiser.GetHerHim] current wars, adding more soldiers to [circumellions_raiser.GetHerHim]."
+ circumellions_raised_title: "Circumcellions Raised!"
  circumellions_raised_tt: "[circumellions_raiser.GetName] raised [circumellions_raiser.MakeScope.ScriptValue('num_raised_circumcellions_levies')] levies and [circumellions_raiser.MakeScope.ScriptValue('num_raised_circumcellions_infantry')] light infantry."
+ no_effect: "As there is no [county|E] in your realm that is your [rite|E], this decision cannot be taken"
+ reaffirm_faith_factors: "#weak Your [spiritual_fulfillment|E] is increased for every [virtue|E] you embody, and decreased even more for every [sin|E] you have.\nThe greater your [piety_level|E], the more the sins weigh on you and the less your virtues help you.\n[GetTrait('zealous').GetName( GetNullCharacter )] characters magnify both the weight of sins and virtues and increases the base [spiritual_fulfillment|E] provided, while [GetTrait('fickle').GetName( GetNullCharacter )] or [GetTrait('eccentric').GetName( GetNullCharacter )] characters add to the base [spiritual_fulfillment|E] of the #V $reaffirm_faith_decision$#!\nMinimum [spiritual_fulfillment|E] gain for this decision is @spiritual_fulfillment_icon!#P 5#!#!"
+ you_appoint_enaree_as_court_enaree_court_position: "Your vassals and courtiers will seek an Enaree to appoint as your [GetCourtPositionType('court_enaree_court_position').GetName()]"
+ your_enaree_is_terrible: "Your current Enaree's aptitude is $SKILL_TERRIBLE$"
+ #Messages
+ appointed_enaree_t: "Appointed Enaree"
+ appointed_enaree_desc: "[new_enaree.GetName] has been found and appointed as your [GetCourtPositionType('court_enaree_court_position').GetName()]"
+ appointed_enaree_tt: "You found an Enaree to work as your $court_enaree_court_position$"
  #####
  #Select Hindu Philosophy
  select_hindu_philosophy_decision: "Select Hindu Philosophy"

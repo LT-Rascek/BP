@@ -41,16 +41,7 @@ Tribes and Migration
 -----------------------------------------------------------------
 Christianity
 -----------------------------------------------------------------
-- Christian Doctrines:
-	- Christologies influencing inter-faith views (hostile vs. evil)
-	- Eucharistic Theology effects? Piety vs. Prestige vs. Same Faith Opinion
-	- Remove Zealous/Cynical from Total Depravity; instead add `faith_modifiers` to them
-	- Rites need to have some sort of effect
-- Split Miaphysistism and Coptic Faith for Tenets? One covers the Egyptian practices, the other covers the Imperial practices (e.g., Anastasius I, Basilicus)
-- Marcionism should have the Apellian/Potitian/Synerian split, with options for achieving a singular vision, kind of like the Vanilla Adoptionist setup
-- Make house_of_david the saviour variant for Jews
 - Add Antinomian category (really just a clone of shunned) for antinomianism for the crime doctrines
-- Extend GHW values in /common/script_values/02_religion_values.txt for preset holy site fallbacks and distance reductions
 - Shunned Marriage doctrine (talk to RE team) for pre-celebacy faiths
 - Buildings
 	- Implement Church of the Holy Sepulchre
@@ -60,9 +51,6 @@ Persia
 -----------------------------------------------------------------
 Pre-Persian (Old Persian) Culture:
 	- Implementation of Old Persian namelist if it isn't already used.
-- Recreate An-Nahrawan from parts of b_an_nahrawan (current Ctesiphon) and b_baquba provinces
-- Buildings
-	- Implement Sarvestan Palace (or not?)
 -----------------------------------------------------------------
 Islam
 -----------------------------------------------------------------

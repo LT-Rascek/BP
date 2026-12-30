@@ -1,0 +1,443 @@
+﻿court_enaree_court_position = {
+	sort_order = 300
+	max_available_positions = 1
+	skill = learning
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_nomadic
+		}
+		animation = prayer
+		background = "gfx/interface/illustrations/event_scenes/mpo_temple_steppe.dds"
+	}
+
+	court_position_asset = {
+		animation = happy_teacher
+		background = "gfx/interface/illustrations/event_scenes/ep2_holysite_tribal.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 25 50 75 100 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	aptitude = {
+		value = 0
+		add = {
+			value = learning
+			multiply = 3
+			max = 75
+			desc = court_position_skill_learning
+		}
+		if = {
+			limit = {
+				has_trait = erudite
+			}
+			add = {
+				value = 15
+				desc = court_position_erudite_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add = {
+				value = 15
+				desc = court_position_zealous_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = cynical
+			}
+			add = {
+				value = -25
+				desc = court_position_cynical_trait
+			}
+		}
+		#These traits would align with divination ability
+		#Genius and Idiot instead feed more directly into learning
+		if = {
+			limit = { has_trait = perceptive }
+			add = {
+				value = 05
+				desc = court_position_perceptive_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = absentminded }
+			add = {
+				value = -10
+				desc = court_position_absentminded_trait
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_mystic }
+			add = {
+				value = 10
+				desc = court_position_lifestyle_mystic_trait
+			}
+		}
+		if = {
+			limit = { has_trait = devoted }
+			add = {
+				value = 10
+				desc = court_position_devoted_trait
+			}
+		}
+		if = {
+			limit = { num_sinful_traits > 0 }
+			add = {
+				value = {
+					value = -10
+					multiply = num_sinful_traits
+				}
+				desc = court_position_num_sinful_traits
+			}
+		}
+		if = {
+			limit = { num_virtuous_traits > 0 }
+			add = {
+				value = {
+					value = 10
+					multiply = num_virtuous_traits
+				}
+				desc = court_position_num_virtuous_traits
+			}
+		}
+		#Congenital failures; Enarei burials show a propensity for delayed sexual development markers
+		#so traits associated with masculine features are viewed as negative for the role
+		
+		#Height
+		if = {
+			limit = { has_trait = tall }
+			add = {
+				value = -10
+				desc = court_position_tall_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = giant }
+			add = {
+				value = -20
+				desc = court_position_giant_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = dwarf }
+			add = {
+				value = -10
+				desc = court_position_dwarf_trait
+			}
+		}
+		#Presence
+		if = {
+			limit = { has_trait = imposing }
+			add = {
+				value = -10
+				desc = court_position_imposing_trait
+			}
+		}
+		#Voice
+		if = {
+			limit = { has_trait = melodious_voice }
+			add = {
+				value = 20
+				desc = court_position_melodious_voice_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = powerful_voice }
+			add = {
+				value = -20
+				desc = court_position_powerful_voice_trait
+			}
+		}
+		#Physique; the more extreme, the worse (as it will tend towards a strong gender expression),
+		#but good_1 and bad_1 are actually better than normal
+		if = {
+			limit = { has_trait = physique_bad_1 }
+			add = {
+				value = 5
+				desc = court_position_physique_bad_1_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = physique_bad_2 }
+			add = {
+				value = -5
+				desc = court_position_physique_bad_2_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = physique_bad_3 }
+			add = {
+				value = -10
+				desc = court_position_physique_bad_3_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = physique_good_1 }
+			add = {
+				value = 5
+				desc = court_position_physique_good_1_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = physique_good_2 }
+			add = {
+				value = -5
+				desc = court_position_physique_good_2_trait
+			}
+		}
+		else_if = {
+			limit = { has_trait = court_position_physique_good_3_trait }
+			add = {
+				value = -10
+				desc = court_position_devoted_trait
+			}
+		}
+		#Some unexpected physical defects that help
+		if = {
+			limit = { has_trait = weak }
+			add = {
+				value = 10
+				desc = court_position_weak_trait
+			}
+		}
+		if = {
+			limit = { has_trait = impotent }
+			add = {
+				value = 10
+				desc = court_position_impotent_trait
+			}
+		}
+		if = {
+			limit = { has_trait = infertile }
+			add = {
+				value = 10
+				desc = court_position_infertile_trait
+			}
+		}
+		#Various Imperfections
+		if = {
+			limit = { has_trait = wrymouth }
+			add = {
+				value = -5
+				desc = court_position_wrymouth_trait
+			}
+		}
+		if = {
+			limit = { has_trait = harelip }
+			add = {
+				value = -5
+				desc = court_position_harelip_trait
+			}
+		}
+		if = {
+			limit = { has_trait = scarred }
+			add = {
+				value = -5
+				desc = court_position_scarred_trait
+			}
+		}
+		if = {
+			limit = { has_trait = clubfooted }
+			add = {
+				value = -5
+				desc = court_position_clubfooted_trait
+			}
+		}
+		if = {
+			limit = { has_trait = spindly }
+			add = {
+				value = -5
+				desc = court_position_spindly_trait
+			}
+		}
+		if = {
+			limit = { has_trait = scaly }
+			add = {
+				value = -5
+				desc = court_position_scaly_trait
+			}
+		}
+		if = {
+			limit = { has_trait = albino }
+			add = {
+				value = -5
+				desc = court_position_albino_trait
+			}
+		}
+		if = {
+			limit = { has_trait = bleeder }
+			add = {
+				value = -20
+				desc = court_position_bleeder_trait
+			}
+		}
+		if = {
+			limit = { has_trait = hunchbacked }
+			add = {
+				value = -20
+				desc = court_position_devoted_trait
+			}
+		}
+	}
+
+	is_shown = {
+		rite = { rite_has_parameter = utilizes_enarei }
+		is_landed_or_landless_administrative_or_theocratic = yes
+		trigger_if = {
+			limit = {
+				is_ai = yes
+				highest_held_title_tier <= tier_county
+			}
+			always = no
+		}
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	valid_position = {
+		is_landed_or_landless_administrative_or_theocratic = yes
+	}
+
+	is_shown_character = {
+		scope:employee = { has_trait = enarei }
+		scope:employee = { is_male = yes } #Sanity Check
+		scope:employee = { is_adult = yes }
+	}
+
+	valid_character = {
+		#Non-landed please
+		scope:employee = { is_courtier_of = scope:liege }
+		#No sending your kids off to the monastery as pagans
+		NOT = { scope:employee = { is_close_or_extended_family_of = scope:liege } }
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		piety = {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = court_enaree } }
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = court_enaree_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = court_enaree_total_salary_value
+			}
+		}
+		piety = court_enaree_piety_salary_value
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = court_enaree_total_salary_value
+		}
+		piety = {
+			value = court_enaree_piety_salary_value
+		}
+		round = no
+	}
+
+	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
+	scaling_employer_modifiers = {
+		terrible = {
+			monthly_piety_gain_per_court_position_add = 0.00
+			lifestyle_mystic_xp_gain_mult = -0.02
+			monthly_piety_gain_mult = 0.01
+		}
+		poor = {
+			monthly_piety_gain_per_court_position_add = 0.00
+			lifestyle_mystic_xp_gain_mult = 0.00
+			monthly_piety_gain_mult = 0.02
+		}
+		average = {
+			monthly_piety_gain_per_court_position_add = 0.01
+			lifestyle_mystic_xp_gain_mult = 0.02
+			monthly_piety_gain_mult = 0.03
+		}
+		good = {
+			monthly_piety_gain_per_court_position_add = 0.02
+			lifestyle_mystic_xp_gain_mult = 0.05
+			monthly_piety_gain_mult = 0.04
+		}
+		excellent = {
+			monthly_piety_gain_per_court_position_add = 0.03
+			lifestyle_mystic_xp_gain_mult = 0.10
+			monthly_piety_gain_mult = 0.05
+		}
+	}
+
+	custom_employer_modifier_description = court_enaree_employer_custom_effect_description
+
+	base_employer_modifier = {
+		lifestyle_mystic_xp_gain_mult = 0.02
+	}
+
+	modifier = {
+		same_rite_opinion = 10
+		lifestyle_mystic_xp_gain_mult = 0.50
+		monastic_xp_gain_mult = 0.10
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+		monthly_piety_gain_mult = 0.50
+	}
+
+	on_court_position_received = {
+		court_enaree_title_accepted_effect = yes
+	}
+	on_court_position_revoked = {
+		court_enaree_title_revoked_effect = yes
+	}
+	on_court_position_invalidated = {
+		court_enaree_title_invalidated_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = court_enaree_court_position
+		}
+	}
+	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
+	ai_position_score = {
+		value = 50
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+		if = { # To stop petitioned positions immediately being fired by the AI
+			limit = {
+				court_position_petition_ai_weight_trigger = { ROLE = court_enaree }
+			}
+			add = 1000
+		}
+	}
+}
