@@ -1,0 +1,536 @@
+﻿seek_diviniation_from_enarei_effect = {
+	random_list = {
+		20 = { #Great Result
+			
+			great_divination_enaree_$TYPE$_effect = yes
+			
+			#Weighted by Enaree's Aptitude
+			modifier = { #Excellent Enaree
+				add = 20
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 4
+					}
+				}
+			}
+			modifier = { #Skilled Enaree
+				add = 10
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 3
+					}
+				}
+			}
+		}
+		25 = { #Good Result
+			
+			good_divination_enaree_$TYPE$_effect = yes
+			
+			#Weighted by Enaree's Aptitude
+			modifier = { #Excellent Enaree
+				add = 10
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 4
+					}
+				}
+			}
+			modifier = { #Skilled Enaree
+				add = 5
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 3
+					}
+				}
+			}
+		}
+		10 = { #Neutral Result
+			
+			neutral_divination_enaree_$TYPE$_effect = yes
+			
+			#Weighted by Enaree's Aptitude
+			modifier = { #Excellent Enaree
+				add = -5
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 4
+					}
+				}
+			}
+			modifier = { #Skilled Enaree
+				add = -5
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 3
+					}
+				}
+			}
+		}
+		25 = { #Poor Result
+			
+			poor_divination_enaree_$TYPE$_effect = yes
+			
+			#Weighted by Enaree's Aptitude
+			modifier = { #Excellent Enaree
+				add = 10
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 4
+					}
+				}
+			}
+			modifier = { #Skilled Enaree
+				add = 5
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 3
+					}
+				}
+			}
+		}
+		20 = { #Terrible Result
+			
+			terrible_divination_enaree_$TYPE$_effect = yes
+			
+			#Weighted by Enaree's Aptitude
+			modifier = { #Excellent Enaree
+				add = 20
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 4
+					}
+				}
+			}
+			modifier = { #Skilled Enaree
+				add = 10
+				any_courtier = {
+					has_court_position = court_enaree_court_position
+					aptitude = {
+						court_position = court_enaree_court_position
+						value > 3
+					}
+				}
+			}
+		}
+	}
+}
+
+#Stress Effects
+great_divination_stress_effect = {
+	random_list = {
+		2 = { add_stress = major_stress_loss }
+		3 = { add_stress = medium_stress_loss }
+		3 = { add_stress = minor_stress_loss }
+		2 = { add_stress = miniscule_stress_loss }
+	}
+}
+good_divination_stress_effect = {
+	random_list = {
+		3 = { add_stress = major_stress_loss }
+		3 = { add_stress = medium_stress_loss }
+		2 = { add_stress = minor_stress_loss }
+		2 = { add_stress = miniscule_stress_loss }
+	}
+}
+neutral_divination_stress_effect = {
+	random_list = {
+		2 = { add_stress = miniscule_stress_gain }
+		2 = { add_stress = minor_stress_gain }
+		2 = { add_stress = minor_stress_loss }
+		2 = { add_stress = miniscule_stress_loss }
+	}
+}
+poor_divination_stress_effect = {
+	random_list = {
+		3 = { add_stress = major_stress_gain }
+		3 = { add_stress = medium_stress_gain }
+		2 = { add_stress = minor_stress_gain }
+		2 = { add_stress = miniscule_stress_gain }
+	}
+}
+terrible_divination_stress_effect = {
+	random_list = {
+		2 = { add_stress = major_stress_gain }
+		3 = { add_stress = medium_stress_gain }
+		3 = { add_stress = minor_stress_gain }
+		2 = { add_stress = miniscule_stress_gain }
+	}
+}
+
+#Martial Effects
+great_divination_enaree_martial_effect = {
+	random_list = {
+		#Temporary Modifiers
+		35 = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = enaree_divination_good_future_t
+				desc = enaree_divination_good_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_1
+					years = 5
+				}
+				great_divination_stress_effect = yes
+			}
+		}
+		30 = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = enaree_divination_good_future_t
+				desc = enaree_divination_good_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_2
+					years = 5
+				}
+				great_divination_stress_effect = yes
+			}
+		}
+		25 = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = enaree_divination_good_future_t
+				desc = enaree_divination_good_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_3
+					years = 5
+				}
+				great_divination_stress_effect = yes
+			}
+		}
+		#Permanent Skill Gains
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 1
+					}
+					great_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 2
+					}
+					great_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too high
+				factor = 0
+				martial > 18
+			}
+		}
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 2
+					}
+					great_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 3
+					}
+					great_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too high
+				factor = 0
+				martial > 17
+			}
+		}
+	}
+	
+}
+good_divination_enaree_martial_effect = {
+	random_list = {
+		#Temporary Modifiers
+		50 = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = enaree_divination_good_future_t
+				desc = enaree_divination_good_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_1
+					years = 5
+				}
+				good_divination_stress_effect = yes
+			}
+		}
+		45 = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = enaree_divination_good_future_t
+				desc = enaree_divination_good_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_2
+					years = 5
+				}
+				good_divination_stress_effect = yes
+			}
+		}
+		#Permanent Skill Gains
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 1
+					}
+					great_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_good
+						title = enaree_divination_good_future_t
+						desc = enaree_divination_good_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = 2
+					}
+					great_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too high
+				factor = 0
+				martial > 18
+			}
+		}
+	}
+	good_divination_stress_effect = yes
+}
+neutral_divination_enaree_martial_effect = {
+	random_list = {
+		#Temporary Modifiers
+		50 = {
+			send_interface_toast = {
+				type = event_religious_neutral
+				title = enaree_divination_neutral_future_t
+				desc = enaree_divination_neutral_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = good_divination_enaree_martial_1
+					years = 5
+				}
+				neutral_divination_stress_effect = yes
+			}
+		}
+		50 = {
+			send_interface_toast = {
+				type = event_religious_neutral
+				title = enaree_divination_neutral_future_t
+				desc = enaree_divination_neutral_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_1
+					years = 5
+				}
+				neutral_divination_stress_effect = yes
+			}
+		}
+	}
+	neutral_divination_stress_effect = yes
+}
+poor_divination_enaree_martial_effect = {
+	random_list = {
+		#Temporary Modifiers
+		50 = {
+			send_interface_toast = {
+				type = event_religious_bad
+				title = enaree_divination_bad_future_t
+				desc = enaree_divination_bad_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_1
+					years = 5
+				}
+				poor_divination_stress_effect = yes
+			}
+		}
+		45 = {
+			send_interface_toast = {
+				type = event_religious_bad
+				title = enaree_divination_bad_future_t
+				desc = enaree_divination_bad_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_2
+					years = 5
+				}
+				poor_divination_stress_effect = yes
+			}
+		}
+		#Permanent Skill Gains
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -1
+					}
+					poor_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -2
+					}
+					poor_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too high
+				factor = 0
+				martial > 18
+			}
+		}
+	}
+	poor_divination_stress_effect = yes
+}
+terrible_divination_enaree_martial_effect = {
+	random_list = {
+		#Temporary Modifiers
+		35 = {
+			send_interface_toast = {
+				type = event_religious_bad
+				title = enaree_divination_bad_future_t
+				desc = enaree_divination_bad_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_1
+					years = 5
+				}
+				terrible_divination_stress_effect = yes
+			}
+		}
+		30 = {
+			send_interface_toast = {
+				type = event_religious_bad
+				title = enaree_divination_bad_future_t
+				desc = enaree_divination_bad_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_2
+					years = 5
+				}
+				terrible_divination_stress_effect = yes
+			}
+		}
+		25 = {
+			send_interface_toast = {
+				type = event_religious_bad
+				title = enaree_divination_bad_future_t
+				desc = enaree_divination_bad_future_desc
+				left_icon = scope:the_enaree
+				add_character_modifier = {
+					modifier = bad_divination_enaree_martial_3
+					years = 5
+				}
+				terrible_divination_stress_effect = yes
+			}
+		}
+		#Permanent Skill Gains
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -1
+					}
+					terrible_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -2
+					}
+					terrible_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too low
+				factor = 0
+				martial < 5
+			}
+		}
+		5 = { #Skill gain
+			random_list = {
+				70 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -2
+					}
+					terrible_divination_stress_effect = yes
+				}
+				30 = {
+					send_interface_toast = {
+						type = event_religious_bad
+						title = enaree_divination_bad_future_t
+						desc = enaree_divination_bad_future_desc
+						left_icon = scope:the_enaree
+						add_martial_skill = -3
+					}
+					terrible_divination_stress_effect = yes
+				}
+			}
+			modifier = { #Don't go too low
+				factor = 0
+				martial < 7
+			}
+		}
+	}
+	great_divination_stress_effect = yes
+}

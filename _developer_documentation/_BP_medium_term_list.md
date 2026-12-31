@@ -72,6 +72,7 @@ Note:
 - Add Romanitas legacy
 
 ### Decisions:
+- Hindu Philosophy should be a decision with options widget instead of event-driven
 - Romanization should make the old faith invisible if there's only one, non-existent rite afterwards
 - Organized faith variant of Integrate Unreformed Faith
 - Review conditions for restoring Rome/Byzantium vis-a-vis region & restored fora [1.21]
@@ -250,6 +251,8 @@ Religion:
 - Egyptian Religion and Egyptian Syncretism(?):
 	- Attach doctrine parameter and Pet Cat cycle gets an additional piety modifier
 - Scythian Religion:
+	- Enaree should wear headdresses when in court position
+	- Enaree overseeing funerals, needs event injection tweaks
 	- Overhaul Enaree Trait Icon with image of Artimpasa
 	- Enaree castigating you for your sins events
 	- Djiorgwyba/Dzhiorguba festival activity

@@ -87,13 +87,18 @@ special_doctrine_is_scythian_faith = {
 	
 	parameters = {
 		utilizes_enarei
-		enables_find_enarei_decision
-		enarei_status
+		enables_find_enarei_decision #Hidden Loc
 	}
 	special_parameters = {
 		hostility_level_override = {
 			special_doctrine_is_zoroastrian_faith = hostile
 			special_doctrine_is_iranic_pagan = astray
+		}
+	}
+	traits = {
+		#Represents the Enarei pot-smoking
+		virtues = {
+			hashishiyah = { weight = 50 scale = 1 }
 		}
 	}
 }

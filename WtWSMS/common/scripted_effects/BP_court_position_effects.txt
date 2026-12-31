@@ -9,3 +9,14 @@ court_enaree_title_revoked_effect = {
 court_enaree_title_invalidated_effect = {
 	basic_invalidated_court_position_effect = yes
 }
+
+court_enaree_practice_divination_effect = {
+	scope:notification_character = {
+		send_interface_toast = {
+			type = event_religious_good
+			title = court_enaree_practice_divination_t
+			desc = court_enaree_practice_divination_desc_$TYPE$
+			left_icon = root
+		}
+	}
+}

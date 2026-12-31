@@ -21,15 +21,15 @@
 	}
 
 	# How high the aptitude has to be to reach the 5 different modifier levels
-	aptitude_level_breakpoints = { 25 50 75 100 }
+	aptitude_level_breakpoints = { 20 40 60 80 }
 
 	# How good is this character in this position? root scope is the holder of the court position
 	aptitude = {
 		value = 0
 		add = {
 			value = learning
-			multiply = 3
-			max = 75
+			multiply = 2.5
+			max = 50
 			desc = court_position_skill_learning
 		}
 		if = {
@@ -195,10 +195,10 @@
 			}
 		}
 		else_if = {
-			limit = { has_trait = court_position_physique_good_3_trait }
+			limit = { has_trait = physique_good_3 }
 			add = {
 				value = -10
-				desc = court_position_devoted_trait
+				desc = court_position_physique_good_3_trait
 			}
 		}
 		#Some unexpected physical defects that help
@@ -304,6 +304,8 @@
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
 		is_landed_or_landless_administrative_or_theocratic = yes
+		#Added just for Loc
+		rite = { rite_has_parameter = utilizes_enarei }
 	}
 
 	is_shown_character = {
@@ -317,6 +319,10 @@
 		scope:employee = { is_courtier_of = scope:liege }
 		#No sending your kids off to the monastery as pagans
 		NOT = { scope:employee = { is_close_or_extended_family_of = scope:liege } }
+		#Added Just for Loc
+		scope:employee = { has_trait = enarei }
+		scope:employee = { is_male = yes } #Sanity Check
+		scope:employee = { is_adult = yes }
 	}
 
 	revoke_cost = { # root is the liege, no other scopes are passed here!
@@ -370,22 +376,22 @@
 	scaling_employer_modifiers = {
 		terrible = {
 			monthly_piety_gain_per_court_position_add = 0.00
-			lifestyle_mystic_xp_gain_mult = -0.02
+			lifestyle_mystic_xp_gain_mult = 0.00
 			monthly_piety_gain_mult = 0.01
 		}
 		poor = {
 			monthly_piety_gain_per_court_position_add = 0.00
-			lifestyle_mystic_xp_gain_mult = 0.00
+			lifestyle_mystic_xp_gain_mult = 0.02
 			monthly_piety_gain_mult = 0.02
 		}
 		average = {
 			monthly_piety_gain_per_court_position_add = 0.01
-			lifestyle_mystic_xp_gain_mult = 0.02
+			lifestyle_mystic_xp_gain_mult = 0.04
 			monthly_piety_gain_mult = 0.03
 		}
 		good = {
 			monthly_piety_gain_per_court_position_add = 0.02
-			lifestyle_mystic_xp_gain_mult = 0.05
+			lifestyle_mystic_xp_gain_mult = 0.06
 			monthly_piety_gain_mult = 0.04
 		}
 		excellent = {
@@ -397,16 +403,12 @@
 
 	custom_employer_modifier_description = court_enaree_employer_custom_effect_description
 
-	base_employer_modifier = {
-		lifestyle_mystic_xp_gain_mult = 0.02
-	}
+	base_employer_modifier = {}
 
 	modifier = {
-		same_rite_opinion = 10
-		lifestyle_mystic_xp_gain_mult = 0.50
-		monastic_xp_gain_mult = 0.10
-		monthly_learning_lifestyle_xp_gain_mult = 0.1
-		monthly_piety_gain_mult = 0.50
+		monthly_piety_gain_mult = 0.25
+		character_spiritual_fulfillment_gain_mult = 0.25
+		character_spiritual_fulfillment_loss_mult = -0.25
 	}
 
 	on_court_position_received = {
