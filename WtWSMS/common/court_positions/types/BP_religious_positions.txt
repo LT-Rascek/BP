@@ -28,8 +28,8 @@
 		value = 0
 		add = {
 			value = learning
-			multiply = 2.5
-			max = 50
+			multiply = 2
+			max = 40
 			desc = court_position_skill_learning
 		}
 		if = {
@@ -375,27 +375,22 @@
 	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
 	scaling_employer_modifiers = {
 		terrible = {
-			monthly_piety_gain_per_court_position_add = 0.00
 			lifestyle_mystic_xp_gain_mult = 0.00
 			monthly_piety_gain_mult = 0.01
 		}
 		poor = {
-			monthly_piety_gain_per_court_position_add = 0.00
 			lifestyle_mystic_xp_gain_mult = 0.02
 			monthly_piety_gain_mult = 0.02
 		}
 		average = {
-			monthly_piety_gain_per_court_position_add = 0.01
 			lifestyle_mystic_xp_gain_mult = 0.04
 			monthly_piety_gain_mult = 0.03
 		}
 		good = {
-			monthly_piety_gain_per_court_position_add = 0.02
 			lifestyle_mystic_xp_gain_mult = 0.06
 			monthly_piety_gain_mult = 0.04
 		}
 		excellent = {
-			monthly_piety_gain_per_court_position_add = 0.03
 			lifestyle_mystic_xp_gain_mult = 0.10
 			monthly_piety_gain_mult = 0.05
 		}
