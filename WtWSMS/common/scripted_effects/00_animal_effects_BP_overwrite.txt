@@ -1,0 +1,111 @@
+﻿##### Changed from Vanilla: Sacred Cat Modifier
+remove_cat_story_modifiers_effect = {
+	if = {
+		limit = {
+			has_character_modifier = cat_story_modifier
+		}
+		remove_character_modifier = cat_story_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = cat_story_allergy_modifier
+		}
+		remove_character_modifier = cat_story_allergy_modifier
+	}
+	if = {
+		limit = {
+			any_spouse = {
+				has_character_modifier = cat_story_allergy_modifier
+			}
+		}
+		random_spouse = {
+			limit = {
+				has_character_modifier = cat_story_allergy_modifier
+			}
+			remove_character_modifier = cat_story_allergy_modifier
+		}
+	}
+	if = {
+		limit = {
+			has_character_modifier = rat_hunting_cat_modifier
+		}
+		remove_character_modifier = rat_hunting_cat_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = adventurous_pet_modifier
+		}
+		remove_character_modifier = adventurous_pet_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = feral_pet_modifier
+		}
+		remove_character_modifier = feral_pet_modifier
+	}
+	if = {
+		limit = {
+			has_character_modifier = feast_well_fed_cat_modifier
+		}
+		remove_character_modifier = feast_well_fed_cat_modifier
+	}
+	##### Changed from Vanilla vvvvv
+	if = {
+		limit = {
+			has_character_modifier = sacred_cat_modifier
+		}
+		remove_character_modifier = sacred_cat_modifier
+	}
+	##### Changed from Vanilla ^^^^^
+}
+
+##### Changed from Vanilla: Sacred Cat Modifier
+transfer_cat_story_cycle_to_effect = {
+	remove_cat_story_modifiers_effect = yes
+
+	save_scope_as = original_owner
+
+	$CHARACTER$ = {
+		if = {
+			limit = {
+				scope:original_owner = {
+					has_variable = cat_city
+				}
+			}
+			set_variable = {
+				name = cat_city
+				value = scope:original_owner.var:cat_city
+			}
+		}
+		set_variable = {
+			name = story_cycle_cat_name
+			value = $STORY$.var:story_cycle_cat_name
+		}
+		if = {
+			limit = {
+				scope:original_owner = { is_alive = yes }
+			}
+			copy_localized_text = {
+				key = story_cycle_cat_name
+				target = scope:original_owner
+			}
+		}
+		add_character_modifier = {
+			modifier = cat_story_modifier
+		}
+		add_character_flag = had_cat_story
+		
+		##### Changed from Vanilla vvvvv
+		if = {
+			limit = { rite = { rite_has_parameter = cats_are_sacred } }
+			add_character_modifier = { modifier = sacred_cat_modifier }
+		}
+		##### Changed from Vanilla ^^^^^
+	}
+
+	remove_cat_name_effect = yes
+
+	$STORY$ = {
+		make_story_owner = $CHARACTER$
+	}
+}

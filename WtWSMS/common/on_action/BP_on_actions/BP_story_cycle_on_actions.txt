@@ -1,0 +1,34 @@
+﻿# Code on-action: character changes faith or rite. Not called when a character gets a faith on birth, creation, and similar
+# Root is the character
+# scope:old_faith is the faith they used to have
+# scope:old_rite is the rite they used to have (can be equal to current rite)
+on_rite_change = {
+	on_actions = {
+		loose_sacred_cat_modifier
+		gain_sacred_cat_modifier
+	}
+}
+
+#You no longer worship your cat
+loose_sacred_cat_modifier = {
+	trigger = { has_character_modifier = sacred_cat_modifier }
+	effect = {
+		if = {
+			limit = { NOT = { rite = { rite_has_parameter = cats_are_sacred } } }
+			remove_character_modifier = sacred_cat_modifier
+		}
+	}
+}
+
+gain_sacred_cat_modifier = {
+	trigger = {
+		any_owned_story = { type = story_cycle_pet_cat }
+		NOT = { has_character_modifier = sacred_cat_modifier }
+	}
+	effect = {
+		if = {
+			limit = { rite = { rite_has_parameter = cats_are_sacred } }
+			add_character_modifier = { modifier = sacred_cat_modifier }
+		}
+	}
+}

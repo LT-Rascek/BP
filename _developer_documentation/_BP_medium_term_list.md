@@ -242,14 +242,22 @@ Note:
 	- Bounteous plunder event should have a chance at yielding a minority if the development is high enough
 
 =======================
+#NE Asia:
+-----------------------
+- Readded NE Asia as part of the "Expand the Steppe" Decision
+
+=======================
 #Flavor:
 -----------------------
 This isn't flavorization; this is for things that could use more filling out or are short one-offs
 taken from CK2 WtWSMS
 
+Events:
+- Stele carving event is based on county culture, not ruler culture; should be ruler instead
+	- Needs event injection, but this might need multiple overwrites to achieve
+	- Additional logic changes likely
+
 Religion:
-- Egyptian Religion and Egyptian Syncretism(?):
-	- Attach doctrine parameter and Pet Cat cycle gets an additional piety modifier
 - Scythian Religion:
 	- Enaree should wear headdresses when in court position
 	- Enaree overseeing funerals, needs event injection tweaks
