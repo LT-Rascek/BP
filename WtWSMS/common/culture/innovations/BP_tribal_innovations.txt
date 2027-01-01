@@ -46,6 +46,12 @@
 @tribal_religion = "gfx/interface/icons/culture_innovations/tribal_religion.dds"
 @oppidum = "gfx/interface/icons/culture_innovations/oppidum.dds"
 @gord = "gfx/interface/icons/culture_innovations/gord.dds"
+@mos_maiorum = "gfx/interface/icons/culture_innovations/mos_maiorum.dds"
+@greek_temple = "gfx/interface/icons/culture_innovations/greek_temple.dds"
+@tara_hills = "gfx/interface/icons/culture_innovations/tara_hills.dds"
+@ordines = "gfx/interface/icons/culture_innovations/ordines.dds"
+@griot = "gfx/interface/icons/culture_innovations/griot.dds"
+@chinese_social_stratification = "gfx/interface/icons/culture_innovations/chinese_social_stratification.dds"
 
 #Military Innovations
 innovation_quilted_armor = { #Aka, Ironworking
@@ -107,14 +113,12 @@ innovation_castrae = {
 		trigger = {
 			has_cultural_parameter = heritage_group_celtic
 		}
-		icon = @fortifications
 		name = innovation_earthworks_celtic
 	}
 	asset = {
 		trigger = {
 			has_cultural_pillar = heritage_chinese
 		}
-		icon = @fortifications
 		name = innovation_motte_chinese
 	}
 
@@ -206,7 +210,6 @@ innovation_oppidum = {
 				has_cultural_parameter = heritage_group_romance
 			}
 		}
-		icon = @oppidum
 		name = innovation_oppidum_celtic
 	}
 	asset = {
@@ -230,10 +233,43 @@ innovation_leges_barbarorum = {
 	
 	asset = {
 		trigger = {
+			has_cultural_pillar = heritage_iranian
+			OR = {
+				this = culture:pakthun
+				any_parent_culture_or_above = { this = culture:pakthun }
+			}
+		}
+		name = innovation_leges_barbarorum_pakthun
+	}
+	asset = {
+		trigger = {
+			has_cultural_pillar = heritage_somalian
+		}
+		name = innovation_leges_barbarorum_somali
+	}
+	asset = {
+		trigger = {
 			has_cultural_parameter = heritage_group_germanic
 		}
-		icon = @tribal_religion
 		name = innovation_leges_germanic
+	}
+	asset = {
+		trigger = {
+			has_cultural_parameter = heritage_group_celtic
+		}
+		icon = @tara_hills
+		name = innovation_leges_barbarorum_celtic
+	}
+	asset = {
+		trigger = {
+			has_cultural_parameter = heritage_group_romance
+		}
+		icon = @mos_maiorum
+		name = innovation_leges_barbarorum_latin
+	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_west_african }
+		icon = @griot
 	}
 
 	unlock_law = prefeudal_authority_1
@@ -290,6 +326,26 @@ innovation_social_stratification = {
 	culture_era = culture_era_tribal
 	icon = @plenary_assemblies
 
+	asset = {
+		trigger = {
+			has_cultural_parameter = heritage_group_romance
+		}
+		icon = @ordines
+		name = innovation_social_stratification_latin
+	}
+	asset = {
+		trigger = {
+			has_cultural_parameter = heritage_group_slavic
+		}
+		name = innovation_social_stratification_slavic
+	}
+	asset = {
+		trigger = {
+			has_cultural_parameter = heritage_group_greater_chinese
+		}
+		icon = @chinese_social_stratification
+	}
+
 	character_modifier = { vassal_limit = 10 }
 	
 	unlock_law = high_tribal_organization_1
@@ -309,6 +365,26 @@ innovation_formalized_rituals = {
 	group = culture_group_civic
 	culture_era = culture_era_tribal
 	icon = @tribal_religion
+	
+	asset = {
+		trigger = {
+			OR = {
+				has_cultural_pillar = heritage_ancient_greek
+				has_cultural_pillar = heritage_byzantine
+			}
+		}
+		icon = @greek_temple
+		name = innovation_formalized_rituals_greek
+	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_romance }
+		icon = @greek_temple
+		name = innovation_formalized_rituals_latin
+	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_west_african }
+		icon = @griot
+	}
 	
 	unlock_building = monastic_schools_00
 	unlock_building = scriptorium_00

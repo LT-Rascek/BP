@@ -123,6 +123,15 @@ Note:
 - Roman Religion vs. Non-Roman Rule
 	- Tie Populist Revolt blockers to be instead linked to Non-Roman Law
 
+### Religion Reformation Overhaul
+- Unreformed Branching Notes:
+	- Set the doctrines to be blocked from being changed for unreformed branch
+	- Will have to override `window_faith.gui` button logic
+	- Will have to override `window_rite_creation.gui` name block and icon logic
+- Unreformed Branching Ancillary Notes:
+	- Archeological Complexes should be inheritable so long as the faith has the unreformed parameter
+	- Will need to overhaul the doctrine removal in the `religion_on_actions.txt` (file already in game)
+
 ### Religion:
 - Hepthal Religion:
 	- Hepthal religion isn't polyandrous, really
@@ -133,10 +142,9 @@ Note:
 - Sanhedrin for Rabbinism?
 - Romanization of rite should also add one holy site to the Greco-Roman faith (random eminent, then random other) [?]
 	- Also make at least some (namely highly eminent artifacts) applicable as well
-- Make Slavic/Dacian/Heruli/Gothic be its own faith system with separate Holy Sites?
 - Numerology Special Effect for Children
 - Mystery naming hookup for Mystery Religion Tenet
-- Review the weights and scales for all virtues and sins
+- Review the weights and scales for all virtues and sins set at the religion level
 - Nabatean Paganism
 - Split Messalianism into Messalianism, Martyrians, and Marcianists
 - Split Celtic Paganism into Insular, Continental:
@@ -217,6 +225,7 @@ Note:
 
 ## History
 -----------------------
+- Large scale fixup of `religion = christian_faith`
 - Symmachus latest history changes
 - Review all character rites (ugh)
 	- convert_christian_chars_to_rites gets replaced

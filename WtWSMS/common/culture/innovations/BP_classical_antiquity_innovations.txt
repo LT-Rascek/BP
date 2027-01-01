@@ -47,6 +47,10 @@
 @ck2_bishop = "gfx/interface/icons/culture_innovations/ck2_bishop.dds"
 @ck2_china = "gfx/interface/icons/culture_innovations/ck2_china.dds"
 @antiquity_forts = "gfx/interface/icons/culture_innovations/innovation_fortifications_antiquity.dds"
+@zoroastrian_fire = "gfx/interface/icons/culture_innovations/zoroastrian_fire.dds"
+@chinese_social_stratification = "gfx/interface/icons/culture_innovations/chinese_social_stratification.dds"
+@roman_town_forum = "gfx/interface/icons/culture_innovations/roman_town_forum.dds"
+@acropolis = "gfx/interface/icons/culture_innovations/acropolis.dds"
 
 #Military Innovations
 innovation_metalurgy = { #Aka, Ironworking
@@ -192,14 +196,14 @@ innovation_fora = {
 		trigger = {
 			has_cultural_parameter = heritage_group_romance
 		}
-		icon = @nobility_03
+		icon = @roman_town_forum
 		name = innovation_fora_latin
 	}
 	asset = {
 		trigger = {
 			has_cultural_pillar = heritage_byzantine
 		}
-		icon = @nobility_03
+		icon = @acropolis
 		name = innovation_fora_greek
 	}
 
@@ -260,6 +264,10 @@ innovation_mundium = {
 		icon = @nobility_02
 		name = innovation_mundium_arabic
 	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_greater_chinese }
+		icon = @chinese_social_stratification
+	}
 
 	unlock_law = high_tribal_organization_2
 	unlock_law = prefeudal_authority_2
@@ -275,6 +283,15 @@ innovation_organized_religion = {
 	group = culture_group_civic
 	culture_era = culture_era_classical_antiquity
 	icon = @ck2_bishop
+	
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_romance }
+		name = innovation_organized_religion_latin
+	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_greater_iranian }
+		icon = @zoroastrian_fire
+	}
 	
 	#TODO: Add to building code
 	#custom = unlocks_temple_01_for_advanced_governments
