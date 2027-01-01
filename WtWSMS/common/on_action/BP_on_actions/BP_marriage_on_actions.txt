@@ -1,0 +1,107 @@
+﻿
+on_game_start = {
+	on_actions = {
+		set_first_marriage_flags
+	}
+}
+
+set_first_marriage_flags = {
+	effect = {
+		every_ruler = {
+			limit = {
+				NOT = { has_character_flag = first_marriage }
+				is_married = yes
+			}
+			add_character_flag = first_marriage
+			every_spouse = {
+				limit = { NOT = { has_character_flag = first_marriage } }
+				add_character_flag = first_marriage
+			}
+			every_sibling = {
+				limit = { is_married = yes }
+				if = {
+					limit = { NOT = { has_character_flag = first_marriage } }
+					add_character_flag = first_marriage
+				}
+				every_spouse = {
+					limit = { NOT = { has_character_flag = first_marriage } }
+					add_character_flag = first_marriage
+				}
+			}
+			every_child = {
+				limit = { is_married = yes }
+				if = {
+					limit = { NOT = { has_character_flag = first_marriage } }
+					add_character_flag = first_marriage
+				}
+				every_spouse = {
+					limit = { NOT = { has_character_flag = first_marriage } }
+					add_character_flag = first_marriage
+				}
+			}
+		}
+	}
+}
+
+# Characters getting married
+# root = Major partner of the marriage
+# scope:spouse = Minor partner of the marriage
+on_marriage = { # Will not fire from historical marriages
+	on_actions = {
+		bp_piety_event_from_first_marriage #Order matters here; attach flags after checking for piety
+		bp_flag_first_marriage
+	}
+}
+
+bp_flag_first_marriage = {
+	trigger = { NOT = { has_character_flag = first_marriage } }
+	effect = {
+		add_character_flag = first_marriage
+		every_spouse = {
+			limit = { NOT = { has_character_flag = first_marriage } }
+			add_character_flag = first_marriage
+		}
+	}
+}
+
+bp_piety_event_from_first_marriage = {
+	trigger = {
+		root.rite ?= { rite_has_parameter = piety_gain_first_marriage }
+		scope:spouse.faith ?= root.faith
+		root = { NOT = { has_character_flag = first_marriage } }
+	}
+	effect = {
+		root = {
+			send_interface_toast = {
+				type = event_religious_good
+				title = piety_gain_first_marriage_t
+				desc = piety_gain_first_marriage_desc
+				left_icon = root
+				right_icon = scope:spouse
+				
+				marriage_piety_based_on_title_tier_effect = {
+					PRIMARY_CHAR = root
+					SPOUSE = scope:spouse
+				}
+			}
+		}
+		if = {
+			limit = { scope:spouse = { is_ai = no } }
+			scope:spouse = {
+				send_interface_toast = {
+					type = event_religious_good
+					title = piety_gain_first_marriage_t
+					desc = piety_gain_first_marriage_desc
+					left_icon = root
+					right_icon = scope:spouse
+					show_as_tooltip = {
+						marriage_piety_based_on_title_tier_effect = {
+							PRIMARY_CHAR = root
+							SPOUSE = scope:spouse
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -473,3 +473,61 @@ else_if = { limit = { $TOP_COURT$ = { has_court_language = language_yeniseian } 
 else_if = { limit = { $TOP_COURT$ = { has_court_language = language_yoruba } } $CURRENT_COURT$ = { set_court_language = language_yoruba } }
 	else = { debug_log = "MISSING A LANGUAGE: match_court_languages_effect?" }
 }
+
+marriage_piety_based_on_title_tier_effect = {
+	if = {
+		limit = { NOT = { exists = $PRIMARY_CHAR$.primary_title } }
+		$PRIMARY_CHAR$ = { add_piety = 5 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 5 }
+		}
+	}
+	else_if = {
+		limit = { $PRIMARY_CHAR$.primary_title.tier = tier_barony }
+		$PRIMARY_CHAR$ = { add_piety = 25 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 10 }
+		}
+	}
+	else_if = {
+		limit = { $PRIMARY_CHAR$.primary_title.tier = tier_county }
+		$PRIMARY_CHAR$ = { add_piety = 50 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 25 }
+		}
+	}
+	else_if = {
+		limit = { $PRIMARY_CHAR$.primary_title.tier = tier_duchy }
+		$PRIMARY_CHAR$ = { add_piety = 100 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 50 }
+		}
+	}
+	else_if = {
+		limit = { $PRIMARY_CHAR$.primary_title.tier = tier_kingdom }
+		$PRIMARY_CHAR$ = { add_piety = 200 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 100 }
+		}
+	}
+	else_if = {
+		limit = { $PRIMARY_CHAR$.primary_title.tier >= tier_empire }
+		$PRIMARY_CHAR$ = { add_piety = 400 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 200 }
+		}
+	}
+	else = { #Fallback
+		$PRIMARY_CHAR$ = { add_piety = 5 }
+		if = {
+			limit = { $SPOUSE$ = { NOT = { has_character_flag = first_marriage } } }
+			$SPOUSE$ = { add_piety = 5 }
+		}
+	}
+}
