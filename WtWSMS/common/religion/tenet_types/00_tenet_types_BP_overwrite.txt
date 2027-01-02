@@ -671,10 +671,7 @@ tenet_consolamentum = {
 			religion = religion:islam_religion
 			religion = religion:judaism_religion
 			religion = religion:zoroastrianism_religion
-			AND = {
-				has_doctrine = pagan_hostility_doctrine
-				NOT = { religion = religion:kushitism_religion }
-			}
+			##### Changed from Vanilla: Removed Pagan blockers, because why was it blocked initially?
 		}
 		custom_description = {
 			text = incompatible_tenet_sacrificial_ceremonies_trigger

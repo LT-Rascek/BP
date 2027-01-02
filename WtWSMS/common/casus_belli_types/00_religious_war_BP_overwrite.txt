@@ -34,7 +34,7 @@ minor_religious_war = {
 		OR = {
 			scope:attacker.religion = religion:islam_religion
 			AND = {
-				scope:attacker.culture = { has_innovation = innovation_doctrine_and_dogma }
+				scope:attacker.culture = { has_innovation = innovation_orthodoxy_orthopraxis }
 				BP_religious_wars_unlocked_trigger = yes
 			}
 		}
@@ -628,7 +628,7 @@ religious_war = {
 		OR = {
 			scope:attacker.religion = religion:islam_religion
 			AND = {
-				scope:attacker.culture = { has_innovation = innovation_doctrine_and_dogma }
+				scope:attacker.culture = { has_innovation = innovation_orthodoxy_orthopraxis }
 				BP_religious_wars_unlocked_trigger = yes
 			}
 		}
@@ -1278,7 +1278,7 @@ major_religious_war = {
 		OR = {
 			scope:attacker.religion = religion:islam_religion
 			AND = {
-				scope:attacker.culture = { has_innovation = innovation_doctrine_and_dogma }
+				scope:attacker.culture = { has_innovation = innovation_orthodoxy_orthopraxis }
 				BP_religious_wars_unlocked_trigger = yes
 			}
 		}

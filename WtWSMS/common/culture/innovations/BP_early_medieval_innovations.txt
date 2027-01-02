@@ -265,6 +265,7 @@ innovation_armilary_sphere = {
 }
 
 ##### Changed from Vanilla: Tied into Sub-Roman Transition
+##### Changed from Vanilla: Tied into heritages
 innovation_baliffs = { # Magistrates in-game
 	skill = stewardship
 	group = culture_group_civic
@@ -280,6 +281,7 @@ innovation_baliffs = { # Magistrates in-game
 				has_cultural_pillar = heritage_iberian
 				has_cultural_pillar = heritage_brythonic
 				has_cultural_pillar = heritage_goidelic
+				has_cultural_pillar = heritage_celtic
 			}
 		}
 		icon = @leadership_1
@@ -311,11 +313,16 @@ innovation_baliffs = { # Magistrates in-game
 	flag = early_medieval_era_regular
 }
 
-innovation_scriptural_cannon = {
+innovation_theology = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
 	icon = @ck2_bishop
+
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_greater_iranian }
+		icon = @zoroastrian_fire
+	}
 
 	custom = enables_duchy_holy_war_effect
 	custom = enables_kingdom_holy_war_effect

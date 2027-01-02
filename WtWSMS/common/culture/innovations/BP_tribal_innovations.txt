@@ -298,8 +298,7 @@ innovation_writing = {
 			limit = { starts_with_writing_trigger = no }
 			custom_description = {
 				text = requires_an_adjacent_county_to_have_this_innovation
-				any_county = {
-					culture = root
+				any_culture_county = {
 					any_neighboring_county = { culture = { has_innovation = innovation_writing } }
 				}
 			}

@@ -2207,7 +2207,7 @@ scriptorium_02 = {
 	construction_time = standard_construction_time
 
 	can_construct_potential = {
-		culture = { has_innovation = innovation_doctrine_and_dogma }
+		culture = { has_innovation = innovation_orthodoxy_orthopraxis }
 		OR = {
 			has_building_or_higher = temple_01
 			has_building_or_higher = temple_citadel_01
@@ -2273,7 +2273,7 @@ scriptorium_03 = {
 	construction_time = standard_construction_time
 
 	can_construct_potential = {
-		culture = { has_innovation = innovation_scriptural_cannon }
+		culture = { has_innovation = innovation_theology }
 		OR = {
 			has_building_or_higher = temple_01
 			has_building_or_higher = temple_citadel_01
@@ -2546,7 +2546,7 @@ monastic_schools_02 = {
 				}
 			}
 			culture = {
-				has_innovation = innovation_doctrine_and_dogma
+				has_innovation = innovation_orthodoxy_orthopraxis
 			}
 			building_requirement_castle_city_church_temple_citadel_tribe = { LEVEL = 02 }
 		}
@@ -2644,13 +2644,13 @@ monastic_schools_03 = {
 				}
 			}
 			culture = {
-				has_innovation = innovation_scriptural_cannon
+				has_innovation = innovation_theology
 			}
 			building_requirement_castle_city_church_temple_citadel_tribe = { LEVEL = 02 }
 		}
 		trigger_else = {
 			culture = {
-				has_innovation = innovation_doctrine_and_dogma
+				has_innovation = innovation_orthodoxy_orthopraxis
 				has_cultural_parameter = next_level_monasteries
 			}
 			building_requirement_castle_city_church_temple_citadel_tribe = { LEVEL = 01 }

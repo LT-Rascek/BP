@@ -1,34 +1,62 @@
 ﻿=======================
 General Code Cleanup:
 -----------------------
-Event Override Options:
-- Getting Marital Practices to fire before concubines are removed; see about reworking flow
-- Combining the faith conversion event that cleans up WtWSMS faith traits
-- Stele carving event is based on county culture, not ruler culture
-- coronation_events.1032 (Holy Order Creation not blocked by innovation)
-- marriage_effect.2001: add piety gain effects from CK2 for Bridal Chamber (tenet_wedding_ceremonies)
+- County War Era Game Rule
 
 - Block Mass Conversions for unreformed faiths?
-- NE Asia is available as a choice for expanding the steppe at the moment
-- British Rite tweak to make Inculturation Rite
-
-- Greco-Roman Social Tradition => Greco-Roman Social Mores
 
 Landed Titles:
-- Fixup roman province borders to match the underlying ecclesiastical regions
+- Fixup roman province borders OR diocese borders so both match
+	- Remember we end up subdividing the mega-duchies somewhat
 
-History:
-- Large scale fixup of `religion = christian_faith`
+- Ask where AI tenet selection logic is stored
 
 -----------------------
 
+- Rulers can't convert same-faith characters of rite cultures [?]
+- Rulers won't convert same-faith rite counties [?]
+
 - Discourage AI from removing Jews in Palestine [?]
-- Lupus of Troyes[?]
 - Make sure rulers won't convert their capitals if same faith [?]
+
+- Soissons state rite fixed [?]
 
 =======================
 
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: Event target link 'scope' returned an unset scope
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2720 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: Undefined event target 'new_capital'
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2733 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: Event target link 'scope' returned an unset scope
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2733 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: scope:new_capital.kingdom trigger [ Failed context switch ]
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2733 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: Undefined event target 'new_capital'
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2757 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: Event target link 'scope' returned an unset scope
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2757 (settle_people_decision:effect)
+
+[03:29:00][E][jomini_script_system.cpp:304]: Script system error! (while building tooltip/description)
+  Error: scope:new_capital.duchy trigger [ Failed context switch ]
+  Script location: file: common/decisions/dlc_decisions/mpo/mpo_decisions_BP_overwrite.txt line: 2757 (settle_people_decision:effect)
+
 -----------------------
+
+  Error: rite_has_parameter trigger [ Wrong scope for trigger: faith, expected rite ]
+  Script location: file: common/religion/doctrine_types/BP_doctrines_pagan.txt line: 42 (special_doctrine_is_hellenic_faith)
+
+=======================
 
 General Review:
 - Odoacer (just him) is _slow_ in the religion view, but only for certain faiths

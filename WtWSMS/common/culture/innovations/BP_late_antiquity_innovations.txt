@@ -37,6 +37,7 @@
 @roman_military = "gfx/interface/icons/culture_innovations/roman_military_innovations.dds"
 @ck2_bishop = "gfx/interface/icons/culture_innovations/ck2_bishop.dds"
 @innovation_persia = "gfx/interface/icons/culture_innovations/innovation_persia.dds"
+@nicaea_council = "gfx/interface/icons/culture_innovations/nicaea_council.dds"
 
 #Military Innovations
 innovation_bannus = {
@@ -198,6 +199,11 @@ innovation_aristocracy = {
 	culture_era = culture_era_late_antiquity
 	icon = @nobility_04
 	
+	asset = {
+		trigger = { has_cultural_pillar = heritage_dravidian }
+		name = innovation_aristocracy_tamil
+	}
+	
 	character_modifier = {
 		domain_limit = 1
 	}
@@ -223,11 +229,26 @@ innovation_hereditary_rule = {
 	flag = global_regular
 	flag = late_antiquity_era_regular
 }
-innovation_doctrine_and_dogma = {
+innovation_orthodoxy_orthopraxis = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_late_antiquity
 	icon = @ck2_bishop
+	
+	asset = {
+		trigger = {
+			OR = {
+				has_cultural_parameter = heritage_group_romance
+				has_cultural_parameter = heritage_byzantine
+			}
+		}
+		icon = @nicaea_council
+		name = innovation_orthodoxy_orthopraxis_roman
+	}
+	asset = {
+		trigger = { has_cultural_parameter = heritage_group_greater_iranian }
+		icon = @zoroastrian_fire
+	}
 	
 	unlock_building = temple_01
 	unlock_building = monastic_schools_02
