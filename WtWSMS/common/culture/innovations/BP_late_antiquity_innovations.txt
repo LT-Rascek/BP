@@ -38,6 +38,7 @@
 @ck2_bishop = "gfx/interface/icons/culture_innovations/ck2_bishop.dds"
 @innovation_persia = "gfx/interface/icons/culture_innovations/innovation_persia.dds"
 @nicaea_council = "gfx/interface/icons/culture_innovations/nicaea_council.dds"
+@zoroastrian_fire = "gfx/interface/icons/culture_innovations/zoroastrian_fire.dds"
 
 #Military Innovations
 innovation_bannus = {
@@ -239,7 +240,7 @@ innovation_orthodoxy_orthopraxis = {
 		trigger = {
 			OR = {
 				has_cultural_parameter = heritage_group_romance
-				has_cultural_parameter = heritage_byzantine
+				has_cultural_pillar = heritage_byzantine
 			}
 		}
 		icon = @nicaea_council

@@ -233,16 +233,6 @@ innovation_leges_barbarorum = {
 	
 	asset = {
 		trigger = {
-			has_cultural_pillar = heritage_iranian
-			OR = {
-				this = culture:pakthun
-				any_parent_culture_or_above = { this = culture:pakthun }
-			}
-		}
-		name = innovation_leges_barbarorum_pakthun
-	}
-	asset = {
-		trigger = {
 			has_cultural_pillar = heritage_somalian
 		}
 		name = innovation_leges_barbarorum_somali
